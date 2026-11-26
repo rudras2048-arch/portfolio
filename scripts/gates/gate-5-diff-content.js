@@ -55,22 +55,32 @@ async function runGate5DiffContent(port = 8087) {
 
         const rmKpis = Array.from(document.querySelectorAll('.rm-kpi-card')).map(k => ({
           val: k.querySelector('.rm-kpi-val')?.textContent?.trim(),
-          lbl: k.querySelector('.rm-kpi-lbl')?.textContent?.trim(),
+          lbl: k.querySelector('.rm-kpi-label, .rm-kpi-lbl')?.textContent?.trim(),
           sub: k.querySelector('.rm-kpi-sub')?.textContent?.trim(),
           full: k.innerText.trim()
         }));
 
         const statCards = Array.from(document.querySelectorAll('.stat-card')).map(s => ({
           num: s.querySelector('.stat-num')?.textContent?.trim(),
-          lbl: s.querySelector('.stat-lbl')?.textContent?.trim(),
-          sub: s.querySelector('.stat-sub')?.textContent?.trim()
+          lbl: s.querySelector('.stat-label, .stat-lbl')?.textContent?.trim(),
+          sub: s.querySelector('.stat-desc, .stat-sub')?.textContent?.trim()
         }));
 
-        const compCards = Array.from(document.querySelectorAll('.fr-entry-card, .case-card')).map(c => ({
-          title: c.querySelector('.fr-title-text, .case-title')?.textContent?.trim(),
-          badge: c.querySelector('.fr-badge, .case-badge, .fr-result-badge')?.textContent?.trim(),
+        const compCards = Array.from(document.querySelectorAll('.fr-entry-card, .case-card, .fr-card, .fr-compact-card')).map(c => ({
+          id: c.getAttribute('data-comp-id') || c.id || null,
+          title: c.querySelector('.fr-title-text, .case-title, .fr-title')?.textContent?.trim(),
+          badge: c.querySelector('.fr-badge, .case-badge, .fr-result-badge, .case-trophy-pill, .fr-trophy-pill')?.textContent?.trim(),
           text: c.innerText
         }));
+
+        const sectionOrder = Array.from(document.querySelectorAll('section[id]'))
+          .map(s => s.id)
+          .filter(id => ['hero', 'ventures', 'competitions', 'about', 'contact'].includes(id));
+
+        const hasCmdPalette = Boolean(document.getElementById('cmd-palette'));
+        const hasCsModal = Boolean(document.getElementById('cs-modal'));
+        const hasFrLightbox = Boolean(document.getElementById('fr-lightbox'));
+        const hasTathyaWorkbench = Boolean(document.querySelector('#ventures #tathya-workbench'));
 
         const ventureCards = Array.from(document.querySelectorAll('.venture-card, article[data-venture-id]')).map(v => ({
           id: v.getAttribute('data-venture-id'),
@@ -88,6 +98,11 @@ async function runGate5DiffContent(port = 8087) {
           statCards,
           compCards,
           ventureCards,
+          sectionOrder,
+          hasCmdPalette,
+          hasCsModal,
+          hasFrLightbox,
+          hasTathyaWorkbench,
           embeddedScript
         };
       })()
@@ -139,7 +154,7 @@ async function runGate5DiffContent(port = 8087) {
       });
     }
 
-    // 4. Audit Cash Rush Financials
+    // 4. Audit Cash Rush Financials & Condensed Competition Card Grounding
     const compCashRush = content.competitions?.find(c => c.id === 'cash-rush');
     if (compCashRush && compCashRush.financials) {
       const expMul = compCashRush.financials.multiplier;
@@ -152,6 +167,66 @@ async function runGate5DiffContent(port = 8087) {
           detail: `Expected multiplier ${expMul} from content.json`
         });
       }
+      ['₹1,050', '₹800', '₹550'].forEach(amount => {
+        if (JSON.stringify(compCashRush).includes(amount) && !extracted.fullText.includes(amount)) {
+          mismatches.push({
+            area: 'Cash Rush Service Breakdown',
+            rendered: `Missing ${amount} in rendered DOM`,
+            contentJson: `Cash Rush revenue breakdown includes ${amount}`,
+            severity: 'MEDIUM / FACT DISCREPANCY',
+            detail: `Condensed competition card or ledger omitted ${amount}.`
+          });
+        }
+      });
+    }
+
+    if (Array.isArray(content.competitions)) {
+      content.competitions.forEach(comp => {
+        const rendered = extracted.compCards.find(c =>
+          c.id === comp.id ||
+          c.id === `comp-${comp.id}` ||
+          (c.title && comp.title && c.title.toLowerCase().includes(comp.title.split('(')[0].trim().toLowerCase()))
+        );
+        if (!rendered) {
+          mismatches.push({
+            area: `Competition Card: ${comp.id}`,
+            rendered: 'Card missing from #competitions DOM',
+            contentJson: comp.title,
+            severity: 'HIGH / MISSING RECORD',
+            detail: `Competition "${comp.title}" from content.json is not rendered in #competitions.`
+          });
+        } else if (/\bTBD\b/i.test(rendered.text || '')) {
+          mismatches.push({
+            area: `Competition Card: ${comp.id}`,
+            rendered: 'Literal TBD in card text',
+            contentJson: 'Unknown fields must be suppressed',
+            severity: 'CRITICAL / TBD LEAK',
+            detail: `Rendered card "${comp.id}" contains literal TBD.`
+          });
+        }
+      });
+    }
+
+    // 4b. Audit v4 Section Order (Ventures first after Hero) & Interactive Surfaces
+    const expectedOrder = ['hero', 'ventures', 'competitions', 'about', 'contact'];
+    const actualOrder = extracted.sectionOrder || [];
+    if (actualOrder.join('>') !== expectedOrder.join('>')) {
+      mismatches.push({
+        area: 'v4 Information Hierarchy',
+        rendered: actualOrder.join(' -> ') || 'missing sections',
+        contentJson: expectedOrder.join(' -> '),
+        severity: 'HIGH / SECTION ORDER DIVERGENCE',
+        detail: 'v4 architecture requires #ventures (00) immediately after #hero, followed by #competitions (01), #about (02), #contact (03).'
+      });
+    }
+    if (!extracted.hasCmdPalette || !extracted.hasCsModal || !extracted.hasFrLightbox || !extracted.hasTathyaWorkbench) {
+      mismatches.push({
+        area: 'v4 Core Interactive Surfaces',
+        rendered: `cmd=${extracted.hasCmdPalette}, cs-modal=${extracted.hasCsModal}, fr-lightbox=${extracted.hasFrLightbox}, tathya=${extracted.hasTathyaWorkbench}`,
+        contentJson: 'All 4 v4 interactive surfaces required',
+        severity: 'HIGH / MISSING SURFACE',
+        detail: 'One or more v4 interactive containers (#cmd-palette, #cs-modal, #fr-lightbox, #tathya-workbench) missing.'
+      });
     }
 
     // 5. Audit Venture Statuses vs content.json

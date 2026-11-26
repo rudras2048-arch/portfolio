@@ -72,12 +72,23 @@ async function testMobileHero() {
         });
 
         const ctas = Array.from(document.querySelectorAll('.hero-actions a')).map(a => ({
+          href: a.getAttribute('href'),
           text: a.innerText.trim(),
           className: a.className,
           bg: window.getComputedStyle(a).backgroundColor,
           color: window.getComputedStyle(a).color,
           fontSize: window.getComputedStyle(a).fontSize
         }));
+
+        const sectionOrder = Array.from(document.querySelectorAll('section[id]'))
+          .map(s => s.id)
+          .filter(id => ['hero', 'ventures', 'competitions', 'about', 'contact'].includes(id));
+
+        const overflowPx = Math.max(
+          0,
+          document.documentElement.scrollWidth - window.innerWidth,
+          document.body.scrollWidth - window.innerWidth
+        );
 
         const footer = document.querySelector('footer.site-footer');
         const footerLinks = footer ? Array.from(footer.querySelectorAll('a')).map(a => ({
@@ -104,6 +115,8 @@ async function testMobileHero() {
 
         return {
           innerWidth: window.innerWidth,
+          overflowPx,
+          sectionOrder,
           headline: {
             text: headline ? headline.innerText.trim().replace(/\\s+/g, ' ') : null,
             right: headlineRect ? Math.round(headlineRect.right) : null,
@@ -136,6 +149,8 @@ async function testMobileHero() {
       console.log(`  Card ${i+1}: "${c.val}" (${c.valFontSize}) | "${c.lbl}" (${c.lblFontSize}) | "${c.desc}" (${c.descFontSize}) | Clipped: ${c.clippedRight}`);
     });
     console.log('\nHero CTAs:', heroAudit.ctas);
+    console.log('\nSection Order:', heroAudit.sectionOrder.join(' -> '));
+    console.log('Horizontal Overflow (375px):', heroAudit.overflowPx + 'px');
     console.log('\nFooter Conversion Links:', heroAudit.footerLinks);
     console.log('\nSub-12px elements in DOM count:', heroAudit.sub12Count);
     if (heroAudit.sub12Count > 0) {
@@ -145,8 +160,13 @@ async function testMobileHero() {
     await client.close();
     await server.stop();
 
+    const venturesFirst = heroAudit.sectionOrder.join('>') === 'hero>ventures>competitions>about>contact';
+    const hasVenturesCta = heroAudit.ctas.some(c => c.href === '#ventures');
     const passed = !heroAudit.headline.clipped &&
                    !heroAudit.headline.staggerClipped &&
+                   heroAudit.overflowPx === 0 &&
+                   venturesFirst &&
+                   hasVenturesCta &&
                    heroAudit.statCards.length === 4 &&
                    heroAudit.statCards.every(c => !c.clippedRight && parseFloat(c.valFontSize) >= 28 && parseFloat(c.lblFontSize) >= 13) &&
                    heroAudit.footerLinks.length >= 3 &&

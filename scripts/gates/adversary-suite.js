@@ -271,7 +271,7 @@ async function runAdversarialSuite() {
       domCheck = await client.evaluate(`
         (() => {
           const bodyStyle = window.getComputedStyle(document.body);
-          const sections = ['#hero', '#about', '#competitions', '#ventures', '#contact'];
+          const sections = ['#hero', '#ventures', '#competitions', '#about', '#contact'];
           const sectionStates = sections.map(sel => {
             const el = document.querySelector(sel);
             if (!el) return { selector: sel, found: false };
@@ -287,7 +287,7 @@ async function runAdversarialSuite() {
 
           // Check all reveal elements
           const zeroOpacityEls = [];
-          for (const el of document.querySelectorAll('.reveal, .ab-reveal, .stat-card, .case-card, .venture-card, .contact-card, .ab-card, .ab-milestone')) {
+          for (const el of document.querySelectorAll('.reveal, .ab-reveal, .stat-card, .case-card, .fr-card, .fr-compact-card, .venture-card, .contact-card, .ab-card, .ab-milestone')) {
             const s = window.getComputedStyle(el);
             if (s.opacity === '0' || s.visibility === 'hidden') {
               zeroOpacityEls.push({
@@ -383,19 +383,25 @@ async function runAdversarialSuite() {
           }
         }
 
-        // Verify key structural elements rendered
+        // Verify key structural elements rendered in v4 order
         const hasHero = !!document.querySelector('#hero');
         const hasAbout = !!document.querySelector('#about');
         const hasComps = !!document.querySelector('#competitions');
         const hasVentures = !!document.querySelector('#ventures');
         const hasContact = !!document.querySelector('#contact');
+        const sectionIds = Array.from(document.querySelectorAll('section[id]'))
+          .map(s => s.id)
+          .filter(id => ['hero', 'ventures', 'competitions', 'about', 'contact'].includes(id));
+        const v4OrderOk = sectionIds.join('>') === 'hero>ventures>competitions>about>contact';
 
         return {
           fcpMs: Math.round(fcp),
           domContentLoadedMs: Math.round(nav.domContentLoadedEventEnd - nav.startTime) || 0,
           clsScore: Math.round(clsScore * 1000) / 1000,
           shiftCount: shifts.length,
-          structuralIntegrity: hasHero && hasAbout && hasComps && hasVentures && hasContact
+          v4OrderOk,
+          sectionOrder: sectionIds,
+          structuralIntegrity: hasHero && hasAbout && hasComps && hasVentures && hasContact && v4OrderOk
         };
       })()
     `);
