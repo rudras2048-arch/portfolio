@@ -64,6 +64,6 @@ Thesis: I build software systems and stress-test commercial models in live compe
 - Problem: Cloud telemetry leaks and context switching fragment developer focus.
 - Status: Local build · Python + native OS webview & 16-bit math.sin audio
 ### Krama (क्रम) (SYSTEM UTILITY // ACADEMIC OS · STUDENT UTILITY)
-- Thesis: An offline-first academic schedule optimization and attendance recovery calculus utility designed to eliminate surprise eligibility shortages below the mandatory 75% threshold.
+- Thesis: An offline-first academic schedule overlay and attendance recovery calculus extension (published as bunkr) to prevent dipping below the mandatory 75% eligibility cutoff.
 - Problem: Mandatory attendance cutoffs (75%) trigger sudden academic disqualifications without proactive recovery visibility.
-- Status: Student utility · offline-first recovery calculus
+- Status: Student utility · Chrome MV3 extension + Node/Express overlay (bunkr)

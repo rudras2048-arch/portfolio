@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-26T12:43:13.813Z",
+  "timestamp": "2026-11-26T18:14:23.957Z",
   "viewports": {
     "320px": {
       "name": "Ultra-Narrow Mobile (320x568)",
@@ -11,7 +11,7 @@
         "bodyScrollWidth": 320,
         "hasOverflow": false,
         "overflowPx": 0,
-        "overflowingElementsCount": 7,
+        "overflowingElementsCount": 4,
         "topOverflowing": [
           {
             "tag": "div",
@@ -44,19 +44,10 @@
             "tag": "span",
             "id": null,
             "className": "cm",
-            "width": 338.4,
-            "right": 384.4,
-            "overflowPx": 64.4,
+            "width": 352.5,
+            "right": 396.5,
+            "overflowPx": 76.5,
             "snippet": "$ tathya eval --lang haryanvi --set gov-"
-          },
-          {
-            "tag": "span",
-            "id": null,
-            "className": "cm",
-            "width": 374.4,
-            "right": 420.4,
-            "overflowPx": 100.4,
-            "snippet": "$ stratum simulate --scenario \"cpm_volat"
           }
         ]
       },
@@ -118,22 +109,22 @@
         {
           "tagName": "A",
           "id": "",
+          "className": "",
+          "text": "00PROJECTS",
+          "ariaLabel": null
+        },
+        {
+          "tagName": "A",
+          "id": "",
+          "className": "",
+          "text": "01WINS",
+          "ariaLabel": null
+        },
+        {
+          "tagName": "A",
+          "id": "",
           "className": "ab-nav-link",
-          "text": "00ABOUT",
-          "ariaLabel": null
-        },
-        {
-          "tagName": "A",
-          "id": "",
-          "className": "",
-          "text": "01RECORD",
-          "ariaLabel": null
-        },
-        {
-          "tagName": "A",
-          "id": "",
-          "className": "",
-          "text": "02VENTURES",
+          "text": "02ABOUT",
           "ariaLabel": null
         },
         {
@@ -147,7 +138,7 @@
           "tagName": "BUTTON",
           "id": "rm-toggle",
           "className": "rm-toggle-btn",
-          "text": "EXECUTIVE\nRECRUITER MODE\n30S V",
+          "text": "EXECUTIVE\nRECRUITER BRIEF\n30S ",
           "ariaLabel": null
         },
         {
@@ -168,7 +159,7 @@
           "tagName": "A",
           "id": "",
           "className": "btn-solid hero-btn-primary",
-          "text": "VIEW RECORD\n↓",
+          "text": "EXPLORE PROJECTS\n↓",
           "ariaLabel": null
         }
       ]
@@ -206,7 +197,7 @@
         "isOpen": false,
         "activeTag": "BUTTON",
         "activeId": "",
-        "activeClass": "cs-deepdive-btn fr-deepdive-btn"
+        "activeClass": "cs-deepdive-btn fr-deepdive-btn fr-view-details-btn"
       },
       "screenshot": "cs-modal-open.png",
       "passed": true
@@ -221,6 +212,22 @@
         "isOpen": false
       },
       "screenshot": "fr-lightbox-open.png",
+      "passed": true
+    },
+    {
+      "step": "cmd_palette_keyboard",
+      "triggerFound": true,
+      "dialogFound": true,
+      "stateOpen": {
+        "isOpen": true,
+        "activeId": "cmd-palette-input",
+        "commandCount": 12
+      },
+      "stateClosed": {
+        "isOpen": false,
+        "activeId": "cmd-palette-trigger"
+      },
+      "screenshot": "cmd-palette-open.png",
       "passed": true
     }
   ]

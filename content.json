@@ -19,8 +19,8 @@
     "linkedin": "https://www.linkedin.com/in/rudra-sharma-7bb78b410/",
     "resume_url": "assets/rudra-sharma-resume.pdf",
     "github": "https://github.com/rudras2048-arch",
-    "twitter": "TBD",
-    "location": "TBD"
+    "twitter": null,
+    "location": null
   },
   "hero": {
     "kicker": "First-Year B.Tech CS & Data Science · Builder · Rishihood '30",
@@ -124,7 +124,7 @@
         ]
       },
       "team": {
-        "squad_name": "TBD",
+        "squad_name": null,
         "size": 4,
         "rudra_role": "Curiosity Thesis & Live Quiz Lead",
         "members": [
@@ -192,15 +192,15 @@
       ],
       "field_context": "Competing against MBA cohorts from top B-schools across India.",
       "financials": {
-        "starting_capital_inr": "TBD",
-        "ending_fund_inr": "TBD",
-        "multiplier": "TBD",
-        "time_window_minutes": "TBD",
-        "total_costs_inr": "TBD",
-        "cost_items": "TBD",
-        "total_service_revenue_inr": "TBD",
-        "cash_prize_inr": "TBD",
-        "services_sold_count": "TBD",
+        "starting_capital_inr": null,
+        "ending_fund_inr": null,
+        "multiplier": null,
+        "time_window_minutes": null,
+        "total_costs_inr": null,
+        "cost_items": null,
+        "total_service_revenue_inr": null,
+        "cash_prize_inr": null,
+        "services_sold_count": null,
         "service_breakdown": []
       },
       "team": {
@@ -224,7 +224,7 @@
         "setup": "A national marketing fest challenge with ~700 registered teams where squads had to sell a telephone using Bollywood-inspired characters.",
         "key_decision": "Led \"Team Big 4\" as a first-year undergrad Team Lead—coordinating telephone market research, leading the live stage commercial pitch, and supporting the team's promotional video reel alongside Sahaj's character mimicry act.",
         "result": "Cleared screening rounds to finish in the Top 10 National Finalists, ranking in the top 10 of ~700 teams, most of them postgraduate B-school cohorts.",
-        "takeaway": "TBD"
+        "takeaway": null
       },
       "telemetry": [
         {
@@ -273,24 +273,23 @@
       ],
       "field_context": "Pre-college venture incubator covering AI, product design, psychology, and startup fundamentals.",
       "financials": {
-        "starting_capital_inr": "TBD",
-        "ending_fund_inr": "TBD",
-        "multiplier": "TBD",
-        "time_window_minutes": "TBD",
-        "total_costs_inr": "TBD",
-        "cost_items": "TBD",
-        "total_service_revenue_inr": "TBD",
-        "cash_prize_inr": "TBD",
-        "services_sold_count": "TBD",
+        "starting_capital_inr": null,
+        "ending_fund_inr": null,
+        "multiplier": null,
+        "time_window_minutes": null,
+        "total_costs_inr": null,
+        "cost_items": null,
+        "total_service_revenue_inr": null,
+        "cash_prize_inr": null,
+        "services_sold_count": null,
         "service_breakdown": []
       },
       "team": {
-        "squad_name": "TBD",
-        "size": "TBD",
+        "squad_name": null,
+        "size": null,
         "rudra_role": "Venture Builder & Pitch Presenter",
         "members": [
-          "Rudra Sharma",
-          "TBD"
+          "Rudra Sharma"
         ],
         "role": "Venture Builder & Pitch Presenter"
       },
@@ -302,7 +301,7 @@
         "setup": "Selected for a 7-day pre-college venture sprint at Rishihood University covering AI, product design, psychology, and startup fundamentals.",
         "key_decision": "Built a functional startup web prototype from scratch during the 7 days and put it in front of people rather than stopping at slide decks.",
         "result": "Pitched live on Demo Day and finished as the #1 Overall Winning Team across all participating cohorts.",
-        "takeaway": "TBD"
+        "takeaway": null
       },
       "telemetry": [
         {
@@ -351,19 +350,19 @@
       ],
       "field_context": "Offline university brand pitch sprint representing Rishihood University.",
       "financials": {
-        "starting_capital_inr": "TBD",
-        "ending_fund_inr": "TBD",
-        "multiplier": "TBD",
+        "starting_capital_inr": null,
+        "ending_fund_inr": null,
+        "multiplier": null,
         "time_window_minutes": 45,
-        "total_costs_inr": "TBD",
-        "cost_items": "TBD",
-        "total_service_revenue_inr": "TBD",
+        "total_costs_inr": null,
+        "cost_items": null,
+        "total_service_revenue_inr": null,
         "cash_prize_inr": 1100,
-        "services_sold_count": "TBD",
+        "services_sold_count": null,
         "service_breakdown": []
       },
       "team": {
-        "squad_name": "TBD",
+        "squad_name": null,
         "size": 4,
         "rudra_role": "Pitch Presenter & Campaign Strategist",
         "members": [
@@ -384,7 +383,7 @@
         "setup": "Represented Rishihood University offline at DCRUST E-Summit '26. Teams were assigned a consumer soap brand and given 45 minutes to build a full campaign from scratch.",
         "key_decision": "Divided the 45-minute window across four concrete deliverables—a promotional poster, a short filmed ad, a live skit, and a product pitch for the stage round.",
         "result": "Finished 3rd Position Podium overall and won the ₹1,100 cash prize.",
-        "takeaway": "TBD"
+        "takeaway": null
       },
       "telemetry": [
         {
@@ -453,7 +452,7 @@
         ]
       },
       "team": {
-        "squad_name": "TBD",
+        "squad_name": null,
         "size": 1,
         "rudra_role": "Solo Field Runner",
         "members": [
@@ -517,19 +516,19 @@
       ],
       "field_context": "Collegiate product pitching challenge.",
       "financials": {
-        "starting_capital_inr": "TBD",
-        "ending_fund_inr": "TBD",
-        "multiplier": "TBD",
-        "time_window_minutes": "TBD",
-        "total_costs_inr": "TBD",
-        "cost_items": "TBD",
-        "total_service_revenue_inr": "TBD",
+        "starting_capital_inr": null,
+        "ending_fund_inr": null,
+        "multiplier": null,
+        "time_window_minutes": null,
+        "total_costs_inr": null,
+        "cost_items": null,
+        "total_service_revenue_inr": null,
         "cash_prize_inr": 0,
-        "services_sold_count": "TBD",
+        "services_sold_count": null,
         "service_breakdown": []
       },
       "team": {
-        "squad_name": "TBD",
+        "squad_name": null,
         "size": 3,
         "rudra_role": "Co-Presenter & Concept Strategist",
         "members": [
@@ -595,19 +594,19 @@
       ],
       "field_context": "Collegiate dynamic impromptu debate where speakers must switch argumentation sides when judges clap.",
       "financials": {
-        "starting_capital_inr": "TBD",
-        "ending_fund_inr": "TBD",
-        "multiplier": "TBD",
-        "time_window_minutes": "TBD",
-        "total_costs_inr": "TBD",
-        "cost_items": "TBD",
-        "total_service_revenue_inr": "TBD",
+        "starting_capital_inr": null,
+        "ending_fund_inr": null,
+        "multiplier": null,
+        "time_window_minutes": null,
+        "total_costs_inr": null,
+        "cost_items": null,
+        "total_service_revenue_inr": null,
         "cash_prize_inr": 0,
-        "services_sold_count": "TBD",
+        "services_sold_count": null,
         "service_breakdown": []
       },
       "team": {
-        "squad_name": "TBD",
+        "squad_name": null,
         "size": 3,
         "rudra_role": "Team Debater",
         "members": [
@@ -673,7 +672,6 @@
       ],
       "terminal_preview": {
         "filename": "tathya-verify.sh",
-        "badge": "SIMULATED PREVIEW",
         "command": "tathya eval --lang haryanvi --set gov-schemes",
         "lines": [
           {
@@ -694,8 +692,8 @@
       },
       "proof_asset": {
         "status": "unlinked",
-        "url": "TBD",
-        "alt": "TBD"
+        "url": null,
+        "alt": null
       },
       "action_cta": {
         "label": "Talk to me about Tathya",
@@ -719,7 +717,6 @@
       ],
       "terminal_preview": {
         "filename": "stratum-engine.py",
-        "badge": "SIMULATED PREVIEW",
         "command": "stratum simulate --scenario \"cpm_volatility_shock\"",
         "lines": [
           {
@@ -740,14 +737,14 @@
       },
       "proof_asset": {
         "status": "unlinked",
-        "url": "assets/stratum-preview.png",
-        "alt": "Stratum simulation engine preview"
+        "url": null,
+        "alt": null
       },
       "action_cta": {
         "label": "Talk to me about Stratum",
         "target": "#contact"
       },
-      "evidence_url": "assets/stratum-preview.png"
+      "evidence_url": null
     },
     {
       "id": "flow-state",
@@ -766,7 +763,6 @@
       ],
       "terminal_preview": {
         "filename": "flowstate-core.py",
-        "badge": "SIMULATED PREVIEW",
         "command": "flowstate run --zero-oauth --audio procedural_sine",
         "lines": [
           {
@@ -802,32 +798,31 @@
       "category": "SYSTEM UTILITY // ACADEMIC OS",
       "badge": "STUDENT UTILITY",
       "status": "building",
-      "status_detail": "Student utility · offline-first recovery calculus",
-      "thesis": "An offline-first academic schedule optimization and attendance recovery calculus utility designed to eliminate surprise eligibility shortages below the mandatory 75% threshold.",
+      "status_detail": "Student utility · Chrome MV3 extension + Node/Express overlay (bunkr)",
+      "thesis": "An offline-first academic schedule overlay and attendance recovery calculus extension (published as bunkr) to prevent dipping below the mandatory 75% eligibility cutoff.",
       "problem": "Mandatory attendance cutoffs (75%) trigger sudden academic disqualifications without proactive recovery visibility.",
       "features": [
-        "Automated timetable JSON ingestion",
-        "Safe leave buffer calculation and recovery calculus",
-        "Encrypted local SQLite storage with zero account creation required"
+        "JavaScript Chrome MV3 extension & userscript with Node/Express local tooling",
+        "Safe leave buffer calculation and 75% recovery calculus",
+        "Local browser storage via chrome.storage.local with zero external account creation"
       ],
       "terminal_preview": {
-        "filename": "krama-calc.py",
-        "badge": "SIMULATED PREVIEW",
-        "command": "krama analyze --timetable schedule.json --threshold 75%",
+        "filename": "bunkr-engine.js",
+        "command": "krama analyze --threshold 75%",
         "lines": [
           {
             "type": "comment",
-            "text": "$ krama analyze --timetable schedule.json --threshold 75%"
+            "text": "$ krama analyze --threshold 75%"
           },
           {
             "type": "status",
             "prefix": "[STATUS]",
-            "text": "Current: 68.4% | Target threshold: 75.0%"
+            "text": "Current: 68.0% (17/25) | Target threshold: 75.0%"
           },
           {
             "type": "recovery",
             "prefix": "[RECOVERY]",
-            "text": "Attend next 4 consecutive sessions to recover margin"
+            "text": "Attend next 7 consecutive sessions to recover margin"
           }
         ]
       },
@@ -836,6 +831,7 @@
         "url": "assets/krama-preview.jpg",
         "alt": "Krama schedule optimization preview"
       },
+      "repo_url": "https://github.com/rudras2048-arch/bunkr",
       "action_cta": {
         "label": "Inquire About Krama",
         "target": "#contact"

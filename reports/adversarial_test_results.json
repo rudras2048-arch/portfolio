@@ -38,42 +38,15 @@
           "tag": "span",
           "id": null,
           "className": "cm",
-          "width": 338.4,
-          "right": 384.4,
-          "overflowPx": 64.4,
+          "width": 352.5,
+          "right": 396.5,
+          "overflowPx": 76.5,
           "snippet": "$ tathya eval --lang haryanvi --set gov-"
-        },
-        {
-          "tag": "span",
-          "id": null,
-          "className": "cm",
-          "width": 374.4,
-          "right": 420.4,
-          "overflowPx": 100.4,
-          "snippet": "$ stratum simulate --scenario \"cpm_volat"
-        },
-        {
-          "tag": "span",
-          "id": null,
-          "className": "cm",
-          "width": 374.4,
-          "right": 420.4,
-          "overflowPx": 100.4,
-          "snippet": "$ flowstate run --zero-oauth --audio pro"
-        },
-        {
-          "tag": "span",
-          "id": null,
-          "className": "cm",
-          "width": 410.4,
-          "right": 456.4,
-          "overflowPx": 136.4,
-          "snippet": "$ krama analyze --timetable schedule.jso"
         }
       ],
       "illegibleTextCount": 0,
       "illegibleTextSamples": [],
-      "totalTouchTargets": 59,
+      "totalTouchTargets": 49,
       "tinyTargetsCount": 0,
       "tinyTargets": []
     },
@@ -91,7 +64,7 @@
       "cursorAnim": "none",
       "cursorOpacity": "1",
       "hasCursor": true,
-      "revealsCount": 37,
+      "revealsCount": 31,
       "revealsStatic": true,
       "revealsFailing": []
     },
@@ -110,7 +83,7 @@
           "display": "flex"
         },
         {
-          "selector": "#about",
+          "selector": "#ventures",
           "found": true,
           "opacity": "1",
           "visibility": "visible",
@@ -124,7 +97,7 @@
           "display": "block"
         },
         {
-          "selector": "#ventures",
+          "selector": "#about",
           "found": true,
           "opacity": "1",
           "visibility": "visible",
@@ -146,10 +119,18 @@
   "c4_slow3g": {
     "passed": true,
     "clsAndMetrics": {
-      "fcpMs": 3980,
-      "domContentLoadedMs": 16627,
+      "fcpMs": 4020,
+      "domContentLoadedMs": 16954,
       "clsScore": 0,
       "shiftCount": 0,
+      "v4OrderOk": true,
+      "sectionOrder": [
+        "hero",
+        "ventures",
+        "competitions",
+        "about",
+        "contact"
+      ],
       "structuralIntegrity": true
     },
     "screenshot": "/Users/rudrasharma/Desktop/portfolio\\/portfolio/reports/adversarial-slow3g.png"

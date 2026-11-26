@@ -22,22 +22,26 @@ window.__PORTFOLIO_CONTENT__ = (function() {
     const burger = document.getElementById('burger');
     const mobileMenu = document.getElementById('mobileMenu');
     if (burger && mobileMenu) {
-      burger.addEventListener('click', () => {
-        const open = document.body.classList.toggle('menu-open');
+      function setMobileMenuOpen(open) {
+        document.body.classList.toggle('menu-open', open);
         burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        mobileMenu.setAttribute('aria-hidden', open ? 'false' : 'true');
+        if (open) mobileMenu.removeAttribute('inert');
+        else mobileMenu.setAttribute('inert', '');
+      }
+      burger.addEventListener('click', () => {
+        setMobileMenuOpen(!document.body.classList.contains('menu-open'));
       });
       document.querySelectorAll('#mobileMenu a, #mobileMenu button:not(#rm-toggle-mobile)').forEach(a => {
         a.addEventListener('click', () => {
-          document.body.classList.remove('menu-open');
-          burger.setAttribute('aria-expanded', 'false');
+          setMobileMenuOpen(false);
         });
       });
       const rmToggleMobile = document.getElementById('rm-toggle-mobile');
       if (rmToggleMobile) {
         rmToggleMobile.addEventListener('click', (e) => {
           e.preventDefault();
-          document.body.classList.remove('menu-open');
-          burger.setAttribute('aria-expanded', 'false');
+          setMobileMenuOpen(false);
           const rmToggle = document.getElementById('rm-toggle');
           if (rmToggle) {
             rmToggle.click();
@@ -47,14 +51,13 @@ window.__PORTFOLIO_CONTENT__ = (function() {
       }
       mobileMenu.addEventListener('click', (e) => {
         if (e.target === mobileMenu) {
-          document.body.classList.remove('menu-open');
-          burger.setAttribute('aria-expanded', 'false');
+          setMobileMenuOpen(false);
         }
       });
       document.addEventListener('keydown', e => {
         if (e.key === 'Escape' && document.body.classList.contains('menu-open')) {
-          document.body.classList.remove('menu-open');
-          burger.setAttribute('aria-expanded', 'false');
+          setMobileMenuOpen(false);
+          burger.focus();
         }
       });
     }
@@ -994,12 +997,12 @@ window.__PORTFOLIO_CONTENT__ = (function() {
         toggleBtn.setAttribute('aria-pressed', 'false');
         toggleBtn.setAttribute('aria-expanded', 'false');
         toggleBtn.setAttribute('aria-controls', 'rm-summary-drawer');
-        toggleBtn.setAttribute('aria-label', 'Toggle Recruiter Mode (30-second executive view)');
+        toggleBtn.setAttribute('title', 'Toggle 30-second executive view');
         toggleBtn.type = 'button';
         toggleBtn.innerHTML = `
           <span class="rm-toggle-beacon" aria-hidden="true"></span>
-          <span class="rm-toggle-badge">EXECUTIVE</span>
-          <span class="rm-toggle-label">Recruiter Mode</span>
+          <span class="rm-toggle-badge" aria-hidden="true">EXECUTIVE</span>
+          <span class="rm-toggle-label">Recruiter Brief</span>
           <span class="rm-toggle-shortcut" aria-hidden="true">30s view</span>
         `;
         const burger = nav.querySelector('#burger');
@@ -1138,6 +1141,10 @@ window.__PORTFOLIO_CONTENT__ = (function() {
         rmToggleMobile.setAttribute('aria-expanded', nextActive ? 'true' : 'false');
       }
 
+      document.querySelectorAll('#hero-rm-btn, [data-open-recruiter]').forEach(function(btn) {
+        btn.setAttribute('aria-expanded', nextActive ? 'true' : 'false');
+      });
+
       // Update Drawer ARIA & visibility
       if (nextActive) {
         drawerEl.hidden = false;
@@ -1192,6 +1199,19 @@ window.__PORTFOLIO_CONTENT__ = (function() {
       });
     }
 
+    // Bind Hero 30s Recruiter Brief CTA & About [data-open-recruiter] buttons to #rm-toggle.click()
+    document.querySelectorAll('#hero-rm-btn, [data-open-recruiter]').forEach(function(btn) {
+      if (!btn.dataset.rmOpenBound) {
+        btn.dataset.rmOpenBound = 'true';
+        btn.setAttribute('aria-controls', 'rm-summary-drawer');
+        btn.setAttribute('aria-expanded', getState() ? 'true' : 'false');
+        btn.addEventListener('click', function(e) {
+          e.preventDefault();
+          toggleBtn.click();
+        });
+      }
+    });
+
     // Bind Close Button inside Drawer (avoid multiple bindings)
     const closeBtn = drawerEl.querySelector('#rm-close-btn');
     if (closeBtn && !closeBtn.dataset.rmBound) {
@@ -1217,7 +1237,7 @@ window.__PORTFOLIO_CONTENT__ = (function() {
           const csModal = document.getElementById('cs-modal');
           const frLightbox = document.getElementById('fr-lightbox');
           const mobileMenu = document.getElementById('mobileMenu');
-          if ((cmdPal && cmdPal.open) || (csModal && csModal.open) || (frLightbox && frLightbox.open) || (mobileMenu && mobileMenu.classList.contains('open'))) {
+          if ((cmdPal && cmdPal.open) || (csModal && csModal.open) || (frLightbox && frLightbox.open) || document.body.classList.contains('menu-open')) {
             return;
           }
           if (window.__RECRUITER_MODE && window.__RECRUITER_MODE.active) {
@@ -1283,50 +1303,32 @@ window.__PORTFOLIO_CONTENT__ = (function() {
     const data = getPortfolioData(content);
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // 1. Ensure DOM Section Mount (Inserted between #hero and #competitions)
+    // 1. Ensure DOM Section Mount (Respect flipped section order: 00 Ventures -> 01 Competitions -> 02 About -> 03 Contact)
     let section = document.getElementById('about');
     if (!section) {
-      // Find template or create element
       const template = document.querySelector('section#about.ab-section');
       if (template) {
         section = template;
       }
     }
 
-    if (section) {
-      const competitions = document.getElementById('competitions');
-      const hero = document.getElementById('hero');
-      if (competitions && competitions.parentNode) {
-        // Guarantee insertion immediately BEFORE #competitions
-        if (section.nextElementSibling !== competitions) {
-          competitions.parentNode.insertBefore(section, competitions);
-        }
-      } else if (hero && hero.parentNode) {
-        // Or immediately AFTER #hero
-        if (hero.nextElementSibling !== section) {
-          hero.parentNode.insertBefore(section, hero.nextSibling);
-        }
-      }
-    }
-
-    // 2. Hook Nav Item into .nav-links without breaking existing order
+    // 2. Hook Nav Item into .nav-links at 02 position if missing
     const navLinks = document.querySelector('.nav-links');
     if (navLinks) {
       let aboutNavLi = navLinks.querySelector('a[href="#about"]')?.parentElement;
       if (!aboutNavLi) {
         aboutNavLi = document.createElement('li');
-        aboutNavLi.innerHTML = '<a href="#about" class="ab-nav-link"><span class="idx">00</span>About</a>';
-        
-        const compLi = navLinks.querySelector('a[href="#competitions"]')?.parentElement;
-        if (compLi) {
-          navLinks.insertBefore(aboutNavLi, compLi);
+        aboutNavLi.innerHTML = '<a href="#about" class="ab-nav-link"><span class="idx">02</span>About</a>';
+        const contactLi = navLinks.querySelector('a[href="#contact"]')?.parentElement;
+        if (contactLi) {
+          navLinks.insertBefore(aboutNavLi, contactLi);
         } else {
-          navLinks.insertBefore(aboutNavLi, navLinks.firstChild);
+          navLinks.appendChild(aboutNavLi);
         }
       }
     }
 
-    // 3. Hook Nav Item into #mobileMenu without breaking existing order
+    // 3. Hook Nav Item into #mobileMenu at 02 position if missing
     const mobileMenu = document.getElementById('mobileMenu');
     if (mobileMenu) {
       let aboutMobileA = mobileMenu.querySelector('a[href="#about"]');
@@ -1334,20 +1336,21 @@ window.__PORTFOLIO_CONTENT__ = (function() {
         aboutMobileA = document.createElement('a');
         aboutMobileA.href = '#about';
         aboutMobileA.className = 'ab-mobile-link';
-        aboutMobileA.innerHTML = '<span class="idx">00</span>About &amp; Trajectory';
+        aboutMobileA.innerHTML = '<span class="idx">02</span>About &amp; Background';
 
-        // Ensure clicking closes mobile drawer
         aboutMobileA.addEventListener('click', function() {
           document.body.classList.remove('menu-open');
           const burger = document.getElementById('burger');
           if (burger) burger.setAttribute('aria-expanded', 'false');
+          mobileMenu.setAttribute('aria-hidden', 'true');
+          mobileMenu.setAttribute('inert', '');
         });
 
-        const compMobileA = mobileMenu.querySelector('a[href="#competitions"]');
-        if (compMobileA) {
-          mobileMenu.insertBefore(aboutMobileA, compMobileA);
+        const contactMobileA = mobileMenu.querySelector('a[href="#contact"]');
+        if (contactMobileA) {
+          mobileMenu.insertBefore(aboutMobileA, contactMobileA);
         } else {
-          mobileMenu.insertBefore(aboutMobileA, mobileMenu.firstChild);
+          mobileMenu.appendChild(aboutMobileA);
         }
       }
     }
@@ -1752,7 +1755,7 @@ window.__PORTFOLIO_CONTENT__ = (function() {
       const icon = trigger.querySelector('.cs-trigger-icon, .cs-trigger__icon');
       if (icon) icon.textContent = '−';
       const label = trigger.querySelector('.cs-trigger-label');
-      if (label) label.textContent = 'Collapse Deep-Dive';
+      if (label) label.textContent = 'Collapse Details';
 
       drawer.hidden = false;
       drawer.removeAttribute('hidden');
@@ -1779,7 +1782,7 @@ window.__PORTFOLIO_CONTENT__ = (function() {
       const icon = trigger.querySelector('.cs-trigger-icon, .cs-trigger__icon');
       if (icon) icon.textContent = '+';
       const label = trigger.querySelector('.cs-trigger-label');
-      if (label) label.textContent = 'Deep Dive: Systems & Retrospective';
+      if (label) label.textContent = 'View Details: Architecture & Retrospective';
 
       drawer.classList.remove('cs-open');
 
@@ -1936,7 +1939,7 @@ window.__PORTFOLIO_CONTENT__ = (function() {
   }
 })();
 
-  /* --- 8. Telemetry & Audited Unit Economics Modal Engine --- */
+  /* --- 8. Telemetry & Storytelling Case Details Modal Engine --- */
   window.initTelemetryModal = function(content) {
     function getPortfolioDataSafe(c) {
       if (c && typeof c === 'object') return c;
@@ -1946,6 +1949,16 @@ window.__PORTFOLIO_CONTENT__ = (function() {
         try { return JSON.parse(el.textContent); } catch (e) {}
       }
       return null;
+    }
+
+    function escapeHtmlStr(str) {
+      if (str === undefined || str === null) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
     function formatINR(val) {
@@ -1961,45 +1974,126 @@ window.__PORTFOLIO_CONTENT__ = (function() {
     const modal = document.getElementById('cs-modal');
     if (!modal) return { open: function() {}, close: function() {} };
 
+    const modalWindow = modal.querySelector('.cs-modal__window');
     const modalBody = document.getElementById('cs-modal-body');
+    const modalBadge = document.getElementById('cs-modal-badge');
     const modalTitle = document.getElementById('cs-modal-title');
     const modalMeta = document.getElementById('cs-modal-meta');
     const closeBtn = document.getElementById('cs-modal-close');
     const backdrop = document.getElementById('cs-modal-backdrop');
 
     let previousActiveElement = null;
+    let activeTriggerBtn = null;
 
-    function openModal(compId) {
+    function openModal(compId, triggerEl) {
       if (!data || !Array.isArray(data.competitions)) return;
       const comp = data.competitions.find(c => c.id === compId) || data.competitions[0];
       if (!comp) return;
 
-      previousActiveElement = document.activeElement;
+      previousActiveElement = triggerEl || document.activeElement;
+      if (activeTriggerBtn && activeTriggerBtn !== triggerEl) {
+        activeTriggerBtn.setAttribute('aria-expanded', 'false');
+      }
+      activeTriggerBtn = triggerEl || document.querySelector('.cs-deepdive-btn[data-comp-id="' + comp.id + '"], .fr-view-details-btn[data-comp-id="' + comp.id + '"]');
+      if (activeTriggerBtn) {
+        activeTriggerBtn.setAttribute('aria-expanded', 'true');
+      }
+
       window.__ACTIVE_CASE_STUDY = window.__ACTIVE_CASE_STUDY || {};
-      window.__ACTIVE_CASE_STUDY.currentId = compId;
+      window.__ACTIVE_CASE_STUDY.currentId = comp.id;
       window.__ACTIVE_CASE_STUDY.previousActiveElement = previousActiveElement;
 
-      if (modalTitle) modalTitle.textContent = comp.title;
-      if (modalMeta) modalMeta.textContent = (comp.placement || 'Podium') + ' · ' + (comp.host || '') + (comp.event ? ' · ' + comp.event : '') + (comp.date ? ' (' + comp.date + ')' : '');
+      // 1. Highlight Outcome Pill + Meta at top
+      if (modalBadge) modalBadge.textContent = comp.placement || 'Case Breakdown';
+      if (modalTitle) modalTitle.textContent = comp.title || 'Case Breakdown';
+      if (modalMeta) {
+        const metaParts = [comp.host, comp.event, comp.date].filter(isPresent);
+        modalMeta.textContent = metaParts.join(' · ');
+      }
 
       let html = '';
 
-      // Financials Ledger
-      if (comp.financials) {
-        const fin = comp.financials;
-        html += '<div class="cs-modal-section">' +
-          '<h4 class="cs-modal-heading">Unit Economics & Financial Breakdown</h4>' +
-          '<div class="cs-telemetry-grid">' +
-            (isPresent(fin.starting_capital_inr) ? '<div class="cs-telemetry-cell"><span class="cs-telemetry-lbl">Starting Capital</span><span class="cs-telemetry-val">₹' + formatINR(fin.starting_capital_inr) + '</span></div>' : '') +
-            (isPresent(fin.ending_fund_inr) ? '<div class="cs-telemetry-cell"><span class="cs-telemetry-lbl">Ending Fund</span><span class="cs-telemetry-val cs-accent">₹' + formatINR(fin.ending_fund_inr) + '</span></div>' : '') +
-            (isPresent(fin.multiplier) ? '<div class="cs-telemetry-cell"><span class="cs-telemetry-lbl">Growth Multiplier</span><span class="cs-telemetry-val cs-accent">' + fin.multiplier + '</span></div>' : '') +
-            (isPresent(fin.time_window_minutes) ? '<div class="cs-telemetry-cell"><span class="cs-telemetry-lbl">Time Window</span><span class="cs-telemetry-val">' + fin.time_window_minutes + ' mins</span></div>' : '') +
-            (isPresent(fin.total_costs_inr) ? '<div class="cs-telemetry-cell"><span class="cs-telemetry-lbl">Total Costs</span><span class="cs-telemetry-val">₹' + formatINR(fin.total_costs_inr) + '</span></div>' : '') +
-            (isPresent(fin.cash_prize_inr) && Number(fin.cash_prize_inr) > 0 ? '<div class="cs-telemetry-cell"><span class="cs-telemetry-lbl">Cash Prize Won</span><span class="cs-telemetry-val cs-accent">₹' + formatINR(fin.cash_prize_inr) + '</span></div>' : '') +
-          '</div>';
+      // 2. What the Competition Was About (field_context + story.setup)
+      const arenaBrief = typeof comp.field_context === 'string'
+        ? comp.field_context
+        : (comp.field_context && isPresent(comp.field_context.brief) ? comp.field_context.brief : '');
+      const setupText = (comp.story && isPresent(comp.story.setup))
+        ? comp.story.setup
+        : (comp.field_context && typeof comp.field_context === 'object' && isPresent(comp.field_context.setup) ? comp.field_context.setup : '');
 
-        // Visual Proportional ROI Bar when ending_fund_inr is present
-        if (isPresent(fin.ending_fund_inr)) {
+      if (isPresent(arenaBrief) || isPresent(setupText)) {
+        html += '<div class="cs-modal-section">' +
+          '<h4 class="cs-modal-heading">What the Competition Was About</h4>' +
+          '<div class="cs-modal-story">' +
+            (isPresent(arenaBrief) ? '<p>' + escapeHtmlStr(arenaBrief) + '</p>' : '') +
+            (isPresent(setupText) && setupText !== arenaBrief ? '<p>' + escapeHtmlStr(setupText) + '</p>' : '') +
+          '</div>' +
+        '</div>';
+      }
+
+      // 3. How We Approached It & My Contribution (team.rudra_role, squad minus TBD, deliverables, story.key_decision)
+      const hasTeam = Boolean(comp.team);
+      const validMembers = hasTeam && Array.isArray(comp.team.members)
+        ? comp.team.members.filter(m => isPresent(m))
+        : [];
+      const validDeliverables = Array.isArray(comp.deliverables)
+        ? comp.deliverables.filter(d => isPresent(d))
+        : [];
+      const keyDecision = comp.story && isPresent(comp.story.key_decision) ? comp.story.key_decision : '';
+
+      if (hasTeam || validDeliverables.length > 0 || isPresent(keyDecision)) {
+        html += '<div class="cs-modal-section">' +
+          '<h4 class="cs-modal-heading">How We Approached It &amp; My Contribution</h4>' +
+          '<div class="cs-modal-split">' +
+            '<div class="cs-modal-story">' +
+              (hasTeam ? '<p><strong>My Role:</strong> <span class="cs-accent">' + escapeHtmlStr(comp.team.rudra_role || comp.team.role || 'Lead') + '</span></p>' : '') +
+              (hasTeam && isPresent(comp.team.squad_name) ? '<p><strong>Squad:</strong> ' + escapeHtmlStr(comp.team.squad_name) + (isPresent(comp.team.size) ? ' (' + escapeHtmlStr(comp.team.size) + ' members)' : '') + '</p>' : '') +
+              (validMembers.length > 0 ? '<p><strong>Teammates:</strong> ' + escapeHtmlStr(validMembers.join(', ')) + '</p>' : '') +
+              (isPresent(keyDecision) ? '<p><strong>Approach &amp; Execution:</strong> ' + escapeHtmlStr(keyDecision) + '</p>' : '') +
+            '</div>' +
+            (validDeliverables.length > 0 ? (
+              '<div>' +
+                '<p class="cs-modal-p"><strong>Shipped Deliverables</strong></p>' +
+                '<ul class="cs-modal-list">' +
+                  validDeliverables.map(d => '<li>▸ ' + escapeHtmlStr(d) + '</li>').join('') +
+                '</ul>' +
+              '</div>'
+            ) : '') +
+          '</div>' +
+        '</div>';
+      }
+
+      // 4. Key Numbers & Unit Economics (metrics grid + proportional ROI bar + itemized service table when present)
+      const fin = comp.financials || {};
+      const metricCells = [];
+      if (isPresent(fin.starting_capital_inr)) metricCells.push({ lbl: 'Starting Capital', val: '₹' + formatINR(fin.starting_capital_inr), accent: false });
+      if (isPresent(fin.ending_fund_inr)) metricCells.push({ lbl: 'Ending Fund', val: '₹' + formatINR(fin.ending_fund_inr), accent: true });
+      if (isPresent(fin.multiplier)) metricCells.push({ lbl: 'Growth Multiplier', val: fin.multiplier, accent: true });
+      if (isPresent(fin.time_window_minutes)) metricCells.push({ lbl: 'Time Window', val: fin.time_window_minutes + ' mins', accent: false });
+      if (isPresent(fin.total_costs_inr)) metricCells.push({ lbl: 'Total Costs', val: '₹' + formatINR(fin.total_costs_inr), accent: false });
+      if (isPresent(fin.cash_prize_inr) && Number(fin.cash_prize_inr) > 0) metricCells.push({ lbl: 'Cash Prize Won', val: '₹' + formatINR(fin.cash_prize_inr), accent: true });
+
+      if (metricCells.length < 2 && Array.isArray(comp.telemetry)) {
+        comp.telemetry.forEach(t => {
+          if (t && isPresent(t.label) && isPresent(t.value)) {
+            metricCells.push({ lbl: t.label, val: t.value, accent: Boolean(t.accent) });
+          }
+        });
+      }
+
+      const hasRoiBar = isPresent(fin.ending_fund_inr);
+      const hasServiceTable = Array.isArray(fin.service_breakdown) && fin.service_breakdown.length > 0;
+
+      if (metricCells.length > 0 || hasRoiBar || hasServiceTable) {
+        html += '<div class="cs-modal-section">' +
+          '<h4 class="cs-modal-heading">Key Numbers &amp; Unit Economics</h4>' +
+          (metricCells.length > 0 ? (
+            '<div class="cs-telemetry-grid">' +
+              metricCells.map(c => '<div class="cs-telemetry-cell"><span class="cs-telemetry-lbl">' + escapeHtmlStr(c.lbl) + '</span><span class="cs-telemetry-val' + (c.accent ? ' cs-accent' : '') + '">' + escapeHtmlStr(c.val) + '</span></div>').join('') +
+            '</div>'
+          ) : '');
+
+        if (hasRoiBar) {
           const seed = isPresent(fin.starting_capital_inr) ? Math.max(0, Number(fin.starting_capital_inr)) : 0;
           const cost = isPresent(fin.total_costs_inr) ? Math.max(0, Number(fin.total_costs_inr)) : 0;
           const yieldAmt = isPresent(fin.total_service_revenue_inr) ? Math.max(0, Number(fin.total_service_revenue_inr)) : Math.max(0, Number(fin.ending_fund_inr));
@@ -2012,7 +2106,7 @@ window.__PORTFOLIO_CONTENT__ = (function() {
           html += '<div class="fr-roi-bar-wrap" aria-label="Proportional unit economics flow">' +
             '<div class="fr-roi-bar-head">' +
               '<span class="fr-roi-bar-title">PROPORTIONAL CAPITAL FLOW</span>' +
-              '<span class="fr-roi-bar-total mono">₹' + formatINR(fin.ending_fund_inr) + ' Ending' + multSuffix + '</span>' +
+              '<span class="fr-roi-bar-total mono">₹' + formatINR(fin.ending_fund_inr) + ' Ending' + escapeHtmlStr(multSuffix) + '</span>' +
             '</div>' +
             '<div class="fr-roi-track" role="img" aria-label="Seed, cost, and service yield proportions">' +
               (seedPct > 0 ? '<span class="fr-roi-seg fr-roi-seg--seed" style="width:' + seedPct + '%" title="₹' + formatINR(seed) + ' Seed"></span>' : '') +
@@ -2027,13 +2121,13 @@ window.__PORTFOLIO_CONTENT__ = (function() {
           '</div>';
         }
 
-        if (Array.isArray(fin.service_breakdown) && fin.service_breakdown.length > 0) {
+        if (hasServiceTable) {
           html += '<div class="cs-service-table-wrap">' +
             '<span class="cs-service-heading">Itemized Revenue Yield Breakdown:</span>' +
             '<table class="cs-service-table">' +
               '<thead><tr><th>Service / Offering</th><th>Revenue</th><th>Mechanism</th></tr></thead>' +
               '<tbody>' +
-                fin.service_breakdown.map(s => '<tr><td><strong>' + s.name + '</strong></td><td class="cs-accent">₹' + formatINR(s.revenue_inr) + '</td><td>' + s.mechanism + '</td></tr>').join('') +
+                fin.service_breakdown.map(s => '<tr><td><strong>' + escapeHtmlStr(s.name) + '</strong></td><td class="cs-accent">₹' + formatINR(s.revenue_inr) + '</td><td>' + escapeHtmlStr(s.mechanism) + '</td></tr>').join('') +
               '</tbody>' +
             '</table>' +
           '</div>';
@@ -2041,56 +2135,38 @@ window.__PORTFOLIO_CONTENT__ = (function() {
         html += '</div>';
       }
 
-      // Squad & Deliverables
-      if (comp.team || (comp.deliverables && comp.deliverables.length)) {
-        html += '<div class="cs-modal-section"><div class="cs-modal-split">';
-        if (comp.team) {
-          const validMembers = Array.isArray(comp.team.members) ? comp.team.members.filter(m => m && m !== 'TBD') : [];
-          html += '<div>' +
-            '<h4 class="cs-modal-heading">Squad & Role</h4>' +
-            '<p class="cs-modal-p"><strong>Rudra\'s Role:</strong> <span class="cs-accent">' + (comp.team.rudra_role || comp.team.role || 'Lead') + '</span></p>' +
-            (isPresent(comp.team.squad_name) ? '<p class="cs-modal-p"><strong>Squad:</strong> ' + comp.team.squad_name + (isPresent(comp.team.size) ? ' (' + comp.team.size + ' members)' : '') + '</p>' : '') +
-            (validMembers.length > 0 ? '<p class="cs-modal-p"><strong>Personnel:</strong> ' + validMembers.join(', ') + '</p>' : '') +
-          '</div>';
-        }
-        if (comp.deliverables && comp.deliverables.length) {
-          html += '<div>' +
-            '<h4 class="cs-modal-heading">Deliverables Shipped</h4>' +
-            '<ul class="cs-modal-list">' +
-              comp.deliverables.filter(d => d && d !== 'TBD').map(d => '<li>▸ ' + d + '</li>').join('') +
-            '</ul>' +
-          '</div>';
-        }
-        html += '</div></div>';
-      }
+      // 5. Final Outcome & What I Learned (story.result + blockquote story.takeaway)
+      const resultText = comp.story && isPresent(comp.story.result) ? comp.story.result : '';
+      const takeawayText = comp.story && isPresent(comp.story.takeaway) ? comp.story.takeaway : '';
 
-      // Story & Field Protocol
-      if (comp.story) {
+      if (isPresent(resultText) || isPresent(takeawayText)) {
         html += '<div class="cs-modal-section">' +
-          '<h4 class="cs-modal-heading">Field Protocol & Strategy</h4>' +
-          '<div class="cs-modal-story">' +
-            (isPresent(comp.story.setup) ? '<p><strong>The Brief & Setup:</strong> ' + comp.story.setup + '</p>' : '') +
-            (isPresent(comp.story.key_decision) ? '<p><strong>Key Execution Decision:</strong> ' + comp.story.key_decision + '</p>' : '') +
-            (isPresent(comp.story.result) ? '<p><strong>Audited Outcome:</strong> ' + comp.story.result + '</p>' : '') +
-          '</div>' +
-          (isPresent(comp.story.takeaway) ? (
+          '<h4 class="cs-modal-heading">Final Outcome &amp; What I Learned</h4>' +
+          (isPresent(resultText) ? '<div class="cs-modal-story"><p><strong>Final Outcome:</strong> ' + escapeHtmlStr(resultText) + '</p></div>' : '') +
+          (isPresent(takeawayText) ? (
             '<blockquote class="cs-modal-takeaway">' +
-              '<span>Core Field Takeaway:</span>' +
-              '“' + comp.story.takeaway + '”' +
+              '<span>What I Learned:</span>' +
+              '“' + escapeHtmlStr(takeawayText) + '”' +
             '</blockquote>'
           ) : '') +
         '</div>';
       }
 
-      // Evidence Asset inspect link (inline button, NOT position: absolute)
+      // 6. Evidence Photo (prominent Inspect Full Photo ↗ button opening #fr-lightbox)
       if (comp.proof && isPresent(comp.proof.url)) {
+        const photoCaption = isPresent(comp.proof.caption) ? comp.proof.caption : comp.title;
+        const photoStamp = isPresent(comp.proof.stamp) ? comp.proof.stamp : '';
         html += '<div class="cs-modal-section cs-modal-footer-proof">' +
-          '<span>Evidence Artifact: <code>' + comp.proof.url + '</code></span>' +
-          '<button type="button" class="btn-solid cs-modal-inspect-btn" data-asset-src="' + comp.proof.url + '" data-asset-caption="' + (comp.proof.caption || '') + '" data-asset-stamp="' + (comp.proof.stamp || '') + '" data-comp-title="' + comp.title + '">Inspect High-Res Artifact ↗</button>' +
+          '<div class="cs-proof-info">' +
+            '<span class="cs-proof-title">Evidence Photo</span>' +
+            '<p class="cs-modal-p">' + escapeHtmlStr(photoCaption) + (photoStamp ? ' · ' + escapeHtmlStr(photoStamp) : '') + '</p>' +
+          '</div>' +
+          '<button type="button" class="btn-solid cs-modal-inspect-btn" data-asset-src="' + escapeHtmlStr(comp.proof.url) + '" data-asset-caption="' + escapeHtmlStr(photoCaption) + '" data-asset-stamp="' + escapeHtmlStr(photoStamp) + '" data-comp-title="' + escapeHtmlStr(comp.title) + '">Inspect Full Photo ↗</button>' +
         '</div>';
       }
 
       if (modalBody) modalBody.innerHTML = html;
+      if (modalWindow) modalWindow.scrollTop = 0;
 
       if (typeof modal.showModal === 'function') {
         modal.showModal();
@@ -2128,6 +2204,10 @@ window.__PORTFOLIO_CONTENT__ = (function() {
       }
       modal.setAttribute('aria-hidden', 'true');
       document.body.classList.remove('cs-modal-open');
+      if (activeTriggerBtn) {
+        activeTriggerBtn.setAttribute('aria-expanded', 'false');
+        activeTriggerBtn = null;
+      }
       if (window.__ACTIVE_CASE_STUDY) window.__ACTIVE_CASE_STUDY.currentId = null;
       if (previousActiveElement && typeof previousActiveElement.focus === 'function') {
         previousActiveElement.focus();
@@ -2138,6 +2218,10 @@ window.__PORTFOLIO_CONTENT__ = (function() {
     if (backdrop) backdrop.onclick = closeModal;
     modal.addEventListener('click', function(e) {
       if (e.target === modal) closeModal();
+    });
+    modal.addEventListener('cancel', function(e) {
+      e.preventDefault();
+      closeModal();
     });
 
     modal.addEventListener('keydown', function(e) {
@@ -2159,16 +2243,16 @@ window.__PORTFOLIO_CONTENT__ = (function() {
       }
     });
 
-    document.querySelectorAll('.cs-deepdive-btn').forEach(btn => {
+    document.querySelectorAll('.cs-deepdive-btn, .fr-view-details-btn').forEach(btn => {
       btn.onclick = function(e) {
         e.preventDefault();
         const compId = btn.getAttribute('data-comp-id');
-        openModal(compId);
+        openModal(compId, btn);
       };
     });
 
     return {
-      open: openModal,
+      open: function(compId) { openModal(compId, null); },
       close: closeModal
     };
   };
@@ -2395,13 +2479,13 @@ window.__PORTFOLIO_CONTENT__ = (function() {
     const linkedinUrl = p.linkedin || 'https://www.linkedin.com/in/rudra-sharma-7bb78b410/';
 
     const commands = [
-      { id: 'jump-about', title: 'Jump to 00 // About & Trajectory', group: 'Section', keywords: 'about trajectory ethos rishihood', run: () => document.getElementById('about')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }) },
-      { id: 'jump-record', title: 'Jump to 01 // Competitive Field Record', group: 'Section', keywords: 'competitions record ashoka iim dcrust bootcamp', run: () => document.getElementById('competitions')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }) },
-      { id: 'jump-ventures', title: 'Jump to 02 // Ventures & Systems', group: 'Section', keywords: 'ventures tathya stratum flow state krama', run: () => document.getElementById('ventures')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }) },
-      { id: 'jump-tathya', title: 'Open Tathya Dialect Workbench', group: 'Lab', keywords: 'tathya dialect haryanvi punjabi bhojpuri token', run: () => document.getElementById('tathya-workbench')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }) },
-      { id: 'jump-contact', title: 'Jump to 03 // Direct Contact', group: 'Section', keywords: 'contact email reach out', run: () => document.getElementById('contact')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }) },
-      { id: 'toggle-rm', title: 'Toggle Executive Recruiter Mode (30s View)', group: 'Action', keywords: 'recruiter mode executive brief dossier', run: () => document.getElementById('rm-toggle')?.click() },
-      { id: 'open-ashoka', title: 'Inspect Ashoka Cash Rush Telemetry (8.85x ROI)', group: 'Telemetry', keywords: 'ashoka cash rush modal telemetry ledger 8.85x', run: () => window.__TELEMETRY_MODAL && window.__TELEMETRY_MODAL.open('cash-rush') },
+      { id: 'jump-ventures', title: 'Jump to 00 // Projects & Tools', group: 'Section', keywords: 'projects tools ventures systems tathya stratum flow state krama', run: () => document.getElementById('ventures')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }) },
+      { id: 'jump-tathya', title: 'Open Tathya Dialect Lab', group: 'Lab', keywords: 'tathya dialect workbench lab haryanvi punjabi bhojpuri token', run: () => document.getElementById('tathya-workbench')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }) },
+      { id: 'jump-record', title: 'Jump to 01 // Competitions & Wins', group: 'Section', keywords: 'competitions wins record ashoka iim dcrust bootcamp', run: () => document.getElementById('competitions')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }) },
+      { id: 'jump-about', title: 'Jump to 02 // About & Background', group: 'Section', keywords: 'about profile focus trajectory ethos rishihood', run: () => document.getElementById('about')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }) },
+      { id: 'jump-contact', title: 'Jump to 03 // Contact', group: 'Section', keywords: 'contact email reach out', run: () => document.getElementById('contact')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }) },
+      { id: 'toggle-rm', title: 'Toggle 30s Recruiter Brief', group: 'Action', keywords: 'recruiter mode brief executive dossier 30s', run: () => document.getElementById('rm-toggle')?.click() },
+      { id: 'open-ashoka', title: 'View Cash Rush Details (8.85x ROI)', group: 'Story', keywords: 'ashoka cash rush modal telemetry ledger 8.85x', run: () => window.__TELEMETRY_MODAL && window.__TELEMETRY_MODAL.open('cash-rush') },
       { id: 'toggle-synth', title: 'Toggle Flow State 432Hz Sine Synthesizer', group: 'Audio', keywords: 'flow state 432hz audio synth sine', run: () => window.__toggleFlowStateSynth ? window.__toggleFlowStateSynth() : document.getElementById('flowstate-synth-btn')?.click() },
       { id: 'copy-email', title: 'Copy Institutional Email (' + email + ')', group: 'Action', keywords: 'copy email clipboard contact', run: () => {
         window.__copyPortfolioText(email, () => window.__showPortfolioToast('Copied to clipboard: ' + email));
@@ -3174,16 +3258,16 @@ window.__PORTFOLIO_CONTENT__ = (function() {
       var dieRatioEl = document.getElementById('tfe-die-ratio');
       var dieTokensEl = document.getElementById('tfe-die-tokens');
       var dieBytesEl = document.getElementById('tfe-die-bytes');
-      if (dieSerialEl) dieSerialEl.textContent = 'SPEC // ' + currentDialect.toUpperCase();
+      if (dieSerialEl) dieSerialEl.textContent = 'DIALECT // ' + currentDialect.toUpperCase();
       if (dieRatioEl) dieRatioEl.textContent = (diaEnc.tokenCount / Math.max(1, stdEnc.tokenCount)).toFixed(2) + '×';
-      if (dieTokensEl) dieTokensEl.textContent = diaEnc.tokenCount + ' TOK';
-      if (dieBytesEl) dieBytesEl.textContent = diaEnc.utf8Bytes + ' B';
+      if (dieTokensEl) dieTokensEl.textContent = diaEnc.tokenCount + ' TOKENS';
+      if (dieBytesEl) dieBytesEl.textContent = diaEnc.utf8Bytes + ' BYTES';
 
       if (fragCountEl) {
-        fragCountEl.textContent = diaEnc.tokenCount + ' tokens · ' + diaEnc.byteFallbackCount + ' byte fallbacks · ' + diaEnc.utf8Bytes + ' B';
+        fragCountEl.textContent = diaEnc.tokenCount + ' tokens · ' + diaEnc.byteFallbackCount + ' byte splits · ' + diaEnc.utf8Bytes + ' B';
       }
       if (stdCountEl) {
-        stdCountEl.textContent = stdEnc.tokenCount + ' tokens · ' + stdEnc.byteFallbackCount + ' byte fallbacks · ' + stdEnc.utf8Bytes + ' B';
+        stdCountEl.textContent = stdEnc.tokenCount + ' tokens · ' + stdEnc.byteFallbackCount + ' byte splits · ' + stdEnc.utf8Bytes + ' B';
       }
 
       if (diaTokensEl) diaTokensEl.innerHTML = buildChips(diaEnc.tokens, false);
