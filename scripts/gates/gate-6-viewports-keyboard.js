@@ -219,8 +219,9 @@ async function runGate6ViewportsKeyboard(port = 8088) {
     console.log('Testing Competition Telemetry Modal (#cs-modal) open and Escape close...');
     const hasModalTrigger = await client.evaluate(`
       (() => {
-        const btn = document.querySelector('.cs-deepdive-btn');
+        const btn = document.querySelector('.cs-deepdive-btn, .fr-view-details-btn');
         if (btn) {
+          btn.scrollIntoView({ block: 'center' });
           btn.focus();
           return true;
         }
@@ -274,8 +275,8 @@ async function runGate6ViewportsKeyboard(port = 8088) {
       modalPassed = modalOpen.isOpen && !modalClosed.isOpen;
       console.log(`  - Competition Modal Open & Escape Return: ${modalPassed ? '✔ PASS' : '✖ FAIL'}`);
     } else {
-      console.log('  - Competition modal trigger not found in active markup; skipping modal deep dive.');
-      modalPassed = true;
+      console.error('  - ✖ FAIL: Competition modal trigger (.cs-deepdive-btn / .fr-view-details-btn) missing in active markup!');
+      modalPassed = false;
     }
 
     walkthroughLog.push({
@@ -291,8 +292,9 @@ async function runGate6ViewportsKeyboard(port = 8088) {
     console.log('Testing Field Record Lightbox dialog (#fr-lightbox)...');
     const hasLightboxTrigger = await client.evaluate(`
       (() => {
-        const btn = document.querySelector('.fr-inspect-btn');
+        const btn = document.querySelector('.fr-inspect-btn, .vn-artifact-btn');
         if (btn) {
+          btn.scrollIntoView({ block: 'center' });
           btn.focus();
           return true;
         }
@@ -338,8 +340,8 @@ async function runGate6ViewportsKeyboard(port = 8088) {
       lbPassed = lbOpen.isOpen && !lbClosed.isOpen;
       console.log(`  - Lightbox Open & Escape Return: ${lbPassed ? '✔ PASS' : '✖ FAIL'}`);
     } else {
-      console.log('  - Lightbox trigger not found in active markup; skipping lightbox.');
-      lbPassed = true;
+      console.error('  - ✖ FAIL: Lightbox trigger (.fr-inspect-btn / .vn-artifact-btn) missing in active markup!');
+      lbPassed = false;
     }
 
     walkthroughLog.push({
@@ -349,6 +351,88 @@ async function runGate6ViewportsKeyboard(port = 8088) {
       stateClosed: lbClosed,
       screenshot: 'fr-lightbox-open.png',
       passed: lbPassed
+    });
+
+    // E. Signature ⌘K Command Palette (#cmd-palette)
+    console.log('Testing ⌘K Command Palette (#cmd-palette) Ctrl+K open and Escape close...');
+    const cmdTriggerInfo = await client.evaluate(`
+      (() => {
+        const trigger = document.getElementById('cmd-palette-trigger');
+        const dialog = document.getElementById('cmd-palette');
+        if (trigger) trigger.focus();
+        return { triggerFound: Boolean(trigger), dialogFound: Boolean(dialog) };
+      })()
+    `);
+
+    let cmdOpen = { isOpen: false };
+    let cmdClosed = { isOpen: false };
+    let cmdPassed = false;
+
+    if (cmdTriggerInfo.dialogFound) {
+      // Dispatch Ctrl+K (modifiers: 2) which triggers (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k'
+      await client.send('Input.dispatchKeyEvent', {
+        type: 'rawKeyDown',
+        key: 'k',
+        code: 'KeyK',
+        windowsVirtualKeyCode: 75,
+        nativeVirtualKeyCode: 75,
+        modifiers: 2
+      });
+      await client.send('Input.dispatchKeyEvent', {
+        type: 'keyUp',
+        key: 'k',
+        code: 'KeyK',
+        windowsVirtualKeyCode: 75,
+        nativeVirtualKeyCode: 75,
+        modifiers: 2
+      });
+      await new Promise(r => setTimeout(r, 400));
+
+      cmdOpen = await client.evaluate(`
+        (() => {
+          const pal = document.getElementById('cmd-palette');
+          const items = document.querySelectorAll('#cmd-palette-list .cmd-palette-item').length;
+          return {
+            isOpen: pal ? pal.open : false,
+            activeId: document.activeElement?.id || null,
+            commandCount: items
+          };
+        })()
+      `);
+
+      const cmdShotPath = path.join(reportsDir, 'cmd-palette-open.png');
+      const distCmdShotPath = path.join(distReportsDir, 'cmd-palette-open.png');
+      const cmdShot = await client.captureScreenshot(cmdShotPath);
+      fs.writeFileSync(distCmdShotPath, cmdShot);
+
+      await client.pressKey('Escape', 'Escape', 27);
+      await new Promise(r => setTimeout(r, 350));
+
+      cmdClosed = await client.evaluate(`
+        (() => {
+          const pal = document.getElementById('cmd-palette');
+          return {
+            isOpen: pal ? pal.open : false,
+            activeId: document.activeElement?.id || null
+          };
+        })()
+      `);
+
+      cmdPassed = cmdOpen.isOpen && cmdOpen.activeId === 'cmd-palette-input' && cmdOpen.commandCount > 0 && !cmdClosed.isOpen;
+      console.log(`  - Command Palette (⌘K) Open & Escape Return: ${cmdPassed ? '✔ PASS' : '✖ FAIL'}`);
+    } else {
+      console.error('  - ✖ FAIL: #cmd-palette dialog missing in active markup!');
+      cmdPassed = false;
+    }
+
+    walkthroughLog.push({
+      step: 'cmd_palette_keyboard',
+      triggerFound: cmdTriggerInfo.triggerFound,
+      dialogFound: cmdTriggerInfo.dialogFound,
+      stateOpen: cmdOpen,
+      stateClosed: cmdClosed,
+      screenshot: 'cmd-palette-open.png',
+      passed: cmdPassed
     });
 
     await client.close();
