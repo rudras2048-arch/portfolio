@@ -270,7 +270,7 @@ function renderRecruiterDrawer(content) {
               <span class="rm-project-status rm-status-building">Student Utility</span>
             </div>
             <p class="rm-project-thesis">
-              Offline-first academic schedule optimization and attendance recovery calculus utility to proactively prevent dipping below the mandatory 75% university eligibility cutoff.
+              Offline-first academic schedule overlay and 75% attendance recovery calculus Chrome MV3 extension &amp; Node/Express utility (bunkr) using local browser storage.
             </p>
           </div>
         </div>
@@ -307,271 +307,106 @@ function renderAbout(content) {
   <div class="ab-container">
     <!-- Section Header -->
     <div class="ab-header ab-reveal">
-      <span class="ab-eyebrow">00 // Trajectory &amp; Builder Ethos</span>
+      <span class="ab-eyebrow">02 · About &amp; Background</span>
       <h2 id="ab-title" class="ab-title">
-        How I Got <span class="ab-serif">Here</span>
+        About &amp; <span class="ab-serif">Background</span>
       </h2>
       <p class="ab-lead" id="ab-lead-text">
-        First-year CS &amp; Data Science undergraduate at Rishihood University ('30). Testing software tools and commercial models in live competitive arenas under hard capital and clock constraints.
+        First-year B.Tech CS &amp; Data Science undergraduate at Rishihood University ('30). I build local-first software utilities and test ideas under real time and capital constraints.
       </p>
     </div>
 
-    <!-- Main Architecture Grid -->
+    <!-- Scannable 2-Card Architecture Grid -->
     <div class="ab-grid">
-      <!-- Left Column: Operating Thesis & Institutional Credential -->
-      <div class="ab-ethos-col">
-        <div class="ab-card ab-reveal" id="ab-thesis-card">
-          <div class="ab-card-label">
-            <span class="ab-pulse-dot" aria-hidden="true"></span>
-            <span>OPERATING THESIS</span>
-          </div>
-          <p class="ab-quote ab-bio-statement" id="ab-bio-statement">
-            “${escapeHtml(p.bio_statement)}”
-          </p>
-
-          <!-- Compact Focus Pillars -->
-          <div class="ab-pillars-list">
-            <div class="ab-pillar-item">
-              <span class="ab-pillar-num mono">01</span>
-              <div class="ab-pillar-content">
-                <strong class="ab-pillar-title">Dialect NLP Failure Analysis</strong>
-                <p class="ab-pillar-text">Token fragmentation &amp; civic verification across Punjabi, Haryanvi, Bhojpuri (Tathya).</p>
-              </div>
-            </div>
-
-            <div class="ab-pillar-item">
-              <span class="ab-pillar-num mono">02</span>
-              <div class="ab-pillar-content">
-                <strong class="ab-pillar-title">Local-First Desktop Utilities</strong>
-                <p class="ab-pillar-text">Zero-OAuth focus OS (Flow State) &amp; 75% attendance recovery calculus (Krama).</p>
-              </div>
-            </div>
-
-            <div class="ab-pillar-item">
-              <span class="ab-pillar-num mono">03</span>
-              <div class="ab-pillar-content">
-                <strong class="ab-pillar-title">Extreme-Constraint Economics</strong>
-                <p class="ab-pillar-text">₹300 → ₹2,655 in 120 mins (Ashoka) &amp; 4-part ad suite in 45 mins (DCRUST).</p>
-              </div>
-            </div>
-          </div>
+      <!-- Left Card: How I Work -->
+      <div class="ab-card ab-reveal" id="ab-thesis-card">
+        <div class="ab-card-label">
+          <span class="ab-pulse-dot" aria-hidden="true"></span>
+          <span>HOW I WORK</span>
         </div>
+        <blockquote class="ab-quote ab-bio-statement" id="ab-bio-statement">
+          “${escapeHtml(p.bio_statement)}”
+        </blockquote>
 
-        <!-- Academic & Institutional Foundation Card -->
-        <div class="ab-card ab-reveal" id="ab-foundation-card">
-          <div class="ab-card-label">ACADEMIC &amp; INSTITUTIONAL RECORD</div>
-          <div class="ab-cred-list">
-            <div class="ab-cred-row">
-              <span class="ab-cred-label">Degree</span>
-              <span class="ab-cred-val" id="ab-cred-degree">B.Tech CS &amp; Data Science</span>
-            </div>
-            <div class="ab-cred-row">
-              <span class="ab-cred-label">Institution</span>
-              <span class="ab-cred-val" id="ab-cred-institution">${escapeHtml(p.institution)}</span>
-            </div>
-            <div class="ab-cred-row">
-              <span class="ab-cred-label">Cohort</span>
-              <span class="ab-cred-val mono" id="ab-cred-cohort">Class of ${escapeHtml(p.class_year)} · ${escapeHtml(p.current_status)}</span>
-            </div>
-            <div class="ab-cred-row">
-              <span class="ab-cred-label">Record</span>
-              <span class="ab-cred-val mono">03 Podiums · 01 Nat'l Finalist</span>
+        <div class="ab-pillars-list">
+          <div class="ab-pillar-item">
+            <span class="ab-pillar-num mono">01</span>
+            <div class="ab-pillar-content">
+              <strong class="ab-pillar-title">Code Over Slide Decks</strong>
+              <p class="ab-pillar-text">Every project starts as a working prototype—dialect evals, browser extensions, or procedural audio—before any pitch deck.</p>
             </div>
           </div>
 
-          <div class="ab-telemetry-strip">
-            <div class="ab-telemetry-badge">
-              <span class="ab-telemetry-val mono">02</span>
-              <span class="ab-telemetry-lbl">Champs</span>
-            </div>
-            <div class="ab-telemetry-badge">
-              <span class="ab-telemetry-val mono">8.85x</span>
-              <span class="ab-telemetry-lbl">Fund Run</span>
-            </div>
-            <div class="ab-telemetry-badge">
-              <span class="ab-telemetry-val mono">~700</span>
-              <span class="ab-telemetry-lbl">Nat'l Teams</span>
+          <div class="ab-pillar-item">
+            <span class="ab-pillar-num mono">02</span>
+            <div class="ab-pillar-content">
+              <strong class="ab-pillar-title">Local-First by Default</strong>
+              <p class="ab-pillar-text">Zero-OAuth calendar parsing, on-device storage, and deterministic math models without cloud lock-in.</p>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Right Column: Scannable Chronological Sprint Arc -->
-      <div class="ab-timeline-col">
-        <div class="ab-timeline-meta ab-reveal">
-          <span class="ab-timeline-heading">FIELD EVIDENCE CHRONOLOGY (JUN – OCT 2026)</span>
-          <span class="ab-timeline-caption">Five milestones — jump directly to audited artifacts below</span>
+      <!-- Right Card: Education & Credentials -->
+      <div class="ab-card ab-reveal" id="ab-foundation-card">
+        <div class="ab-card-label">
+          <span>EDUCATION &amp; CREDENTIALS</span>
+        </div>
+        <div class="ab-cred-list">
+          <div class="ab-cred-row">
+            <span class="ab-cred-label">Degree</span>
+            <span class="ab-cred-val" id="ab-cred-degree">B.Tech CS &amp; Data Science</span>
+          </div>
+          <div class="ab-cred-row">
+            <span class="ab-cred-label">Institution</span>
+            <span class="ab-cred-val" id="ab-cred-institution">${escapeHtml(p.institution)}</span>
+          </div>
+          <div class="ab-cred-row">
+            <span class="ab-cred-label">Cohort</span>
+            <span class="ab-cred-val mono" id="ab-cred-cohort">Class of ${escapeHtml(p.class_year)} · ${escapeHtml(p.current_status)}</span>
+          </div>
+          <div class="ab-cred-row">
+            <span class="ab-cred-label">Focus</span>
+            <span class="ab-cred-val">Applied AI · Systems · Product</span>
+          </div>
         </div>
 
-        <ol class="ab-timeline">
-          <li class="ab-timeline-spine" aria-hidden="true"></li>
-
-          <!-- Milestone 1: Builders' Bootcamp -->
-          <li class="ab-milestone ab-reveal">
-            <div class="ab-milestone-marker" aria-hidden="true">
-              <span class="ab-marker-dot"></span>
-            </div>
-            <article class="ab-milestone-card ab-milestone-compact">
-              <div class="ab-milestone-header">
-                <span class="ab-milestone-date mono">JUN 2026 · 7-DAY SPRINT</span>
-                <span class="ab-milestone-badge ab-gold"><span aria-hidden="true">🥇</span> #1 OVERALL TOP TEAM</span>
-              </div>
-              <h3 class="ab-milestone-title">Builders' Bootcamp (8th Edition)</h3>
-              <div class="ab-milestone-venue">Rishihood University · Demo Day '26</div>
-              <p class="ab-milestone-body">
-                Built and shipped a functional startup web prototype from scratch in 7 days and pitched live on Demo Day to place #1 overall.
-              </p>
-              <div class="ab-milestone-footer">
-                <div class="ab-milestone-tags">
-                  <span class="ab-pill ab-accent-pill">Working Prototype Shipped</span>
-                  <span class="ab-pill">Demo Day Jury</span>
-                </div>
-                <a href="#comp-builders-bootcamp" class="ab-proof-link">Inspect Proof ↗</a>
-              </div>
-            </article>
-          </li>
-
-          <!-- Milestone 2: DCRUST Murthal -->
-          <li class="ab-milestone ab-reveal">
-            <div class="ab-milestone-marker" aria-hidden="true">
-              <span class="ab-marker-dot"></span>
-            </div>
-            <article class="ab-milestone-card ab-milestone-compact">
-              <div class="ab-milestone-header">
-                <span class="ab-milestone-date mono">SEP 2026 · 45-MIN SPRINT</span>
-                <span class="ab-milestone-badge"><span aria-hidden="true">🥉</span> 3RD PLACE PODIUM</span>
-              </div>
-              <h3 class="ab-milestone-title">Advertising &amp; Brand Pitch</h3>
-              <div class="ab-milestone-venue">DCRUST Murthal · E-Summit '26</div>
-              <p class="ab-milestone-body">
-                Delivered a 4-part campaign suite (poster, video ad, skit, stage pitch) in 45 minutes to win 3rd place and a ₹1,100 cash prize.
-              </p>
-              <div class="ab-milestone-footer">
-                <div class="ab-milestone-tags">
-                  <span class="ab-pill ab-accent-pill">₹1,100 Cash Prize</span>
-                  <span class="ab-pill">45-Min Prep Sprint</span>
-                </div>
-                <a href="#comp-dcrust-brand-pitch" class="ab-proof-link">Inspect Proof ↗</a>
-              </div>
-            </article>
-          </li>
-
-          <!-- Milestone 3: Ashoka Cash Rush -->
-          <li class="ab-milestone ab-reveal">
-            <div class="ab-milestone-marker" aria-hidden="true">
-              <span class="ab-marker-dot"></span>
-            </div>
-            <article class="ab-milestone-card ab-milestone-compact">
-              <div class="ab-milestone-header">
-                <span class="ab-milestone-date mono">OCT 2026 · 120-MIN SPRINT</span>
-                <span class="ab-milestone-badge ab-gold"><span aria-hidden="true">🏆</span> 1ST PLACE CHAMPION</span>
-              </div>
-              <h3 class="ab-milestone-title">Cash Rush Competition</h3>
-              <div class="ab-milestone-venue">Ashoka University · Shatranj '26</div>
-              <p class="ab-milestone-body">
-                Grew ₹300 seed capital to ₹2,655 (8.85x) in 120 minutes with ₹45 costs via zero-inventory experiences, winning 1st place and ₹7,000.
-              </p>
-              <div class="ab-milestone-footer">
-                <div class="ab-milestone-tags">
-                  <span class="ab-pill ab-accent-pill">₹7,000 Cash Prize</span>
-                  <span class="ab-pill ab-accent-pill">8.85x Multiplier</span>
-                </div>
-                <a href="#comp-cash-rush" class="ab-proof-link">Inspect Proof ↗</a>
-              </div>
-            </article>
-          </li>
-
-          <!-- Milestone 4: IIM Amritsar CINE-SELL -->
-          <li class="ab-milestone ab-reveal">
-            <div class="ab-milestone-marker" aria-hidden="true">
-              <span class="ab-marker-dot"></span>
-            </div>
-            <article class="ab-milestone-card ab-milestone-compact">
-              <div class="ab-milestone-header">
-                <span class="ab-milestone-date mono">OCT 2026 · NATIONAL ARENA</span>
-                <span class="ab-milestone-badge"><span aria-hidden="true">⚡</span> TOP 10 NATIONAL FINALIST</span>
-              </div>
-              <h3 class="ab-milestone-title">CINE-SELL Brand Challenge</h3>
-              <div class="ab-milestone-venue">IIM Amritsar · Marketing Fest '26</div>
-              <p class="ab-milestone-body">
-                Led undergraduate squad "Team Big 4" through screening and live stage pitching to place Top 10 out of ~700 registered teams.
-              </p>
-              <div class="ab-milestone-footer">
-                <div class="ab-milestone-tags">
-                  <span class="ab-pill ab-accent-pill">Top 10 Nationally</span>
-                  <span class="ab-pill">~700 Teams</span>
-                </div>
-                <a href="#comp-cinesell" class="ab-proof-link">Inspect Proof ↗</a>
-              </div>
-            </article>
-          </li>
-
-          <!-- Milestone 5: Active Systems & Research -->
-          <li class="ab-milestone ab-reveal">
-            <div class="ab-milestone-marker" aria-hidden="true">
-              <span class="ab-marker-dot"></span>
-            </div>
-            <article class="ab-milestone-card ab-milestone-compact ab-active">
-              <div class="ab-milestone-header">
-                <span class="ab-milestone-date mono">PRESENT · ACTIVE BUILDS</span>
-                <span class="ab-milestone-badge ab-active-badge"><span aria-hidden="true">⚙</span> ACTIVE SYSTEMS</span>
-              </div>
-              <h3 class="ab-milestone-title">Software Systems &amp; Dialect NLP</h3>
-              <div class="ab-milestone-venue">Personal Lab &amp; Independent Engineering</div>
-              <p class="ab-milestone-body">
-                Building Tathya (Indic dialect evals), Stratum (CPM shock sim), Flow State (local focus OS), and Krama (75% recovery utility).
-              </p>
-              <div class="ab-milestone-footer">
-                <div class="ab-milestone-tags">
-                  <span class="ab-pill ab-accent-pill">Tathya</span>
-                  <span class="ab-pill">Stratum</span>
-                  <span class="ab-pill">Flow State</span>
-                  <span class="ab-pill">Krama</span>
-                </div>
-                <a href="#ventures" class="ab-proof-link">Explore Systems ↗</a>
-              </div>
-            </article>
-          </li>
-        </ol>
+        <div class="ab-card-actions">
+          <button type="button" class="btn-outline" data-open-recruiter="true">Open 30s Recruiter Brief</button>
+          <a href="#contact" class="btn-solid">Get in Touch <span class="btn-arrow" aria-hidden="true">→</span></a>
+        </div>
       </div>
     </div>
   </div>
 </section>`;
 }
 
-function renderCompTags(tags) {
-  return (tags || [])
-    .map(t => {
-      const rawLabel = typeof t === 'string' ? t : (t && t.label ? t.label : '');
-      const label = String(rawLabel || '').trim();
-      if (!label || label === 'TBD') return '';
-      const isGold = Boolean((typeof t === 'object' && t && t.accent) || /(#1|Top 10|3rd|₹|8\.85x)/i.test(label));
-      return `<span class="case-tag ${isGold ? 'gold ' : ''}fr-tag">${escapeHtml(label)}</span>`;
-    })
-    .filter(Boolean)
-    .join('');
-}
+const COMP_OUTCOME_HEADLINES = {
+  'cash-rush': '₹300 → ₹2,655 in 120 mins (8.85x ROI) · ₹7,000 Cash Prize',
+  'cinesell': 'Top 10 National Finalist (~700 Teams) · 1st-Year Undergrads vs MBA Cohorts',
+  'builders-bootcamp': '#1 Overall Winning Team · Shipped Live Web Prototype in 7 Days',
+  'dcrust-brand-pitch': '3rd Place Podium · ₹1,100 Prize · 4-Asset Campaign in 45 Mins',
+  'venture-varsity': '₹0 → ₹1,500 in 2-Hr Lawn Pivot After Round 1 Exit',
+  'dcrust-business-pitching': 'Pitched Iris Camera Hardware Concept to Panel',
+  'dcrust-turn-the-coat': 'Rapid Side-Switching Debate Under Time Pressure'
+};
 
-function getCompArenaBrief(comp) {
-  if (typeof comp.field_context === 'string') return comp.field_context;
-  if (comp.field_context && typeof comp.field_context === 'object' && comp.field_context.brief) {
-    return comp.field_context.brief;
-  }
-  return '';
-}
+const COMP_CONTRIBUTIONS = {
+  'cash-rush': 'Designed the curiosity-monetization thesis, ran the live campus quiz (₹550), and co-built the LinkedIn QR web funnel (₹1,050) alongside squad caricatures (₹800) with ₹45 total cost.',
+  'cinesell': 'Led "Team Big 4" as a first-year undergrad—coordinating telephone market research, leading the live stage commercial pitch, and supporting the promotional video reel.',
+  'builders-bootcamp': 'Built a functional startup web prototype from scratch in 7 days and pitched it live on Demo Day to finish #1 overall.',
+  'dcrust-brand-pitch': 'Co-created and pitched a 4-asset soap brand campaign—promotional poster, short filmed ad, comedy skit, and live stage pitch—within a 45-minute sprint.',
+  'venture-varsity': 'After an early Round 1 deck elimination, walked out to a campus bench with ₹0 and earned ₹1,500 in 2 hours through live services.',
+  'dcrust-business-pitching': 'Co-built and pitched the Iris Camera product concept under the "Carry Less. Create More." positioning.',
+  'dcrust-turn-the-coat': 'Adapted arguments in real time to defend opposite sides whenever judges clapped to switch positions.'
+};
 
-function getCompFieldSetup(comp) {
-  if (comp.story && comp.story.setup && comp.story.setup !== 'TBD') return comp.story.setup;
-  if (comp.field_context && typeof comp.field_context === 'object' && comp.field_context.setup) {
-    return comp.field_context.setup;
-  }
-  return '';
-}
-
-function getCompFieldResult(comp) {
-  if (!comp.story) return '';
-  return comp.story.execution || comp.story.result || '';
-}
+const COMP_DEMONSTRATES = {
+  'cash-rush': 'Zero-inventory unit economics, rapid customer conversion, and execution under strict capital & time limits.',
+  'cinesell': 'Team leadership, persuasive storytelling, and composure competing against postgraduate MBA cohorts.',
+  'builders-bootcamp': 'End-to-end product engineering—shipping working software under a 7-day deadline.',
+  'dcrust-brand-pitch': 'High-speed creative execution, brand positioning, and live stage delivery.'
+};
 
 function renderCompetitions(content) {
   const comps = content.competitions || [];
@@ -584,78 +419,78 @@ function renderCompetitions(content) {
       .filter(m => m && m !== 'TBD');
 
     const trophyPill = comp.trophy_pill || comp.placement;
-    const tagsHtml = renderCompTags(comp.tags);
-    const arenaBrief = getCompArenaBrief(comp);
-    const fieldSetup = getCompFieldSetup(comp);
-    const fieldResult = getCompFieldResult(comp);
+    const outcomeHeadline = COMP_OUTCOME_HEADLINES[comp.id] || comp.placement;
+    const contributionLine = COMP_CONTRIBUTIONS[comp.id] || (comp.story && comp.story.result) || '';
+    const demonstratesLine = COMP_DEMONSTRATES[comp.id] || '';
+    const rudraRole = (comp.team && (comp.team.rudra_role || comp.team.role)) || 'Lead';
+    const squadLabel = comp.team && comp.team.squad_name && comp.team.squad_name !== 'TBD' ? comp.team.squad_name : 'Squad';
+    const squadNoteHtml = validMembers.length > 1
+      ? `<span class="fr-squad-note">${escapeHtml(squadLabel)}: ${escapeHtml(validMembers.join(', '))}</span>`
+      : '';
 
-    // Pillar 03 telemetry chips
+    // Compact 3-cell telemetry chips
     let telemetryChips = '';
     if (comp.id === 'cash-rush') {
       telemetryChips = `
             <div class="telemetry-cell fr-telemetry-chip">
-              <span class="telemetry-lbl fr-telemetry-lbl">Seed Capital</span>
-              <span class="telemetry-val fr-telemetry-val ">₹300</span>
+              <span class="telemetry-lbl fr-telemetry-lbl">Seed → Final</span>
+              <span class="telemetry-val fr-telemetry-val">₹300 → ₹2,655</span>
             </div>
             <div class="telemetry-cell fr-telemetry-chip">
-              <span class="telemetry-lbl fr-telemetry-lbl">Fund Return</span>
-              <span class="telemetry-val fr-telemetry-val accent">₹2,655 (8.85x)</span>
+              <span class="telemetry-lbl fr-telemetry-lbl">Growth Run</span>
+              <span class="telemetry-val fr-telemetry-val accent">8.85x (120m)</span>
             </div>
             <div class="telemetry-cell fr-telemetry-chip">
               <span class="telemetry-lbl fr-telemetry-lbl">Total Costs</span>
-              <span class="telemetry-val fr-telemetry-val ">₹45 (Paper &amp; Pen)</span>
-            </div>
-            <div class="telemetry-cell fr-telemetry-chip">
-              <span class="telemetry-lbl fr-telemetry-lbl">Service Yield</span>
-              <span class="telemetry-val fr-telemetry-val ">₹2,400 Total</span>
+              <span class="telemetry-val fr-telemetry-val">₹45</span>
             </div>`;
     } else if (comp.id === 'cinesell') {
       telemetryChips = `
             <div class="telemetry-cell fr-telemetry-chip">
-              <span class="telemetry-lbl fr-telemetry-lbl">Deliverables</span>
-              <span class="telemetry-val fr-telemetry-val ">Reel &amp; Stage Skit</span>
+              <span class="telemetry-lbl fr-telemetry-lbl">National Rank</span>
+              <span class="telemetry-val fr-telemetry-val accent">Top 10 / ~700</span>
             </div>
             <div class="telemetry-cell fr-telemetry-chip">
               <span class="telemetry-lbl fr-telemetry-lbl">Role</span>
-              <span class="telemetry-val fr-telemetry-val ">Team Lead</span>
+              <span class="telemetry-val fr-telemetry-val">Team Lead</span>
             </div>
             <div class="telemetry-cell fr-telemetry-chip">
               <span class="telemetry-lbl fr-telemetry-lbl">Field</span>
-              <span class="telemetry-val fr-telemetry-val accent">MBA &amp; UG Cohorts</span>
+              <span class="telemetry-val fr-telemetry-val">MBA &amp; UG Cohorts</span>
             </div>`;
     } else if (comp.id === 'builders-bootcamp') {
       telemetryChips = `
             <div class="telemetry-cell fr-telemetry-chip">
+              <span class="telemetry-lbl fr-telemetry-lbl">Placement</span>
+              <span class="telemetry-val fr-telemetry-val accent">#1 Overall</span>
+            </div>
+            <div class="telemetry-cell fr-telemetry-chip">
               <span class="telemetry-lbl fr-telemetry-lbl">Timeline</span>
-              <span class="telemetry-val fr-telemetry-val ">7-Day Venture Incubator</span>
+              <span class="telemetry-val fr-telemetry-val">7 Days</span>
             </div>
             <div class="telemetry-cell fr-telemetry-chip">
               <span class="telemetry-lbl fr-telemetry-lbl">Shipped</span>
-              <span class="telemetry-val fr-telemetry-val accent">Functional Web Prototype</span>
-            </div>
-            <div class="telemetry-cell fr-telemetry-chip">
-              <span class="telemetry-lbl fr-telemetry-lbl">Demo Day</span>
-              <span class="telemetry-val fr-telemetry-val ">#1 Overall Winning Team</span>
+              <span class="telemetry-val fr-telemetry-val">Web Prototype</span>
             </div>`;
     } else if (comp.id === 'dcrust-brand-pitch') {
       telemetryChips = `
             <div class="telemetry-cell fr-telemetry-chip">
-              <span class="telemetry-lbl fr-telemetry-lbl">Time Window</span>
-              <span class="telemetry-val fr-telemetry-val ">45-Minute Prep Sprint</span>
+              <span class="telemetry-lbl fr-telemetry-lbl">Placement</span>
+              <span class="telemetry-val fr-telemetry-val accent">3rd Place</span>
             </div>
             <div class="telemetry-cell fr-telemetry-chip">
               <span class="telemetry-lbl fr-telemetry-lbl">Cash Prize</span>
-              <span class="telemetry-val fr-telemetry-val accent">₹1,100 Podium Purse</span>
+              <span class="telemetry-val fr-telemetry-val">₹1,100</span>
             </div>
             <div class="telemetry-cell fr-telemetry-chip">
-              <span class="telemetry-lbl fr-telemetry-lbl">Deliverables</span>
-              <span class="telemetry-val fr-telemetry-val ">4-Part Campaign Suite</span>
+              <span class="telemetry-lbl fr-telemetry-lbl">Prep Window</span>
+              <span class="telemetry-val fr-telemetry-val">45m · 4 Assets</span>
             </div>`;
     } else if (comp.id === 'venture-varsity') {
       telemetryChips = `
             <div class="telemetry-cell fr-telemetry-chip">
               <span class="telemetry-lbl fr-telemetry-lbl">Starting Fund</span>
-              <span class="telemetry-val fr-telemetry-val ">₹0 Seed</span>
+              <span class="telemetry-val fr-telemetry-val">₹0 Seed</span>
             </div>
             <div class="telemetry-cell fr-telemetry-chip">
               <span class="telemetry-lbl fr-telemetry-lbl">Field Pivot</span>
@@ -663,13 +498,13 @@ function renderCompetitions(content) {
             </div>
             <div class="telemetry-cell fr-telemetry-chip">
               <span class="telemetry-lbl fr-telemetry-lbl">Outcome</span>
-              <span class="telemetry-val fr-telemetry-val ">R1 Exit → Field Pivot</span>
+              <span class="telemetry-val fr-telemetry-val">R1 Exit → Field Pivot</span>
             </div>`;
     } else if (comp.id === 'dcrust-business-pitching') {
       telemetryChips = `
             <div class="telemetry-cell fr-telemetry-chip">
               <span class="telemetry-lbl fr-telemetry-lbl">Concept</span>
-              <span class="telemetry-val fr-telemetry-val ">Iris Camera</span>
+              <span class="telemetry-val fr-telemetry-val">Iris Camera</span>
             </div>
             <div class="telemetry-cell fr-telemetry-chip">
               <span class="telemetry-lbl fr-telemetry-lbl">Tagline</span>
@@ -677,17 +512,17 @@ function renderCompetitions(content) {
             </div>
             <div class="telemetry-cell fr-telemetry-chip">
               <span class="telemetry-lbl fr-telemetry-lbl">Status</span>
-              <span class="telemetry-val fr-telemetry-val ">Participation</span>
+              <span class="telemetry-val fr-telemetry-val">Participation</span>
             </div>`;
     } else if (comp.id === 'dcrust-turn-the-coat' || comp.id === 'dcrust-turn-the-court') {
       telemetryChips = `
             <div class="telemetry-cell fr-telemetry-chip">
               <span class="telemetry-lbl fr-telemetry-lbl">Format</span>
-              <span class="telemetry-val fr-telemetry-val ">Switch on Clap</span>
+              <span class="telemetry-val fr-telemetry-val">Switch on Clap</span>
             </div>
             <div class="telemetry-cell fr-telemetry-chip">
               <span class="telemetry-lbl fr-telemetry-lbl">Squad</span>
-              <span class="telemetry-val fr-telemetry-val ">3 Members</span>
+              <span class="telemetry-val fr-telemetry-val">3 Members</span>
             </div>
             <div class="telemetry-cell fr-telemetry-chip">
               <span class="telemetry-lbl fr-telemetry-lbl">Status</span>
@@ -695,71 +530,41 @@ function renderCompetitions(content) {
             </div>`;
     }
 
-    // Compact treatment for participation entries
+    // Outcome-First compact treatment for participation entries
     if (comp.category === 'participation') {
-      return `      <!-- ========================================================================
-           COMPETITION CARD: ${escapeHtml(comp.title)} (${escapeHtml(comp.host)})
-           ID: ${comp.id} | CATEGORY: ${comp.category} (COMPACT TREATMENT)
-           ======================================================================== -->
+      return `      <!-- COMPETITION CARD: ${escapeHtml(comp.title)} (${escapeHtml(comp.host)}) -->
       <article class="case-card fr-card fr-compact-card reveal" data-category="${comp.category}" data-comp-id="${comp.id}" id="comp-${comp.id}">
         <div class="fr-card-header">
           <div class="beacon-row fr-beacon-row">
             <span class="beacon-pulse fr-beacon-pulse" aria-hidden="true"></span>
-            <span>${escapeHtml(comp.host)} · ${escapeHtml(comp.event)}</span>
+            <span>${escapeHtml(comp.host)} · ${escapeHtml(comp.event)} · ${escapeHtml(comp.date)}</span>
           </div>
 
           <div class="case-title-row fr-title-row">
             <h3 class="case-title fr-title">${escapeHtml(comp.title)}</h3>
             <span class="case-trophy-pill fr-trophy-pill fr-trophy-participation">Participation</span>
           </div>
-
-          <div class="case-pills-row fr-pills-row">
-            ${tagsHtml}
-          </div>
         </div>
 
-        <div class="fr-compact-grid">
-          <div class="fr-compact-col">
-            <div class="fr-pillar-header">
-              <span class="fr-pillar-title">THE ARENA &amp; ASSIGNMENT</span>
-            </div>
-            <p class="fr-narrative-text">${escapeHtml(arenaBrief)}</p>
-            <div class="fr-role-highlight">
-              <span class="fr-role-tag">ROLE:</span>
-              <span class="fr-role-title">${escapeHtml(comp.team.rudra_role || comp.team.role || 'Participant')}</span>
-            </div>
-            <div class="fr-deliverables-box">
-              <span class="fr-deliverables-title">Shipped Sprint Deliverables:</span>
-              <ul class="fr-deliverables-list">
-                ${(comp.deliverables || []).map(d => `<li class="fr-deliverable-item"><span class="fr-check-icon" aria-hidden="true">▸</span><span class="fr-deliverable-text">${escapeHtml(d)}</span></li>`).join('\n                ')}
-              </ul>
-            </div>
-            ${validMembers.length > 0 ? `
-            <div class="fr-squad-meta">
-              <span>Squad:</span>
-              <span class="fr-squad-names">${escapeHtml(validMembers.join(', '))}</span>
-            </div>` : ''}
-          </div>
-
-          <div class="fr-compact-col">
-            <div class="fr-pillar-header">
-              <span class="fr-pillar-title">FIELD EXECUTION &amp; OUTCOME</span>
-              <span class="fr-result-badge fr-badge-participation">PARTICIPATION</span>
-            </div>
-            <p class="fr-narrative-text">${escapeHtml(fieldResult)}</p>
-            <div class="case-telemetry-grid fr-telemetry-matrix">
-              ${telemetryChips}
-            </div>
-            <div class="fr-compact-stamp-bar">
-              <span class="fr-photo-stamp mono">${escapeHtml(comp.proof && comp.proof.stamp ? comp.proof.stamp : comp.date)}</span>
-              <span class="fr-asset-badge"><span>FIELD ARTIFACT</span></span>
-            </div>
-          </div>
+        <div class="fr-outcome-banner fr-outcome-compact">
+          <span class="fr-outcome-kicker">OUTCOME</span>
+          <p class="fr-outcome-headline">${escapeHtml(outcomeHeadline)}</p>
         </div>
+
+        <p class="fr-contribution-text"><strong>${escapeHtml(rudraRole)}:</strong> ${escapeHtml(contributionLine)}</p>
+
+        <div class="case-telemetry-grid fr-telemetry-matrix">
+          ${telemetryChips}
+        </div>
+
+        <button type="button" class="cs-deepdive-btn fr-deepdive-btn fr-view-details-btn" data-comp-id="${comp.id}" aria-haspopup="dialog" aria-expanded="false" style="margin-top: auto;">
+          <span>View Details</span>
+          <span class="cs-arrow fr-arrow" aria-hidden="true">→</span>
+        </button>
       </article>`;
     }
 
-    // Visual segmented ROI bar + revenue mix for Cash Rush inside Pillar 03
+    // Visual segmented ROI bar + revenue mix for Cash Rush
     const roiBarHtml = comp.id === 'cash-rush' ? `
           <div class="fr-roi-bar-wrap" aria-label="Cash Rush Unit Economics Breakdown: ₹300 Seed, ₹45 Cost, ₹2,400 Service Yield ending at ₹2,655 (8.85x)">
             <div class="fr-roi-bar-head">
@@ -771,219 +576,78 @@ function renderCompetitions(content) {
               <span class="fr-roi-seg fr-roi-seg--cost" style="width: 2%" title="₹45 Cost"></span>
               <span class="fr-roi-seg fr-roi-seg--yield" style="width: 87%" title="₹2,400 Service Yield"></span>
             </div>
-            <div class="fr-roi-legend">
-              <span class="fr-roi-leg-item"><i class="fr-roi-dot fr-roi-dot--seed" aria-hidden="true"></i>₹300 Seed</span>
-              <span class="fr-roi-leg-item"><i class="fr-roi-dot fr-roi-dot--cost" aria-hidden="true"></i>₹45 Cost</span>
-              <span class="fr-roi-leg-item fr-roi-leg-accent"><i class="fr-roi-dot fr-roi-dot--yield" aria-hidden="true"></i>₹2,400 Service Yield</span>
-            </div>
             <div class="fr-rev-mix">
-              <span class="fr-rev-mix-lbl">₹2,400 Service Mix:</span>
-              <span class="fr-rev-mix-item">Web Curiosity Hook (QR→LinkedIn): <strong>₹1,050 (44%)</strong></span>
-              <span class="fr-rev-mix-item">On-Spot Caricatures: <strong>₹800 (33%)</strong></span>
-              <span class="fr-rev-mix-item">Campus Quiz: <strong>₹550 (23%)</strong></span>
+              <span class="fr-rev-mix-lbl">₹2,400 Mix (₹45 cost):</span>
+              <span class="fr-rev-mix-item">Web QR→LinkedIn: <strong>₹1,050</strong></span>
+              <span class="fr-rev-mix-item">Caricatures: <strong>₹800</strong></span>
+              <span class="fr-rev-mix-item">Quiz: <strong>₹550</strong></span>
             </div>
           </div>` : '';
 
-    // Static HTML breakdown inside <details> so crawlers and non-JS browsers read 100% of unit economics
-    const fin = comp.financials || {};
-    const breakdownRows = Array.isArray(fin.service_breakdown) && fin.service_breakdown.length > 0
-      ? fin.service_breakdown.map(s => {
-          const totalRev = Number(fin.total_service_revenue_inr) || 0;
-          const pct = totalRev > 0 ? Math.round((Number(s.revenue_inr) / totalRev) * 100) : null;
-          return `<li><strong>${escapeHtml(s.name)}:</strong> ₹${escapeHtml(s.revenue_inr)}${pct !== null ? ` (${pct}%)` : ''} — ${escapeHtml(s.mechanism)}</li>`;
-        }).join('\n                  ')
-      : '';
-    const staticBreakdownHtml = `
-          <details class="fr-static-economics">
-            <summary>Case Breakdown &amp; Key Numbers (Static Readout)</summary>
-            <div class="fr-static-economics-body">
-              ${comp.story && comp.story.setup && comp.story.setup !== 'TBD' ? `<p><strong>Setup:</strong> ${escapeHtml(comp.story.setup)}</p>` : ''}
-              ${comp.story && comp.story.key_decision && comp.story.key_decision !== 'TBD' ? `<p><strong>Key Move:</strong> ${escapeHtml(comp.story.key_decision)}</p>` : ''}
-              ${comp.story && comp.story.result && comp.story.result !== 'TBD' ? `<p><strong>Outcome:</strong> ${escapeHtml(comp.story.result)}</p>` : ''}
-              ${comp.story && comp.story.takeaway && comp.story.takeaway !== 'TBD' ? `<p><strong>Lesson:</strong> ${escapeHtml(comp.story.takeaway)}</p>` : ''}
-              ${breakdownRows ? `<ul class="fr-static-breakdown-list">\n                  ${breakdownRows}\n                </ul>` : ''}
-            </div>
-          </details>`;
-
-    // Pillar 04 gallery thumbnails
-    const addAssets = comp.proof && comp.proof.additional_assets ? comp.proof.additional_assets : [];
-    let galleryHtml = '';
-    if (addAssets.length > 0) {
-      const allGallery = [comp.proof.url, ...addAssets];
-      galleryHtml = `
-            <div class="fr-gallery-shelf">
-              <span class="fr-gallery-heading">Field Photos (${allGallery.length}):</span>
-              <div class="fr-gallery-row fr-gallery-switcher">
-                ${allGallery.map((assetPath, aIdx) => {
-                  const artifactAlt = ARTIFACT_ALT_MAP[assetPath] || `${comp.title} - Artifact ${aIdx + 1}`;
-                  return `
-                <button type="button" class="fr-thumb-btn fr-gallery-thumb${aIdx === 0 ? ' active' : ''}"
-                        data-asset-src="${assetPath}"
-                        data-asset-caption="${escapeHtml(comp.proof.caption)} [Artifact ${aIdx + 1}]"
-                        data-asset-stamp="${escapeHtml(comp.proof.stamp)}"
-                        aria-label="View ${escapeHtml(artifactAlt)}">
-                  <img src="${getThumbPath(assetPath)}" width="640" height="400" alt="${escapeHtml(artifactAlt)}" loading="lazy">
-                </button>`;
-                }).join('')}
-              </div>
-            </div>`;
-    }
-
-    return `      <!-- ========================================================================
-           COMPETITION CARD: ${escapeHtml(comp.title)} (${escapeHtml(comp.host)})
-           ID: ${comp.id} | CATEGORY: ${comp.category}
-           ======================================================================== -->
+    return `      <!-- COMPETITION CARD: ${escapeHtml(comp.title)} (${escapeHtml(comp.host)}) -->
       <article class="case-card fr-card reveal" data-category="${comp.category}" data-comp-id="${comp.id}" id="comp-${comp.id}">
         <div class="fr-card-header">
           <div class="beacon-row fr-beacon-row">
             <span class="beacon-pulse fr-beacon-pulse" aria-hidden="true"></span>
-            <span>${escapeHtml(comp.host)} · ${escapeHtml(comp.event)}</span>
+            <span>${escapeHtml(comp.host)} · ${escapeHtml(comp.event)} · ${escapeHtml(comp.date)}</span>
           </div>
 
           <div class="case-title-row fr-title-row">
             <h3 class="case-title fr-title">${escapeHtml(comp.title)}</h3>
             <span class="case-trophy-pill fr-trophy-pill">${/<span/i.test(trophyPill) ? trophyPill : formatAriaEmoji(escapeHtml(trophyPill))}</span>
           </div>
-
-          <div class="case-pills-row fr-pills-row">
-            ${tagsHtml}
-          </div>
         </div>
 
         <div class="fr-proof-layer">
           <div class="fr-proof-column fr-proof-narrative">
-
-        <!-- Segmented Console Switcher for Brief vs Role (enhances cleanly via JS; both panels stay readable under noscript) -->
-        <div class="fr-pillar-tabs" role="tablist" aria-label="Switch brief and role panels for ${escapeHtml(comp.title)}">
-          <button type="button" class="fr-pillar-tab is-active" role="tab" aria-selected="true" data-fr-tab="brief" data-comp-id="${comp.id}">01 · Arena &amp; Brief</button>
-          <button type="button" class="fr-pillar-tab" role="tab" aria-selected="false" data-fr-tab="role" data-comp-id="${comp.id}">02 · Role &amp; Output</button>
-        </div>
-
-        <!-- PILLAR 01: THE ARENA & BRIEF -->
-        <div class="fr-pillar fr-pillar-arena is-tab-active" data-fr-panel="brief">
-          <div class="fr-pillar-header">
-            <div class="fr-header-left">
-              <span class="fr-pillar-idx">01</span>
-              <span class="fr-pillar-title">THE ARENA &amp; BRIEF</span>
+            <div class="fr-outcome-banner">
+              <span class="fr-outcome-kicker">OUTCOME</span>
+              <p class="fr-outcome-headline">${escapeHtml(outcomeHeadline)}</p>
             </div>
-            <span class="fr-arena-badge-kicker">${escapeHtml(comp.host)}</span>
-          </div>
-          <p class="fr-arena-lead">${escapeHtml(arenaBrief)}</p>
-          <div class="fr-arena-meta-strip">
-            <span class="fr-meta-chip"><strong>Host:</strong> ${escapeHtml(comp.host)}</span>
-            <span class="fr-meta-chip"><strong>Event:</strong> ${escapeHtml(comp.event)}</span>
-            <span class="fr-meta-chip"><strong>Date:</strong> ${escapeHtml(comp.date)}</span>
-          </div>
-          ${fieldSetup ? `
-          <div class="fr-context-narrative">
-            <span class="fr-narrative-lbl">Field Dynamics &amp; Setup:</span>
-            <p class="fr-narrative-text">${escapeHtml(fieldSetup)}</p>
-          </div>` : ''}
-        </div>
 
-        <!-- PILLAR 02: MY ROLE & SHIPPED DELIVERABLES -->
-        <div class="fr-pillar fr-pillar-role" data-fr-panel="role">
-          <div class="fr-pillar-header">
-            <div class="fr-header-left">
-              <span class="fr-pillar-idx">02</span>
-              <span class="fr-pillar-title">MY SPECIFIC ROLE</span>
+            <div class="case-telemetry-grid fr-telemetry-matrix">
+              ${telemetryChips}
             </div>
-            <span class="fr-role-badge">ROLE &amp; OUTPUT</span>
-          </div>
-          <div class="fr-role-highlight">
-            <span class="fr-role-tag">ASSIGNMENT:</span>
-            <span class="fr-role-title">${escapeHtml(comp.team.rudra_role || comp.team.role || 'Lead')}</span>
-          </div>
-          <div class="fr-deliverables-box">
-            <span class="fr-deliverables-title">Shipped Sprint Deliverables:</span>
-            <ul class="fr-deliverables-list">
-              ${(comp.deliverables || []).map(d => `<li class="fr-deliverable-item"><span class="fr-check-icon" aria-hidden="true">▸</span><span class="fr-deliverable-text">${escapeHtml(d)}</span></li>`).join('\n              ')}
-            </ul>
-          </div>
-          ${validMembers.length > 1 ? `
-          <div class="fr-squad-meta">
-            <span>Squad:</span>
-            <span class="fr-squad-names">${escapeHtml(validMembers.join(', '))}</span>
-          </div>` : (validMembers.length === 1 && comp.team && Array.isArray(comp.team.members) && comp.team.members.includes('TBD') ? `
-          <div class="fr-squad-meta">
-            <span>Squad:</span>
-            <span class="fr-squad-names">${escapeHtml(validMembers[0])} + cohort teammates</span>
-          </div>` : '')}
-        </div>
+            ${roiBarHtml}
 
-        <!-- PILLAR 03: OUTCOME & NUMBERS -->
-        <div class="fr-pillar fr-pillar-outcome">
-          <div class="fr-pillar-header">
-            <div class="fr-header-left">
-              <span class="fr-pillar-idx">03</span>
-              <span class="fr-pillar-title">OUTCOME &amp; NUMBERS</span>
+            <div class="fr-role-highlight">
+              <span class="fr-role-tag">MY ROLE:</span>
+              <span class="fr-role-title">${escapeHtml(rudraRole)}</span>
+              ${squadNoteHtml}
             </div>
-            <span class="fr-result-badge">${escapeHtml(comp.placement)}</span>
-          </div>
-          <div class="fr-context-narrative">
-            <span class="fr-narrative-lbl">Field Result:</span>
-            <p class="fr-narrative-text">${escapeHtml(fieldResult)}</p>
-          </div>
-          <div class="case-telemetry-grid fr-telemetry-matrix">
-            ${telemetryChips}
-          </div>
-          ${roiBarHtml}
+            <p class="fr-contribution-text">${escapeHtml(contributionLine)}</p>
 
-          <!-- Interactive Modal Deep Dive + Static Crawler-Readable Fallback -->
-          <button type="button" class="cs-deepdive-btn fr-deepdive-btn" data-comp-id="${comp.id}" aria-haspopup="dialog" aria-expanded="false" title="Unit economics and breakdown for ${escapeHtml(comp.title)}">
-            <span>Unit Economics &amp; Breakdown</span>
-            <span class="cs-arrow fr-arrow" aria-hidden="true">↗</span>
-          </button>
-          ${staticBreakdownHtml}
-        </div>
-
-          </div>
-          <div class="fr-proof-column fr-proof-evidence">
-
-        <!-- PILLAR 04: PRIMARY FIELD PROOF & VISUAL ASSETS -->
-        <div class="fr-pillar fr-pillar-visual">
-          <div class="fr-pillar-header">
-            <div class="fr-header-left">
-              <span class="fr-pillar-idx">04</span>
-              <span class="fr-pillar-title">FIELD EVIDENCE &amp; PROOF</span>
-            </div>
-            <span class="fr-asset-badge">${hasEvidence ? '<span class="pulse-dot" aria-hidden="true"></span><span>FIELD PHOTO</span>' : '<span>FIELD ARTIFACT</span>'}</span>
-          </div>
-
-          <div class="fr-photo-frame" id="fr-visual-${comp.id}" data-zoom-target="${comp.proof.url}">
-            <img class="case-photo fr-primary-photo fr-main-img" id="fr-main-img-${comp.id}"
-                 src="${getThumbPath(comp.proof.url)}"
-                 width="640"
-                 height="400"
-                 alt="${escapeHtml(ARTIFACT_ALT_MAP[comp.proof.url] || comp.proof.caption)}"
-                 loading="lazy">
-            <div class="fr-photo-overlay" aria-hidden="true">
-              <span class="fr-overlay-zoom-pill">
-                <span class="fr-zoom-icon">🔍</span> Inspect Full-Resolution Photo
-              </span>
-            </div>
-            <button type="button" class="fr-inspect-btn"
-                    data-asset-src="${comp.proof.url}"
-                    data-asset-caption="${escapeHtml(comp.proof.caption)}"
-                    data-asset-stamp="${escapeHtml(comp.proof.stamp)}"
-                    data-comp-title="${escapeHtml(comp.title)}"
-                    aria-label="Inspect ${escapeHtml(comp.title)} evidence full size">
-              <span>Inspect</span>
-              <span aria-hidden="true">↗</span>
+            <button type="button" class="cs-deepdive-btn fr-deepdive-btn fr-view-details-btn" data-comp-id="${comp.id}" aria-haspopup="dialog" aria-expanded="false">
+              <span>View Details &amp; Breakdown</span>
+              <span class="cs-arrow fr-arrow" aria-hidden="true">→</span>
             </button>
           </div>
 
-          <div class="fr-photo-meta-bar">
-            <span class="fr-photo-stamp mono">${escapeHtml(comp.proof.stamp)}</span>
-            <span class="fr-asset-tag fr-asset-linked" title="Local filesystem asset path">
-              <span class="fr-code-bracket">[</span><code id="fr-path-${comp.id}">${escapeHtml(comp.proof.url)}</code><span class="fr-code-bracket">]</span>
-            </span>
-          </div>
-          <p class="fr-photo-caption" id="fr-caption-${comp.id}">${escapeHtml(comp.proof.caption)}</p>
+          <div class="fr-proof-column fr-proof-evidence">
+            <div class="fr-photo-frame" id="fr-visual-${comp.id}" data-zoom-target="${comp.proof.url}">
+              <img class="case-photo fr-primary-photo fr-main-img" id="fr-main-img-${comp.id}"
+                   src="${getThumbPath(comp.proof.url)}"
+                   width="640"
+                   height="400"
+                   alt="${escapeHtml(ARTIFACT_ALT_MAP[comp.proof.url] || comp.proof.caption)}"
+                   loading="lazy">
+              <div class="fr-photo-overlay" aria-hidden="true">
+                <span class="fr-overlay-zoom-pill">
+                  <span class="fr-zoom-icon">🔍</span> Inspect Photo
+                </span>
+              </div>
+              <button type="button" class="fr-inspect-btn"
+                      data-asset-src="${comp.proof.url}"
+                      data-asset-caption="${escapeHtml(comp.proof.caption)}"
+                      data-asset-stamp="${escapeHtml(comp.proof.stamp)}"
+                      data-comp-title="${escapeHtml(comp.title)}"
+                      aria-label="Inspect ${escapeHtml(comp.title)} evidence full size">
+                <span>Inspect</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+            </div>
 
-          ${galleryHtml}
-        </div>
-
+            <p class="fr-photo-caption" id="fr-caption-${comp.id}">${escapeHtml(comp.proof.caption)} · ${hasEvidence ? 'Field Photo' : 'Field Artifact'}</p>
           </div>
         </div>
       </article>`;
@@ -991,20 +655,20 @@ function renderCompetitions(content) {
 
   return `    <section id="competitions">
       <div class="section-header">
-        <span class="section-eyebrow reveal">01 // Competitive Field Record</span>
-        <h2 class="section-title reveal">Top Finishes &amp; Proof</h2>
+        <span class="section-eyebrow reveal">01 · Competitive Arena Record</span>
+        <h2 class="section-title reveal">Competitive Arena Record</h2>
         <p class="section-lead reveal">
-          Seven collegiate arenas, Jun–Oct 2026: two 1st places, one top-10 national finish, one 3rd place, and three field participations. Filter by arena type below.
+          Seven collegiate arenas (Jun–Oct 2026): two 1st-place wins, one Top 10 national finish (~700 teams), one 3rd-place podium, and three rapid sprints.
         </p>
       </div>
 
       <!-- Dynamic Filter Controls -->
       <div class="filter-bar reveal">
-        <button type="button" class="filter-btn active" data-filter="all">All Arenas (07)</button>
-        <button type="button" class="filter-btn" data-filter="1st-place">1st Place Championships (02)</button>
+        <button type="button" class="filter-btn active" data-filter="all">All Competitions (07)</button>
+        <button type="button" class="filter-btn" data-filter="1st-place">1st Place Wins (02)</button>
         <button type="button" class="filter-btn" data-filter="national">National Finalist (IIM Amritsar)</button>
-        <button type="button" class="filter-btn" data-filter="pitch">Offline Brand Pitch (DCRUST)</button>
-        <button type="button" class="filter-btn" data-filter="participation">Field Runs &amp; Participations (03)</button>
+        <button type="button" class="filter-btn" data-filter="pitch">Brand Pitch (DCRUST)</button>
+        <button type="button" class="filter-btn" data-filter="participation">Other Sprints (03)</button>
       </div>
 
       <div class="case-stack fr-case-stack">
@@ -1063,43 +727,71 @@ function renderVentures(content) {
     },
     krama: {
       b1Title: '75% Eligibility Recovery Calculus',
-      b1Text: 'Indian undergraduate programs enforce strict 75% attendance cutoffs for exam eligibility. Krama models attendance trajectories explicitly so students know exact consecutive classes needed to recover.',
-      b2Title: 'Offline Timetable &amp; Edge Handling',
-      b2Text: 'Operates 100% on-device with local SQLite storage, handling lab blocks, campus holidays, and timetable swaps without requiring external portal credentials.',
-      b3Title: 'Retrospective: Modeling Irregular Weeks',
-      b3Quote: 'Rotational odd/even week cycles broke simple modulo parsers. Switching to day-by-day deterministic state transitions keyed to academic calendars eliminated schedule drift.'
+      b1Text: 'Indian undergraduate programs enforce strict 75% attendance cutoffs for exam eligibility. Krama (published as bunkr) models attendance trajectories explicitly so students know exact consecutive classes needed to recover.',
+      b2Title: 'Chrome MV3 Extension &amp; Local Storage',
+      b2Text: 'Built as a JavaScript Chrome MV3 extension and userscript with Node/Express local tooling (bunkr), persisting state in chrome.storage.local without external account creation.',
+      b3Title: 'Retrospective: Explicit Recovery Streaks',
+      b3Quote: 'Raw percentages hide how fast consecutive absences compound. Explicit integer recovery math makes safe skip buffers and consecutive recovery streaks unmistakable.'
+    }
+  };
+
+  const ventureMetaMap = {
+    tathya: {
+      label: 'AI Research',
+      stage: 'Research Phase',
+      goal: 'Measure how LLMs break on Haryanvi, Punjabi, and Bhojpuri, and verify civic scheme answers.'
+    },
+    stratum: {
+      label: 'Market Simulation',
+      stage: 'Concept Stage',
+      goal: 'Replace static LLM-cheatable case studies with live market simulations under CPM shocks.'
+    },
+    'flow-state': {
+      label: 'Desktop App',
+      stage: 'Local Build',
+      goal: 'Provide an offline-first Python + native OS webview focus timer with zero-OAuth calendar sync and procedural audio.'
+    },
+    krama: {
+      label: 'Student Utility',
+      stage: 'Chrome MV3 + Node',
+      goal: 'Project university attendance locally (bunkr) and calculate exact classes needed to stay above 75%.'
     }
   };
 
   return `    <section id="ventures">
       <div class="section-header">
-        <span class="section-eyebrow reveal">02 // Ventures &amp; Systems</span>
-        <h2 class="section-title reveal">What I Am Building</h2>
+        <span class="section-eyebrow reveal">00 · Engineering &amp; Ventures</span>
+        <h2 class="section-title reveal">Engineering &amp; Ventures</h2>
         <p class="section-lead reveal">
-          Four projects at different stages, from early research to local-first tools I use myself.
+          Four systems at varying stages — from dialect NLP evaluation to local-first utilities built for daily use.
         </p>
       </div>
 
       <!-- Architectural System Map Strip -->
-      <div class="vn-pipeline-strip reveal" role="navigation" aria-label="Systems architecture quick jump">
-        ${vens.map((ven, idx) => `
+      <div class="vn-pipeline-strip reveal" role="navigation" aria-label="Project quick jump">
+        ${vens.map((ven, idx) => {
+          const vMeta = ventureMetaMap[ven.id] || { label: ven.category, stage: ven.badge };
+          return `
         <button type="button" class="vn-pipe-node" data-jump-venture="${ven.id}">
           <span class="vn-pipe-idx">0${idx + 1}</span>
           <span class="vn-pipe-main">
             <span class="vn-pipe-name">${escapeHtml(ven.name)}</span>
-            <span class="vn-pipe-badge">${escapeHtml(ven.badge)}</span>
+            <span class="vn-pipe-badge">${escapeHtml(vMeta.label)} · ${escapeHtml(vMeta.stage)}</span>
           </span>
           <span class="vn-pipe-arrow" aria-hidden="true">→</span>
-        </button>`).join('')}
+        </button>`;
+        }).join('')}
       </div>
 
       <div class="ventures-grid">
 
 ${vens.map(ven => {
   const hasProofAsset = Boolean(ven.proof_asset && ven.proof_asset.url && ven.proof_asset.url !== 'TBD');
+  const vMeta = ventureMetaMap[ven.id] || { label: ven.category, stage: ven.badge, goal: ven.problem };
 
   let previewHtml = '';
-  if (ven.terminal_preview) {
+  const hasInteractiveWidget = ven.id === 'stratum' || ven.id === 'flow-state' || ven.id === 'krama';
+  if (ven.terminal_preview && !hasInteractiveWidget) {
     const lines = ven.terminal_preview.lines || [];
     const renderedLines = lines.map(line => {
       if (typeof line === 'string') {
@@ -1116,18 +808,17 @@ ${vens.map(ven => {
     }).join('\n');
 
     const termTitle = ven.terminal_preview.filename || ven.terminal_preview.title || ven.id;
-    const termBadge = ven.terminal_preview.badge ? ` · ${ven.terminal_preview.badge}` : '';
 
     previewHtml = `
-            <!-- Integrated Terminal Output -->
+            <!-- Integrated CLI Spec -->
             <div class="term">
               <div class="term-bar">
                 <i></i><i></i><i></i>
-                <span>${escapeHtml(termTitle + termBadge)}</span>
+                <span>${escapeHtml(termTitle)}</span>
               </div>
-              <pre class="term-body" tabindex="0" role="region" aria-label="${escapeHtml(ven.name)} terminal output">${renderedLines}</pre>
+              <pre class="term-body" aria-label="${escapeHtml(ven.name)} CLI spec">${renderedLines}</pre>
             </div>`;
-  } else if (hasProofAsset) {
+  } else if (hasProofAsset && !hasInteractiveWidget) {
     previewHtml = `
             <div class="venture-preview-box">
               <img src="${ven.proof_asset.url}" width="320" height="220" alt="${escapeHtml(ven.proof_asset.alt)}" class="venture-preview-img" loading="lazy">
@@ -1237,7 +928,7 @@ ${vens.map(ven => {
               <div class="cs-status-banner">
                 <div class="cs-status-left">
                   <span class="cs-status-indicator ${indicatorClass}" aria-hidden="true"></span>
-                  <span class="cs-status-headline">${escapeHtml(statusHeadline)} // ${escapeHtml(ven.badge)}</span>
+                  <span class="cs-status-headline">${escapeHtml(statusHeadline)} · ${escapeHtml(vMeta.stage)}</span>
                 </div>
                 <span class="cs-status-detail-pill">${escapeHtml(ven.status_detail)}</span>
               </div>
@@ -1270,8 +961,8 @@ ${vens.map(ven => {
         <article class="venture-card reveal" data-venture-id="${ven.id}">
           <div class="venture-top">
             <div class="venture-meta">
-              <span>${escapeHtml(ven.category)}</span>
-              <span class="mono" style="color: var(--accent);"><i class="pulse-dot" style="display:inline-block; margin-right:4px;"></i>${escapeHtml(ven.badge)}</span>
+              <span>${escapeHtml(vMeta.label)}</span>
+              <span class="mono" style="color: var(--accent);"><i class="pulse-dot" style="display:inline-block; margin-right:4px;"></i>${escapeHtml(vMeta.stage)}</span>
             </div>
             <h3 class="venture-name">${escapeHtml(ven.name)}</h3>
             <p class="venture-thesis">${escapeHtml(ven.thesis)}</p>
@@ -1280,18 +971,14 @@ ${vens.map(ven => {
             ${interactiveHtml}
           </div>
 
-          <div class="venture-details">
+          <div class="venture-details" style="gap: 8px; padding-top: 12px;">
             <div class="venture-detail-row">
-              <span class="lbl">Problem</span>
-              <span class="val">${escapeHtml(ven.problem)}</span>
+              <span class="lbl">Goal</span>
+              <span class="val">${escapeHtml(vMeta.goal)}</span>
             </div>
             <div class="venture-detail-row">
-              <span class="lbl">Features</span>
-              <span class="val">${(ven.features || []).join(' · ')}</span>
-            </div>
-            <div class="venture-detail-row">
-              <span class="lbl">Status</span>
-              <span class="val mono">${escapeHtml(ven.status_detail)}</span>
+              <span class="lbl">Stage</span>
+              <span class="val">${escapeHtml(ven.status_detail)}</span>
             </div>
           </div>
 
@@ -1311,9 +998,9 @@ ${vens.map(ven => {
                   aria-controls="cs-drawer-${ven.id}">
             <span class="cs-trigger-left">
               <span class="cs-trigger-icon" aria-hidden="true">+</span>
-              <span class="cs-trigger-label">Deep Dive: Systems &amp; Retrospective</span>
+              <span class="cs-trigger-label">View Details: Architecture &amp; Retrospective</span>
             </span>
-            <span class="cs-trigger-badge">SPECS</span>
+            <span class="cs-trigger-badge">DETAILS</span>
           </button>
 
           <!-- Expandable Deep Dive Drawer Host -->
@@ -1321,7 +1008,7 @@ ${vens.map(ven => {
             <div class="cs-drawer-inner">
               <div class="cs-deepdive-body">
                 ${drawerContent}
-                <button type="button" class="cs-close-drawer-btn" data-close-drawer="${ven.id}">↑ Collapse Deep-Dive</button>
+                <button type="button" class="cs-close-drawer-btn" data-close-drawer="${ven.id}">↑ Hide Details</button>
               </div>
             </div>
           </div>
@@ -1332,9 +1019,9 @@ ${vens.map(ven => {
 
       <div class="ventures-workbench-showcase reveal" id="tathya-workbench">
         <div class="vw-header">
-          <span class="section-eyebrow">Live AI Research Console</span>
-          <h3 class="vw-title">Tathya · Dialect Token Fragmentation Explorer</h3>
-          <p class="vw-lead">Live benchmark analyzing how Hindi LLMs fail on Punjabi, Haryanvi, and Bhojpuri colloquial syntax.</p>
+          <span class="section-eyebrow">Interactive Demo</span>
+          <h3 class="vw-title">Tathya · Why Hindi LLMs Fail on Regional Dialects</h3>
+          <p class="vw-lead">Type or switch dialects below to see how a standard-Hindi tokenizer splits Haryanvi, Punjabi, and Bhojpuri into smaller pieces than Standard Hindi.</p>
         </div>
         ${tathyaExplorerHtml}
       </div>

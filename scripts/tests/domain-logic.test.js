@@ -83,3 +83,29 @@ test('Cash Rush financials preserve 8.85x multiple vs 785% profit vs separate pr
   assert.equal(Math.round(((f.ending_fund_inr - f.starting_capital_inr) / f.starting_capital_inr) * 100), 785);
   assert.equal(f.cash_prize_inr, 7000);
 });
+
+test('Content JSON: verified Krama/bunkr link, Flow State stack, Turn the Coat, and zero TBD/SIMULATED PREVIEW bloat', () => {
+  const contentPath = path.resolve(__dirname, '../../content/content.json');
+  const raw = fs.readFileSync(contentPath, 'utf8');
+  const content = JSON.parse(raw);
+
+  assert.equal(raw.includes('SIMULATED PREVIEW'), false, 'SIMULATED PREVIEW label bloat should be removed');
+  assert.equal(/\bTBD\b/.test(raw), false, 'Placeholder TBD strings should be pruned from content.json');
+
+  const krama = content.ventures.find(v => v.id === 'krama');
+  assert.ok(krama, 'krama venture missing');
+  assert.equal(krama.repo_url, 'https://github.com/rudras2048-arch/bunkr');
+  assert.equal(raw.includes('SQLite'), false, 'Krama should match bunkr JS/MV3 stack, not SQLite');
+
+  const flowState = content.ventures.find(v => v.id === 'flow-state');
+  assert.ok(flowState, 'flow-state venture missing');
+  assert.ok(flowState.status_detail.includes('Python + native OS webview'));
+
+  const stratum = content.ventures.find(v => v.id === 'stratum');
+  assert.ok(stratum, 'stratum venture missing');
+  assert.equal(stratum.evidence_url, null);
+
+  const turnTheCoat = content.competitions.find(c => c.id === 'dcrust-turn-the-coat');
+  assert.ok(turnTheCoat, 'dcrust-turn-the-coat missing');
+  assert.ok(turnTheCoat.title.includes('Turn the Coat'));
+});
