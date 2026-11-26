@@ -82,19 +82,19 @@ function renderTathyaExplorer(tathyaData) {
               <div class="tfe-top-bar">
                 <div class="tfe-top-bar__left">
                   <span class="tfe-indicator" aria-hidden="true"><span class="pulse-dot"></span></span>
-                  <span class="tfe-kicker">Tathya // Research Console · Benchmark Preview v0.2</span>
+                  <span class="tfe-kicker">Tathya // Live Dialect Tokenizer Demo</span>
                 </div>
                 <div class="tfe-top-bar__right">
-                  <span class="tfe-badge" id="tfe-dataset-badge">ENGINE: ${escapeHtml(diaEnc.engine)} · EVAL SET: IN PROGRESS</span>
+                  <span class="tfe-badge" id="tfe-dataset-badge">ENGINE: ${escapeHtml(diaEnc.engine)} · EVAL SET IN PROGRESS</span>
                 </div>
               </div>
 
               <!-- Research Hypothesis + Interactive 3D Silicon Specimen Cartridge -->
               <div class="tfe-workbench-intro">
                 <div class="tfe-hypothesis-banner">
-                  <span class="tfe-hyp-tag">RESEARCH HYPOTHESIS</span>
+                  <span class="tfe-hyp-tag">WHAT THIS DEMO SHOWS</span>
                   <p class="tfe-hyp-text">
-                    Regional language variation may affect LLM reliability through lexical coverage gaps, non-standard orthography, and semantic shifts. Tathya separates <strong>BPE tokens</strong>, <strong>integer token IDs</strong>, <strong>grapheme clusters</strong>, and <strong>UTF-8 byte lengths</strong> rather than assuming causality prior to controlled eval completion.
+                    AI models trained mostly on Standard Hindi often break regional dialects into many small token pieces. Edit or switch dialects below to compare <strong>token counts</strong>, <strong>token IDs</strong>, <strong>graphemes</strong>, and <strong>UTF-8 bytes</strong> live—without assuming model failure before controlled evals finish.
                   </p>
                 </div>
 
@@ -102,18 +102,18 @@ function renderTathyaExplorer(tathyaData) {
                   <div class="tfe-cartridge-shell">
                     <div class="tfe-cartridge-notch"></div>
                     <div class="tfe-cartridge-head">
-                      <span class="tfe-cartridge-serial" id="tfe-die-serial">SPEC // HARYANVI</span>
+                      <span class="tfe-cartridge-serial" id="tfe-die-serial">DIALECT // HARYANVI</span>
                       <span class="tfe-cartridge-led"></span>
                     </div>
                     <div class="tfe-cartridge-die">
                       <div class="tfe-die-traces"></div>
                       <div class="tfe-die-readout">
-                        <span class="tfe-die-lbl">BPE FRAG RATIO</span>
+                        <span class="tfe-die-lbl">TOKEN SPLIT RATIO</span>
                         <span class="tfe-die-val" id="tfe-die-ratio">${(diaEnc.tokenCount / Math.max(1, stdEnc.tokenCount)).toFixed(2)}×</span>
                       </div>
                       <div class="tfe-die-stats">
-                        <span id="tfe-die-tokens">${diaEnc.tokenCount} TOK</span>
-                        <span id="tfe-die-bytes">${diaEnc.utf8Bytes} B</span>
+                        <span id="tfe-die-tokens">${diaEnc.tokenCount} TOKENS</span>
+                        <span id="tfe-die-bytes">${diaEnc.utf8Bytes} BYTES</span>
                       </div>
                     </div>
                     <div class="tfe-cartridge-pins">
@@ -124,7 +124,7 @@ function renderTathyaExplorer(tathyaData) {
               </div>
 
               <!-- Preset Vector Selector (Tabs) -->
-              <div class="tfe-dialects" role="tablist" aria-label="Select Indic dialect preset vector">
+              <div class="tfe-dialects" role="tablist" aria-label="Select Indic dialect preset">
                 <button type="button" class="tfe-tab" role="tab" id="tfe-tab-haryanvi" aria-selected="true" aria-controls="tfe-panel" tabindex="0" data-dialect="haryanvi">
                   <span class="tfe-tab__num">01</span>
                   <span class="tfe-tab__name">Haryanvi</span>
@@ -142,40 +142,40 @@ function renderTathyaExplorer(tathyaData) {
                 </button>
               </div>
 
-              <!-- Stage Switcher (Live Microscope vs Eval Design vs Verification Schema) -->
+              <!-- Stage Switcher (Live Tokenizer vs Eval Design vs Verification Spec) -->
               <div class="tfe-stage-bar" role="group" aria-label="Experiment stage selector">
                 <div class="tfe-stage-pills">
-                  <button type="button" class="tfe-stage-btn active" data-stage="tokenizer" aria-pressed="true">01 · Tokenizer Microscope (Live)</button>
-                  <button type="button" class="tfe-stage-btn" data-stage="eval" aria-pressed="false">02 · Model Comparison Protocol</button>
-                  <button type="button" class="tfe-stage-btn" data-stage="verification" aria-pressed="false">03 · Civic Verification Spec</button>
+                  <button type="button" class="tfe-stage-btn active" data-stage="tokenizer" aria-pressed="true">01 · Live Tokenizer Comparison</button>
+                  <button type="button" class="tfe-stage-btn" data-stage="eval" aria-pressed="false">02 · Evaluation Plan</button>
+                  <button type="button" class="tfe-stage-btn" data-stage="verification" aria-pressed="false">03 · Civic Answer Verification</button>
                 </div>
-                <button type="button" class="tfe-export-btn" id="tfe-export-json" title="Download real tokenizer JSON report">Export JSON ↗</button>
+                <button type="button" class="tfe-export-btn" id="tfe-export-json" title="Download tokenizer JSON report">Export JSON ↗</button>
               </div>
 
               <!-- Metadata Telemetry Bar -->
               <div class="tfe-meta-bar">
                 <div class="tfe-meta-item">
-                  <span class="tfe-meta-lbl">DOMAIN / VECTOR</span>
+                  <span class="tfe-meta-lbl">TOPIC &amp; DIALECT</span>
                   <span class="tfe-meta-val tfe-category-val" id="tfe-category-val">${escapeHtml(initialCategoryDisplay)} · <span id="tfe-dialect-val">Haryanvi (haryanvi)</span></span>
                 </div>
                 <div class="tfe-meta-item">
-                  <span class="tfe-meta-lbl">TOKEN RATIO (DIALECT / MANAK)</span>
+                  <span class="tfe-meta-lbl">TOKEN DIFFERENCE (DIALECT VS STANDARD)</span>
                   <span class="tfe-meta-val" id="tfe-ratio-val">${diaEnc.tokenCount} vs ${stdEnc.tokenCount} tokens (${(diaEnc.tokenCount / Math.max(1, stdEnc.tokenCount)).toFixed(2)}×)</span>
                 </div>
                 <div class="tfe-meta-item">
-                  <span class="tfe-meta-lbl">DATASET STATUS</span>
-                  <span class="tfe-meta-val" id="tfe-status-val">${escapeHtml(datasetName)} · Live Client BPE</span>
+                  <span class="tfe-meta-lbl">DATA &amp; ENGINE</span>
+                  <span class="tfe-meta-val" id="tfe-status-val">${escapeHtml(datasetName)} · Live Browser BPE</span>
                 </div>
               </div>
 
-              <!-- Active Test Vector Panel (Stage 1: Live Interactive Tokenizer Microscope) -->
+              <!-- Active Test Vector Panel (Stage 1: Live Interactive Tokenizer Comparison) -->
               <div id="tfe-panel" class="tfe-panel" role="tabpanel" aria-labelledby="tfe-tab-haryanvi">
                 <div id="tfe-stage-tokenizer" class="tfe-stage-pane">
                   <!-- Live Editable Comparative Inputs -->
                   <div class="tfe-compare-grid">
                     <div class="tfe-compare-col tfe-compare-col--dialect">
                       <div class="tfe-col-header">
-                        <label for="tfe-dialect-prompt" class="tfe-col-badge tfe-col-badge--dialect">DIALECT INPUT (EDITABLE)</label>
+                        <label for="tfe-dialect-prompt" class="tfe-col-badge tfe-col-badge--dialect">REGIONAL DIALECT (EDITABLE)</label>
                         <span class="tfe-col-hint" id="tfe-dialect-script-hint">Colloquial Devanagari Orthography</span>
                       </div>
                       <textarea id="tfe-dialect-prompt" class="tfe-prompt-input tfe-prompt-text--dialect" rows="2" spellcheck="false">${escapeHtml(promptText)}</textarea>
@@ -188,8 +188,8 @@ function renderTathyaExplorer(tathyaData) {
 
                     <div class="tfe-compare-col tfe-compare-col--standard">
                       <div class="tfe-col-header">
-                        <label for="tfe-standard-prompt" class="tfe-col-badge tfe-col-badge--standard">MANAK HINDI EQUIVALENT (EDITABLE)</label>
-                        <button type="button" class="tfe-reset-btn" id="tfe-reset-preset">Reset Preset</button>
+                        <label for="tfe-standard-prompt" class="tfe-col-badge tfe-col-badge--standard">STANDARD HINDI EQUIVALENT (EDITABLE)</label>
+                        <button type="button" class="tfe-reset-btn" id="tfe-reset-preset">Reset Sample</button>
                       </div>
                       <textarea id="tfe-standard-prompt" class="tfe-prompt-input tfe-prompt-text--standard" rows="2" spellcheck="false">${escapeHtml(standardText)}</textarea>
                       <div class="tfe-metrics-strip">
@@ -203,15 +203,15 @@ function renderTathyaExplorer(tathyaData) {
                   <!-- Side-by-Side Live BPE Token & ID Visualizer -->
                   <div class="tfe-token-viz" id="tfe-token-viz">
                     <div class="tfe-viz-header">
-                      <span class="tfe-viz-title">LIVE CLIENT-SIDE BPE TOKEN BOUNDARIES &amp; INTEGER IDS</span>
-                      <span class="tfe-viz-subtitle mono" id="tfe-viz-subtitle">Vocab: ${diaEnc.vocabSize} · Hindi-biased BPE merge table (raw UTF-8 fallback IDs &lt; 256)</span>
+                      <span class="tfe-viz-title">HOW THE TOKENIZER SPLITS EACH SENTENCE</span>
+                      <span class="tfe-viz-subtitle mono" id="tfe-viz-subtitle">Vocab: ${diaEnc.vocabSize} · Amber chips = broken words or raw UTF-8 byte splits (IDs &lt; 256)</span>
                     </div>
 
                     <div class="tfe-viz-grid">
                       <div class="tfe-viz-col tfe-viz-col--frag">
                         <div class="tfe-viz-col-head">
-                          <span class="tfe-viz-col-lbl">DIALECT TOKEN OUTPUT</span>
-                          <span class="tfe-viz-count mono" id="tfe-frag-count">${diaEnc.tokenCount} tokens · ${diaEnc.byteFallbackCount} byte fallbacks · ${diaEnc.utf8Bytes} B</span>
+                          <span class="tfe-viz-col-lbl">DIALECT TOKENS</span>
+                          <span class="tfe-viz-count mono" id="tfe-frag-count">${diaEnc.tokenCount} tokens · ${diaEnc.byteFallbackCount} byte splits · ${diaEnc.utf8Bytes} B</span>
                         </div>
                         <div class="tfe-token-row" id="tfe-dialect-tokens">${renderTokenChipsSSR(diaEnc.tokens, false)}</div>
                         <div class="tfe-byte-seq" id="tfe-dialect-ids"><strong>Token IDs:</strong> <code>[${escapeHtml(diaIdsPreview)}]</code></div>
@@ -220,12 +220,12 @@ function renderTathyaExplorer(tathyaData) {
 
                       <div class="tfe-viz-col tfe-viz-col--std">
                         <div class="tfe-viz-col-head">
-                          <span class="tfe-viz-col-lbl">MANAK HINDI TOKEN OUTPUT</span>
-                          <span class="tfe-viz-count mono" id="tfe-std-count">${stdEnc.tokenCount} tokens · ${stdEnc.byteFallbackCount} byte fallbacks · ${stdEnc.utf8Bytes} B</span>
+                          <span class="tfe-viz-col-lbl">STANDARD HINDI TOKENS</span>
+                          <span class="tfe-viz-count mono" id="tfe-std-count">${stdEnc.tokenCount} tokens · ${stdEnc.byteFallbackCount} byte splits · ${stdEnc.utf8Bytes} B</span>
                         </div>
                         <div class="tfe-token-row" id="tfe-standard-tokens">${renderTokenChipsSSR(stdEnc.tokens, true)}</div>
                         <div class="tfe-byte-seq" id="tfe-standard-ids"><strong>Token IDs:</strong> <code>[${escapeHtml(stdIdsPreview)}]</code></div>
-                        <p class="tfe-viz-note" id="tfe-viz-note">Measured locally using real algorithmic BPE merges + TextEncoder UTF-8 bytes + Intl.Segmenter graphemes.</p>
+                        <p class="tfe-viz-note" id="tfe-viz-note">Measured live in your browser using deterministic BPE merges, UTF-8 byte counts, and Intl.Segmenter graphemes.</p>
                       </div>
                     </div>
                   </div>
@@ -235,11 +235,11 @@ function renderTathyaExplorer(tathyaData) {
                 <div id="tfe-stage-eval" class="tfe-stage-pane tfe-stage-pane--protocol" hidden>
                   <div class="tfe-protocol-box">
                     <div class="tfe-analysis-header">
-                      <span class="tfe-col-badge tfe-col-badge--standard">STAGE 02 · EVALUATION DESIGN (IN PROGRESS)</span>
+                      <span class="tfe-col-badge tfe-col-badge--standard">STAGE 02 · HOW WE TEST MODELS (IN PROGRESS)</span>
                     </div>
-                    <p class="tfe-analysis-p"><strong>Controlled Experimental Setup:</strong> Identical civic welfare prompts paired in colloquial regional form vs. normalized Manak Hindi are evaluated under uniform system instructions and temperature controls.</p>
-                    <p class="tfe-analysis-p"><strong>Tracked Dependent Variables:</strong> (1) Factual accuracy against audited scheme PDFs, (2) Core entity preservation (scheme name &amp; eligibility criteria), and (3) Answer completeness. Tokenization splits from Stage 01 are logged strictly as an observed input feature—not pre-asserted as sole causation.</p>
-                    <p class="tfe-analysis-p"><strong>Current Honesty Boundary:</strong> Live multi-LLM API execution is excluded from this static client bundle; published dataset scores will be released once the sample corpus reaches validation threshold.</p>
+                    <p class="tfe-analysis-p"><strong>Side-by-Side Prompts:</strong> Identical civic questions are asked in regional dialects and in Standard Hindi using the same system prompt and temperature settings.</p>
+                    <p class="tfe-analysis-p"><strong>What We Score:</strong> (1) Factual accuracy against official scheme documents, (2) Whether key scheme names and eligibility rules stay intact, and (3) Answer completeness. Token splits from Stage 01 are logged as an input signal—not assumed as the sole cause.</p>
+                    <p class="tfe-analysis-p"><strong>Current Scope:</strong> Live external LLM API calls are excluded from this static browser demo; benchmark accuracy scores will be published once the full evaluation set is validated.</p>
                   </div>
                 </div>
 
@@ -247,11 +247,11 @@ function renderTathyaExplorer(tathyaData) {
                 <div id="tfe-stage-verification" class="tfe-stage-pane tfe-stage-pane--protocol" hidden>
                   <div class="tfe-protocol-box">
                     <div class="tfe-analysis-header">
-                      <span class="tfe-col-badge tfe-col-badge--dialect">STAGE 03 · CIVIC VERIFICATION ARCHITECTURE</span>
+                      <span class="tfe-col-badge tfe-col-badge--dialect">STAGE 03 · CIVIC ANSWER VERIFICATION PLAN</span>
                     </div>
-                    <p class="tfe-analysis-p"><strong>1. Source Retrieval:</strong> Map query intent to official public-benefit circulars or departmental scheme documents rather than parametric memory alone.</p>
-                    <p class="tfe-analysis-p"><strong>2. Atomic Claim Extraction:</strong> Decompose candidate model responses into checkable assertions (eligibility income caps, required documents, application office).</p>
-                    <p class="tfe-analysis-p"><strong>3. Support vs. Unsupported Flagging:</strong> Surface unsupported claims visibly before serving answers in regional healthcare or ration card workflows.</p>
+                    <p class="tfe-analysis-p"><strong>1. Ground in Official Circulars:</strong> Match user questions to official government scheme PDFs instead of relying only on model memory.</p>
+                    <p class="tfe-analysis-p"><strong>2. Check Individual Claims:</strong> Break draft answers into specific verifiable facts (income caps, required documents, application office).</p>
+                    <p class="tfe-analysis-p"><strong>3. Flag Unsupported Details:</strong> Highlight unverified claims clearly before returning advice for healthcare or ration card questions.</p>
                   </div>
                 </div>
               </div>

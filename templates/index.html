@@ -9,10 +9,10 @@
   <!-- Tactical Favicon -->
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23101012'/%3E%3Ctext x='14' y='44' font-family='monospace' font-size='30' fill='%23A5BA28'%3E%3E_%3C/text%3E%3C/svg%3E">
 
-  <!-- Avant-Garde Typography -->
+  <!-- Avant-Garde Typography (Unified 3-Font System: Syne + DM Sans + JetBrains Mono) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,300..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,300..800&family=JetBrains+Mono:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 
   <style>
     /* ==========================================================================
@@ -46,7 +46,7 @@
       --card-radius: 18px;
       
       --font-display: 'Syne', system-ui, -apple-system, sans-serif;
-      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-serif: 'DM Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
       
@@ -460,12 +460,12 @@
     }
 
     section {
-      padding: 48px 0 24px;
+      padding: 36px 0 20px;
       scroll-margin-top: 96px;
     }
 
     .section-header {
-      margin-bottom: 24px;
+      margin-bottom: 18px;
     }
 
     .section-eyebrow {
@@ -475,13 +475,13 @@
       text-transform: uppercase;
       color: var(--accent);
       display: inline-block;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
       font-weight: 700;
     }
 
     .section-title {
       font-family: var(--font-display);
-      font-size: clamp(34px, 4.8vw, 54px);
+      font-size: clamp(30px, 4vw, 46px);
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.08;
@@ -490,11 +490,11 @@
     }
 
     .section-lead {
-      font-size: 17.5px;
-      color: var(--text-muted);
+      font-size: 15.5px;
+      color: #DCD8D0;
       max-width: 66ch;
-      margin-top: 16px;
-      line-height: 1.65;
+      margin-top: 10px;
+      line-height: 1.56;
     }
 
     /* Reveal Animation Utility */
@@ -512,8 +512,8 @@
        HERO MONOLITH: SCULPTURAL EDITORIAL + PITCH PORTRAIT
        ========================================================================== */
     .hero-wrap {
-      padding-top: 112px;
-      padding-bottom: 28px;
+      padding-top: 98px;
+      padding-bottom: 20px;
       min-height: auto;
       display: flex;
       flex-direction: column;
@@ -571,13 +571,13 @@
     }
 
     .hero-headline .stagger {
-      font-family: var(--font-serif);
+      font-family: var(--font-body);
       font-style: italic;
-      font-weight: 400;
+      font-weight: 500;
       text-transform: none;
-      letter-spacing: -0.02em;
-      font-size: 1.08em;
-      line-height: 1.0;
+      letter-spacing: -0.03em;
+      font-size: 0.94em;
+      line-height: 1.02;
       color: var(--accent-bright);
       display: block;
       transition: color 0.3s ease;
@@ -630,20 +630,26 @@
 
     .hero-statement {
       font-family: var(--font-body);
-      font-size: clamp(16px, 1.8vw, 20px);
+      font-size: clamp(16px, 1.8vw, 19.5px);
       font-style: normal;
-      color: var(--text-bone);
-      line-height: 1.5;
+      color: #DCD8D0;
+      line-height: 1.58;
       margin-bottom: 22px;
-      max-width: 52ch;
+      max-width: 54ch;
     }
 
     /* Dynamic Count-Up Stats Row */
     .hero-stats-row {
       display: grid;
-      grid-template-columns: 0.92fr 1.24fr 0.86fr 0.98fr;
+      grid-template-columns: 1.05fr 1.25fr 0.82fr 0.88fr;
       gap: 10px;
       margin-bottom: 26px;
+    }
+
+    @media (max-width: 1140px) {
+      .hero-stats-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     .stat-card {
@@ -654,7 +660,7 @@
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--rule);
       border-radius: 14px;
-      padding: 14px 12px;
+      padding: 14px 11px;
       display: flex;
       flex-direction: column;
       gap: 4px;
@@ -668,7 +674,7 @@
 
     .stat-num {
       font-family: var(--font-mono);
-      font-size: clamp(20px, 1.75vw, 24px);
+      font-size: 28px;
       font-weight: 800;
       color: var(--accent);
       line-height: 1.05;
@@ -679,25 +685,25 @@
 
     .stat-label {
       font-family: var(--font-mono);
-      font-size: 12.5px;
+      font-size: 13.5px;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--text-bone);
     }
 
     .stat-desc {
       font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--text-dim);
-      line-height: 1.35;
+      font-size: 12.5px;
+      color: #C4C9C2;
+      line-height: 1.38;
     }
 
     /* Action Buttons */
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 8px;
       min-width: 0;
       max-width: 100%;
     }
@@ -706,11 +712,13 @@
       background: var(--accent);
       color: #0C0C0E;
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      padding: 14px 24px;
+      padding: 13px 22px;
+      min-height: 44px;
+      border: 1px solid var(--accent);
       border-radius: 12px;
       display: inline-flex;
       align-items: center;
@@ -731,15 +739,17 @@
       border: 1px solid var(--rule);
       color: var(--text-bone);
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 600;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      padding: 14px 22px;
+      padding: 13px 18px;
+      min-height: 44px;
       border-radius: 12px;
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      cursor: pointer;
       transition: all 0.25s ease;
     }
 
@@ -812,7 +822,18 @@
       border-radius: 14px;
       overflow: hidden;
       aspect-ratio: 4 / 5;
-      background: #060608;
+      background: #0C0C0E;
+    }
+
+    .portrait-inner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(12, 12, 14, 0.94) 0%, rgba(12, 12, 14, 0.56) 26%, transparent 46%, rgba(12, 12, 14, 0.96) 96%),
+        radial-gradient(ellipse 64% 68% at 50% 45%, transparent 32%, rgba(12, 12, 14, 0.86) 82%, rgba(12, 12, 14, 0.98) 100%);
+      z-index: 2;
     }
 
     .portrait-inner::after {
@@ -821,8 +842,9 @@
       inset: 0;
       pointer-events: none;
       background:
-        radial-gradient(circle at var(--pt-gx, 50%) var(--pt-gy, 30%), rgba(190, 224, 36, 0.12) 0%, transparent 48%),
-        radial-gradient(ellipse at 50% 42%, transparent 46%, rgba(8, 8, 11, 0.72) 100%);
+        radial-gradient(circle at var(--pt-gx, 50%) var(--pt-gy, 30%), rgba(190, 224, 36, 0.12) 0%, transparent 46%),
+        linear-gradient(135deg, rgba(165, 186, 40, 0.09) 0%, transparent 52%, rgba(12, 12, 14, 0.45) 100%);
+      mix-blend-mode: screen;
       z-index: 2;
     }
 
@@ -832,13 +854,13 @@
       height: 100%;
       object-fit: cover;
       object-position: center 15%;
-      filter: contrast(1.06) saturate(0.84) brightness(0.96);
+      filter: grayscale(0.68) contrast(1.14) brightness(0.85) saturate(0.75);
       transition: transform 0.5s ease, filter 0.4s ease;
     }
 
     .hero-portrait-card:hover .portrait-inner img {
       transform: scale(1.03);
-      filter: contrast(1.08) saturate(0.9) brightness(1);
+      filter: grayscale(0.48) contrast(1.16) brightness(0.91) saturate(0.84);
     }
 
     .portrait-caption-box {
@@ -871,24 +893,25 @@
     }
 
     /* ==========================================================================
-       SECTION 01: PODIUMS & PROOF (WITH DYNAMIC FILTERS)
+       SECTION 01: COMPETITIVE RECORD (COMPACT 2-COL GRID + DYNAMIC FILTERS)
        ========================================================================== */
     .filter-bar {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 36px;
+      margin-bottom: 20px;
     }
 
     .filter-btn {
       font-family: var(--font-mono);
-      font-size: 12px;
-      letter-spacing: 0.12em;
+      font-size: 13px;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--text-muted);
+      color: #DCD8D0;
       background: var(--bg2);
       border: 1px solid var(--rule);
-      padding: 9px 18px;
+      padding: 10px 18px;
+      min-height: 40px;
       border-radius: 9999px;
       cursor: pointer;
       transition: all 0.25s ease;
@@ -907,10 +930,20 @@
       box-shadow: 0 0 16px var(--accent-soft);
     }
 
-    .case-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 36px;
+    .case-stack,
+    .case-stack.fr-case-stack {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 960px) {
+      .case-stack,
+      .case-stack.fr-case-stack {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+      }
     }
 
     .case-card {
@@ -1100,8 +1133,8 @@
 
     @media (max-width: 640px) {
       .stat-num { font-size: 28px !important; }
-      .stat-label { font-size: 13px !important; }
-      .stat-desc { font-size: 12px !important; }
+      .stat-label { font-size: 13.5px !important; }
+      .stat-desc { font-size: 12.5px !important; }
       .case-telemetry-grid {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -1266,9 +1299,9 @@
 
     .fr-photo-caption {
       font-family: var(--font-body);
-      font-size: 13px;
-      color: var(--text-muted);
-      line-height: 1.5;
+      font-size: 14px;
+      color: #DCD8D0;
+      line-height: 1.55;
       margin-top: 6px;
     }
 
@@ -1301,12 +1334,12 @@
     }
 
     /* ==========================================================================
-       SECTION 02: VENTURES & SYSTEMS (WITH LIVE TERMINAL PREVIEWS)
+       SECTION 00: VENTURES & SYSTEMS (WITH LIVE TERMINAL PREVIEWS)
        ========================================================================== */
     .ventures-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
+      gap: 16px;
     }
 
     .venture-card {
@@ -1317,11 +1350,11 @@
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--rule);
       border-radius: var(--card-radius);
-      padding: 22px 24px;
+      padding: 18px 20px;
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
-      gap: 16px;
+      gap: 12px;
       transition: all 0.25s ease;
       scroll-margin-top: 96px;
     }
@@ -1359,9 +1392,9 @@
     }
 
     .venture-thesis {
-      font-size: 13.5px;
-      color: var(--text-muted);
-      line-height: 1.5;
+      font-size: 15.5px;
+      color: #DCD8D0;
+      line-height: 1.62;
     }
 
     /* Integrated Code Terminal Box */
@@ -1408,21 +1441,21 @@
     }
 
     .term-body {
-      padding: 10px 12px;
+      padding: 8px 10px;
       font-family: var(--font-mono);
-      font-size: 12px;
-      line-height: 1.5;
-      color: var(--text-muted);
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #DCD8D0;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       max-width: 100%;
       min-width: 0;
-      max-height: 120px;
+      max-height: 92px;
     }
 
     .term-body .cm,
     .cm {
-      color: var(--text-dim);
+      color: #B4BCB4;
       white-space: pre;
     }
     .term-body .kw { color: var(--accent); font-weight: 600; }
@@ -1431,33 +1464,33 @@
 
     .venture-details {
       border-top: 1px solid var(--rule);
-      padding-top: 10px;
+      padding-top: 12px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
-      font-size: 12px;
+      gap: 8px;
+      font-size: 14.5px;
     }
 
     .venture-detail-row {
       display: flex;
-      gap: 8px;
+      gap: 10px;
       align-items: baseline;
     }
 
     .venture-detail-row .lbl {
       font-family: var(--font-mono);
       font-size: 12px;
-      color: var(--text-dim);
+      color: #C4C9C2;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      width: 64px;
+      width: 68px;
       flex-shrink: 0;
     }
 
     .venture-detail-row .val {
-      color: var(--text-bone);
-      font-size: 12px;
-      line-height: 1.4;
+      color: #DCD8D0;
+      font-size: 14.5px;
+      line-height: 1.55;
     }
 
     .venture-actions {
@@ -1466,18 +1499,20 @@
     }
 
     .venture-actions .btn-solid {
-      padding: 8px 16px;
-      font-size: 12px;
+      padding: 9px 16px;
+      font-size: 13px;
+      min-height: 42px;
       border-radius: 8px;
     }
 
     .venture-btn {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       padding: 10px 16px;
+      min-height: 42px;
       border-radius: 8px;
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--rule);
@@ -1503,10 +1538,10 @@
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--rule);
       border-radius: var(--card-radius);
-      padding: 48px;
+      padding: 32px 36px;
       display: grid;
       grid-template-columns: 1.2fr 1fr;
-      gap: 48px;
+      gap: 32px;
       align-items: center;
     }
 
@@ -1531,8 +1566,8 @@
 
     .contact-left p {
       font-size: 16px;
-      color: var(--text-muted);
-      line-height: 1.65;
+      color: #DCD8D0;
+      line-height: 1.62;
     }
 
     .contact-channels {
@@ -1567,14 +1602,14 @@
     .channel-box .info-lbl {
       font-family: var(--font-mono);
       font-size: 12px;
-      color: var(--text-dim);
+      color: #C4C9C2;
       letter-spacing: 0.12em;
       text-transform: uppercase;
     }
 
     .channel-box .info-val {
       font-family: var(--font-mono);
-      font-size: 12.5px;
+      font-size: 13.5px;
       color: var(--text-bone);
       font-weight: 600;
       word-break: break-all;
@@ -2240,9 +2275,9 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
 
 .rm-header-desc {
   font-family: var(--font-body);
-  font-size: 1rem;
-  color: var(--text-muted);
-  line-height: 1.6;
+  font-size: 16px;
+  color: #DCD8D0;
+  line-height: 1.62;
   max-width: 820px;
   margin: 0;
 }
@@ -2332,9 +2367,9 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
 
 .rm-kpi-sub {
   font-family: var(--font-body);
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  line-height: 1.45;
+  font-size: 14.5px;
+  color: #DCD8D0;
+  line-height: 1.5;
 }
 
 /* --- Main Split Grid (Proof Dossier vs Project Roster) --- */
@@ -2435,7 +2470,7 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
 
 .rm-proof-metrics {
   font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-size: 13.5px;
   color: var(--accent);
   font-weight: 600;
   margin-bottom: 6px;
@@ -2443,9 +2478,9 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
 
 .rm-proof-desc {
   font-family: var(--font-body);
-  font-size: 0.88rem;
-  color: var(--text-muted);
-  line-height: 1.5;
+  font-size: 15px;
+  color: #DCD8D0;
+  line-height: 1.62;
   margin: 0;
 }
 
@@ -2503,9 +2538,9 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
 
 .rm-project-thesis {
   font-family: var(--font-body);
-  font-size: 0.88rem;
-  color: var(--text-muted);
-  line-height: 1.5;
+  font-size: 15px;
+  color: #DCD8D0;
+  line-height: 1.62;
   margin: 0;
 }
 
@@ -2697,7 +2732,7 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
        ========================================================================== */
 /* Section Mount Container */
   .ab-section {
-    padding: 44px 0 24px;
+    padding: 36px 0 20px;
     scroll-margin-top: 96px;
     position: relative;
     z-index: 10;
@@ -2711,7 +2746,7 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
 
   /* Section Header */
   .ab-header {
-    margin-bottom: 24px;
+    margin-bottom: 18px;
   }
 
   .ab-eyebrow {
@@ -2722,12 +2757,12 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
     color: var(--accent);
     font-weight: 700;
     display: inline-block;
-    margin-bottom: 12px;
+    margin-bottom: 8px;
   }
 
   .ab-title {
     font-family: var(--font-display);
-    font-size: clamp(34px, 4.8vw, 54px);
+    font-size: clamp(30px, 4vw, 46px);
     font-weight: 800;
     letter-spacing: -0.03em;
     line-height: 1.08;
@@ -2737,8 +2772,8 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
   }
 
   .ab-serif {
-    font-family: var(--font-serif);
-    font-weight: 400;
+    font-family: var(--font-body);
+    font-weight: 500;
     font-style: italic;
     text-transform: none;
     color: var(--accent-bright);
@@ -2747,42 +2782,34 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
 
   .ab-lead {
     font-family: var(--font-body);
-    font-size: 17.5px;
-    color: var(--text-muted);
+    font-size: 15.5px;
+    color: #DCD8D0;
     max-width: 68ch;
-    margin-top: 16px;
-    line-height: 1.65;
+    margin-top: 10px;
+    line-height: 1.56;
   }
 
   /* Split Architecture Grid */
   .ab-grid {
     display: grid;
-    grid-template-columns: 1fr 1.28fr;
-    gap: 36px;
-    align-items: start;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    align-items: stretch;
   }
 
   @media (max-width: 960px) {
     .ab-grid {
       grid-template-columns: minmax(0, 1fr);
-      gap: 40px;
+      gap: 20px;
     }
   }
 
-  /* Left Column: Ethos & Foundation (Sticky on desktop) */
+  /* Static Symmetrical Alignment for Condensed 2-Card Layout */
   .ab-ethos-col {
     display: flex;
     flex-direction: column;
     gap: 16px;
-    position: -webkit-sticky;
-    position: sticky;
-    top: 96px;
-  }
-
-  @media (max-width: 960px) {
-    .ab-ethos-col {
-      position: static;
-    }
+    position: static;
   }
 
   /* Shared Elevated Card Foundation */
@@ -2792,8 +2819,26 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
     -webkit-backdrop-filter: blur(16px);
     border: 1px solid var(--rule);
     border-radius: var(--card-radius);
-    padding: 22px 24px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
     transition: border-color 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+  }
+
+  .ab-card-actions {
+    margin-top: auto;
+    padding-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .ab-card .btn-outline,
+  .ab-card .btn-solid {
+    min-height: 44px;
+    padding: 11px 18px;
+    font-size: 13px;
   }
 
   .ab-card:hover {
@@ -2831,11 +2876,12 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
 
   .ab-quote,
   .ab-bio-statement {
-    font-family: var(--font-serif);
-    font-size: clamp(20px, 2.2vw, 24px);
+    font-family: var(--font-body);
+    font-size: clamp(16.5px, 1.7vw, 19px);
     font-style: italic;
+    font-weight: 500;
     color: var(--text-bone);
-    line-height: 1.32;
+    line-height: 1.4;
     margin: 0 0 10px 0;
     padding-left: 14px;
     border-left: 2px solid var(--accent);
@@ -2846,21 +2892,21 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
     font-size: 13.5px;
     color: var(--text-muted);
     line-height: 1.55;
-    margin-bottom: 16px;
+    margin-bottom: 12px;
   }
 
   /* Pillar Breakdown */
   .ab-pillars-list {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
   }
 
   .ab-pillar-item {
     display: flex;
-    gap: 12px;
+    gap: 10px;
     align-items: flex-start;
-    padding: 10px 12px;
+    padding: 9px 12px;
     background: rgba(255, 255, 255, 0.02);
     border: 1px solid var(--rule);
     border-radius: 10px;
@@ -2877,27 +2923,35 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
     font-size: 12px;
     font-weight: 700;
     color: var(--accent);
-    padding-top: 2px;
+    padding-top: 3px;
   }
 
   .ab-pillar-content {
     flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .ab-pillar-content .ab-proof-link {
+    align-self: flex-start;
+    margin-top: 4px;
   }
 
   .ab-pillar-title {
     font-family: var(--font-body);
-    font-size: 13.5px;
+    font-size: 15.5px;
     font-weight: 700;
     color: var(--text-bone);
     display: block;
-    margin-bottom: 3px;
+    margin-bottom: 2px;
   }
 
   .ab-pillar-text {
     font-family: var(--font-body);
-    font-size: 12.5px;
-    color: var(--text-muted);
-    line-height: 1.5;
+    font-size: 15px;
+    color: #DCD8D0;
+    line-height: 1.62;
     margin: 0;
   }
 
@@ -2912,9 +2966,9 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
     justify-content: space-between;
     align-items: baseline;
     gap: 12px;
-    padding: 10px 0;
+    padding: 11px 0;
     border-bottom: 1px solid var(--rule);
-    font-size: 13px;
+    font-size: 14.5px;
   }
 
   .ab-cred-row:last-child {
@@ -2926,7 +2980,7 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
     font-size: 12px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--text-dim);
+    color: #C4C9C2;
   }
 
   .ab-cred-val {
@@ -2939,7 +2993,7 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
   /* Telemetry Quick Strip */
   .ab-telemetry-strip {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
     gap: 8px;
     margin-top: 18px;
     padding-top: 18px;
@@ -2950,7 +3004,9 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
     background: var(--accent-soft);
     border: 1px solid rgba(165, 186, 40, 0.25);
     border-radius: 10px;
-    padding: 10px 8px;
+    padding: 12px 8px;
+    min-width: 0;
+    overflow-wrap: break-word;
     text-align: center;
     transition: transform 0.2s ease, border-color 0.2s ease;
   }
@@ -2962,7 +3018,7 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
 
   .ab-telemetry-val {
     font-family: var(--font-mono);
-    font-size: 15px;
+    font-size: 18px;
     font-weight: 700;
     color: var(--accent-bright);
     display: block;
@@ -2974,7 +3030,7 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
     font-size: 12px;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--text-muted);
+    color: #C4C9C2;
     display: block;
     margin-top: 4px;
   }
@@ -3259,8 +3315,9 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
 [id^="comp-"] {
   display: flex !important;
   flex-direction: column !important;
-  gap: 18px !important;
-  padding: 24px !important;
+  gap: 12px !important;
+  padding: 18px 20px !important;
+  height: 100%;
   background: var(--bg-card);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -3292,10 +3349,10 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
 .fr-card-header {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   width: 100%;
   border-bottom: 1px solid var(--rule);
-  padding-bottom: 14px;
+  padding-bottom: 10px;
 }
 
 .fr-beacon-row {
@@ -3356,7 +3413,7 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
 
 .fr-title {
   font-family: var(--font-display);
-  font-size: clamp(24px, 3.2vw, 34px);
+  font-size: clamp(19px, 1.85vw, 23px);
   font-weight: 800;
   letter-spacing: -0.025em;
   color: var(--text-bone);
@@ -3405,32 +3462,33 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
   font-weight: 600;
 }
 
-/* Master Proof Layer Grid (Pillars 1-3 Left, Pillar 4 Right) */
+/* Master Proof Layer Grid (Narrative Left, Evidence Right inside 2-Col Compact Card) */
 .fr-proof-layer {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-  gap: 22px;
-  align-items: start;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.88fr);
+  gap: 14px;
+  align-items: stretch;
+  flex: 1;
   width: 100%;
 }
 
-@media (max-width: 980px) {
+@media (max-width: 1180px) {
   .fr-proof-layer {
     grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
+    gap: 12px;
   }
 }
 
 .fr-proof-narrative {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
 }
 
 .fr-proof-evidence {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
 }
 
 /* Individual Proof Pillar Containers */
@@ -3548,13 +3606,62 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
   margin: 0;
 }
 
-/* Pillar 02: My Specific Role & Deliverables */
+/* Pillar 02 & Outcome-First Narrative Hierarchy */
+.fr-outcome-banner {
+  background: linear-gradient(135deg, rgba(165, 186, 40, 0.14), rgba(165, 186, 40, 0.04));
+  border: 1px solid rgba(165, 186, 40, 0.4);
+  border-radius: 10px;
+  padding: 9px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fr-outcome-banner.fr-outcome-compact {
+  padding: 9px 12px;
+  border-radius: 10px;
+}
+
+.fr-outcome-kicker {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-bright);
+  line-height: 1.2;
+}
+
+.fr-outcome-headline {
+  font-family: var(--font-display);
+  font-size: clamp(15px, 1.35vw, 17.5px);
+  font-weight: 800;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  color: var(--text-bone);
+  margin: 0;
+}
+
+.fr-outcome-compact .fr-outcome-headline {
+  font-size: clamp(15px, 1.35vw, 17.5px);
+  line-height: 1.24;
+  color: var(--accent-bright);
+}
+
 .fr-role-highlight,
 .fr-role-title-box {
   display: flex;
-  align-items: center;
-  gap: 10px;
+  align-items: baseline;
+  gap: 4px 8px;
   flex-wrap: wrap;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-bone);
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 8px 11px;
 }
 
 .fr-role-tag,
@@ -3564,15 +3671,50 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--text-dim);
+  color: var(--accent);
 }
 
 .fr-role-title {
-  font-family: var(--font-display);
-  font-size: 15.5px;
+  font-family: var(--font-body);
+  font-size: 14px;
   font-weight: 700;
   color: var(--text-bone);
   letter-spacing: -0.01em;
+}
+
+.fr-contribution-text {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.52;
+  color: #DCD8D0;
+  margin: 0;
+}
+
+.fr-demonstrates-box {
+  border-left: 2px solid var(--accent);
+  padding: 4px 0 4px 12px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fr-demonstrates-lbl {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  display: block;
+}
+
+.fr-demonstrates-text {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: var(--text-bone);
+  margin: 0;
 }
 
 .fr-role-badge {
@@ -3645,8 +3787,8 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
 .fr-squad-meta,
 .fr-squad-row {
   font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--text-dim);
+  font-size: 12.5px;
+  color: #C4C9C2;
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
@@ -3656,15 +3798,26 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
   margin-top: 2px;
 }
 
+.fr-role-highlight .fr-squad-meta,
+.fr-squad-note {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: #C4C9C2;
+  border-top: none;
+  padding-top: 0;
+  margin-top: 0;
+  flex-basis: 100%;
+}
+
 .fr-squad-lbl {
   font-weight: 700;
-  color: var(--text-dim);
+  color: #C4C9C2;
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
 
 .fr-squad-names {
-  color: var(--text-muted);
+  color: #DCD8D0;
 }
 
 /* Pillar 03: Outcome & Verified Numbers */
@@ -3679,35 +3832,47 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
 
 .fr-telemetry-matrix {
   display: grid !important;
-  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)) !important;
-  gap: 10px !important;
-  margin: 6px 0 !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  margin: 2px 0 !important;
 }
 
 .fr-telemetry-chip {
   background: var(--bg3);
   border: 1px solid var(--rule);
-  border-radius: 8px;
-  padding: 10px 12px;
+  border-radius: 10px;
+  padding: 8px 10px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 }
 
 .fr-telemetry-lbl {
   font-family: var(--font-mono);
   font-size: 12px;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-dim);
+  letter-spacing: 0.06em;
+  color: #C4C9C2;
 }
 
 .fr-telemetry-val {
   font-family: var(--font-mono);
-  font-size: 18px;
+  font-size: 15.5px;
   font-weight: 700;
+  line-height: 1.2;
   color: var(--text-bone);
+  font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum" 1, "zero" 1;
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 640px) {
+  .fr-telemetry-matrix {
+    grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)) !important;
+  }
+  .fr-telemetry-val {
+    font-size: 17px;
+  }
 }
 
 .fr-telemetry-val.accent {
@@ -3780,43 +3945,62 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
   margin: 0;
 }
 
-/* Phase 3 Case Studies Deep Dives Button Integration Anchor */
-.fr-deepdive-btn {
+/* Phase 3 Case Studies Deep Dives / View Details Action Button */
+.cs-deepdive-btn,
+.fr-deepdive-btn,
+.fr-view-details-btn {
   font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 12.5px;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  background: transparent;
-  border: 1px dashed var(--rule);
-  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  background: rgba(165, 186, 40, 0.08);
+  border: 1px solid rgba(165, 186, 40, 0.45);
+  color: var(--text-bone);
   padding: 10px 14px;
-  border-radius: 8px;
+  min-height: 44px;
+  border-radius: 10px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
   width: 100%;
-  transition: all 0.25s ease;
-  margin-top: 4px;
+  text-align: left;
+  transition: all 0.22s ease;
+  margin-top: auto;
 }
 
-.fr-deepdive-btn:hover {
-  border-color: var(--rule-hover);
+.cs-deepdive-btn:hover,
+.fr-deepdive-btn:hover,
+.fr-view-details-btn:hover,
+.cs-deepdive-btn:focus-visible,
+.fr-deepdive-btn:focus-visible,
+.fr-view-details-btn:focus-visible {
+  border-color: var(--accent-bright);
+  color: #0C0C0E;
+  background: var(--accent);
+  box-shadow: 0 0 20px rgba(165, 186, 40, 0.26);
+  transform: translateY(-1px);
+}
+
+.cs-deepdive-btn .cs-arrow,
+.fr-deepdive-btn .fr-arrow,
+.fr-view-details-btn .fr-arrow {
   color: var(--accent-bright);
-  background: var(--accent-soft);
-  box-shadow: 0 0 16px rgba(165, 186, 40, 0.12);
-}
-
-.fr-deepdive-btn .fr-arrow {
-  color: var(--accent);
   font-weight: 700;
-  transition: transform 0.2s ease;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, color 0.2s ease;
 }
 
-.fr-deepdive-btn:hover .fr-arrow {
-  transform: translate(2px, -2px);
+.cs-deepdive-btn:hover .cs-arrow,
+.fr-deepdive-btn:hover .fr-arrow,
+.fr-view-details-btn:hover .fr-arrow,
+.cs-deepdive-btn:focus-visible .cs-arrow,
+.fr-deepdive-btn:focus-visible .fr-arrow,
+.fr-view-details-btn:focus-visible .fr-arrow {
+  color: #0C0C0E;
+  transform: translateX(3px);
 }
 
 /* Pillar 04: Field Evidence & Assets */
@@ -4066,12 +4250,12 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
 .fr-photo-frame,
 .fr-media-frame {
   position: relative;
-  border-radius: 12px;
+  border-radius: 10px;
   overflow: hidden;
   background: #060608;
   border: 1px solid var(--rule);
   aspect-ratio: 16 / 10;
-  max-height: 440px;
+  max-height: 200px;
   width: 100%;
 }
 
@@ -4377,15 +4561,17 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
   background: transparent;
   border: 1px solid var(--rule);
   color: var(--text-bone);
-  width: 30px;
-  height: 30px;
-  border-radius: 6px;
+  min-width: 40px;
+  min-height: 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 14px;
   transition: all 0.2s ease;
 }
 
@@ -4477,7 +4663,8 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
   .fr-lightbox,
   .fr-lightbox-window,
   .fr-inspect-btn,
-  .fr-deepdive-btn {
+  .fr-deepdive-btn,
+  .fr-view-details-btn {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -4493,18 +4680,19 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
      -------------------------------------------------------------------------- */
   .cs-trigger {
     width: 100%;
+    min-height: 44px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 9px 14px;
+    padding: 11px 14px;
     background: rgba(255, 255, 255, 0.025);
     border: 1px solid var(--rule);
     border-radius: 8px;
     color: var(--text-bone);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     cursor: pointer;
     transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
@@ -4558,8 +4746,8 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
   }
 
   .cs-trigger-label {
-    font-size: 12px;
-    letter-spacing: 0.06em;
+    font-size: 13px;
+    letter-spacing: 0.05em;
   }
 
   .cs-trigger-icon {
@@ -4761,9 +4949,9 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
 
   .cs-block-text {
     font-family: var(--font-body);
-    font-size: 13.5px;
+    font-size: 15px;
     line-height: 1.62;
-    color: var(--text-muted);
+    color: #DCD8D0;
     margin: 0;
   }
 
@@ -4782,9 +4970,9 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
     align-items: flex-start;
     gap: 8px;
     font-family: var(--font-body);
-    font-size: 13px;
-    line-height: 1.58;
-    color: var(--text-muted);
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: #DCD8D0;
   }
 
   .cs-feature-bullet {
@@ -4830,7 +5018,7 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
   .cs-retrospective-quote {
     font-family: var(--font-serif);
     font-style: italic;
-    font-size: 14px;
+    font-size: 15.5px;
     line-height: 1.62;
     color: var(--text-bone);
     margin: 0;
@@ -4844,13 +5032,14 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
     background: transparent;
     border: 1px solid var(--rule);
     border-radius: 6px;
-    padding: 6px 12px;
+    padding: 8px 14px;
+    min-height: 36px;
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: 12.5px;
     font-weight: 600;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--text-dim);
+    color: #C4C9C2;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
@@ -4971,8 +5160,8 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
 
 .cs-modal__meta {
   font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--text-muted);
+  font-size: 13px;
+  color: #C4C9C2;
   margin: 0;
 }
 
@@ -4980,8 +5169,10 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--rule);
   color: var(--text-muted);
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -5024,10 +5215,14 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
 
 .cs-modal-p {
   font-family: var(--font-body);
-  font-size: 0.92rem;
-  color: var(--text-muted);
-  margin: 4px 0;
-  line-height: 1.5;
+  font-size: 15.5px;
+  color: #DCD8D0;
+  margin: 6px 0;
+  line-height: 1.62;
+}
+
+.cs-modal-p strong {
+  color: var(--text-bone);
 }
 
 .cs-telemetry-grid {
@@ -5051,7 +5246,7 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
   font-family: var(--font-mono);
   font-size: 12px;
   text-transform: uppercase;
-  color: var(--text-dim);
+  color: #C4C9C2;
   letter-spacing: 0.06em;
 }
 
@@ -5088,21 +5283,21 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
   width: 100%;
   border-collapse: collapse;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13.5px;
 }
 
 .cs-service-table th {
   text-align: left;
-  padding: 6px 10px;
-  color: var(--text-dim);
+  padding: 8px 10px;
+  color: #C4C9C2;
   border-bottom: 1px solid var(--rule);
   font-weight: 600;
 }
 
 .cs-service-table td {
-  padding: 8px 10px;
+  padding: 9px 10px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-  color: var(--text-muted);
+  color: #DCD8D0;
 }
 
 .cs-service-table tr:last-child td {
@@ -5129,17 +5324,17 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
 
 .cs-modal-list li {
   font-family: var(--font-body);
-  font-size: 0.9rem;
-  color: var(--text-muted);
-  margin-bottom: 6px;
-  line-height: 1.45;
+  font-size: 15.5px;
+  color: #DCD8D0;
+  margin-bottom: 8px;
+  line-height: 1.62;
 }
 
 .cs-modal-story p {
   font-family: var(--font-body);
-  font-size: 0.92rem;
-  color: var(--text-muted);
-  line-height: 1.6;
+  font-size: 15.5px;
+  color: #DCD8D0;
+  line-height: 1.62;
   margin-bottom: 10px;
 }
 
@@ -5153,11 +5348,12 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
   background: var(--bg3);
   border-left: 2px solid var(--accent);
   border-radius: 0 10px 10px 0;
-  font-family: var(--font-serif);
+  font-family: var(--font-body);
   font-style: italic;
-  font-size: 1.05rem;
+  font-weight: 500;
+  font-size: 16px;
   color: var(--text-bone);
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 .cs-modal-takeaway span {
@@ -5180,6 +5376,22 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
   padding-top: 12px;
 }
 
+.cs-proof-info {
+  flex: 1;
+  min-width: 220px;
+}
+
+.cs-proof-title {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 4px;
+}
+
 .cs-modal-footer-proof code {
   font-family: var(--font-mono);
   font-size: 12px;
@@ -5192,8 +5404,9 @@ body.rm-mode-active #rm-toggle .rm-toggle-shortcut {
 .cs-modal-inspect-btn {
   position: static !important;
   flex-shrink: 0;
-  padding: 10px 18px;
-  font-size: 12px;
+  padding: 11px 20px;
+  min-height: 44px;
+  font-size: 13px;
   border-radius: 10px;
 }
 
@@ -5239,13 +5452,13 @@ body.cs-modal-open {
    DEDICATED RESEARCH WORKBENCH SHOWCASE (.vw-)
    ========================================================================== */
 .ventures-workbench-showcase {
-  margin-top: 32px;
+  margin-top: 20px;
   background: var(--bg-card);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--rule);
   border-radius: var(--card-radius);
-  padding: 30px;
+  padding: 20px 22px;
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
   scroll-margin-top: 96px;
 }
@@ -5256,10 +5469,10 @@ body.cs-modal-open {
 }
 
 .vw-header {
-  margin-bottom: 20px;
+  margin-bottom: 12px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .vw-meta-row {
@@ -5303,10 +5516,10 @@ body.cs-modal-open {
 }
 
 .vw-lead {
-  font-size: 14.5px;
-  color: var(--text-muted);
+  font-size: 15.5px;
+  color: #DCD8D0;
   max-width: 74ch;
-  line-height: 1.6;
+  line-height: 1.62;
 }
 
 .vw-body {
@@ -5413,9 +5626,10 @@ body.cs-modal-open {
 
     /* Compact Cards & 3-Col Grid for Participation Records */
     .fr-participation-grid {
+      grid-column: 1 / -1;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
+      gap: 14px;
       align-items: stretch;
       transition: opacity 0.35s ease, transform 0.35s ease;
     }
@@ -5453,8 +5667,16 @@ body.cs-modal-open {
       grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)) !important;
     }
     .fr-participation-grid .fr-telemetry-val {
-      font-size: 13px;
+      font-size: 16px;
+      line-height: 1.25;
       overflow-wrap: anywhere;
+    }
+    .fr-participation-grid .fr-contribution-text {
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .fr-participation-grid .fr-view-details-btn {
+      margin-top: auto;
     }
     .fr-compact-col {
       display: flex;
@@ -5502,19 +5724,23 @@ body.cs-modal-open {
     }
 
     /* Alternating Section Chapters, Hardware Instrument Tabs, Holographic Sheen & System Map */
+    section#ventures {
+      position: relative;
+      padding-top: 32px;
+    }
+
     section#competitions {
       position: relative;
       border-top: 1px solid var(--rule);
       border-bottom: 1px solid var(--rule);
       background: linear-gradient(180deg, rgba(16, 17, 22, 0.72) 0%, rgba(12, 12, 14, 0.28) 100%);
-      padding: 56px 24px 38px;
-      margin: 18px -24px;
+      padding: 36px 24px 28px;
+      margin: 14px -24px;
       border-radius: 20px;
     }
 
-    section#ventures {
-      position: relative;
-      padding-top: 52px;
+    section#about {
+      padding: 36px 0 20px;
     }
 
     .fr-card[data-category="1st-place"] {
@@ -5574,8 +5800,8 @@ body.cs-modal-open {
     .vn-pipeline-strip {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 24px;
+      gap: 8px;
+      margin-bottom: 16px;
     }
     @media (max-width: 960px) {
       .vn-pipeline-strip {
@@ -5676,10 +5902,10 @@ body.cs-modal-open {
     .venture-explorer-link,
     .venture-repo-link,
     .venture-demo-link {
-      min-height: 36px;
-      padding: 8px 14px;
+      min-height: 42px;
+      padding: 9px 14px;
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -5706,11 +5932,11 @@ body.cs-modal-open {
       background: #08080A;
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 10px;
-      padding: 12px 14px;
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-top: 6px;
+      gap: 8px;
+      margin-top: 4px;
     }
     .vn-sim-head {
       display: flex;
@@ -5771,7 +5997,7 @@ body.cs-modal-open {
     .vn-sim-chart svg,
     .vn-sim-svg {
       width: 100%;
-      height: 52px;
+      height: 42px;
       display: block;
     }
     .vn-sim-gridline {
@@ -5781,9 +6007,9 @@ body.cs-modal-open {
     }
     .vn-sim-scenario {
       font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--text-muted);
-      line-height: 1.45;
+      font-size: 13px;
+      color: #DCD8D0;
+      line-height: 1.5;
       margin: 0;
     }
     .vn-sim-readouts,
@@ -5844,8 +6070,8 @@ body.cs-modal-open {
       transform: translateY(-1px);
     }
     .vn-artifact-btn img {
-      width: 84px;
-      height: 58px;
+      width: 72px;
+      height: 48px;
       object-fit: cover;
       border-radius: 6px;
       border: 1px solid var(--rule);
@@ -5869,16 +6095,16 @@ body.cs-modal-open {
     }
     .vn-artifact-title {
       font-family: var(--font-mono);
-      font-size: 12.5px;
+      font-size: 13.5px;
       font-weight: 700;
       color: var(--text-bone);
       letter-spacing: 0.03em;
     }
     .vn-artifact-sub {
       font-family: var(--font-body);
-      font-size: 12px;
-      color: var(--text-muted);
-      line-height: 1.35;
+      font-size: 12.5px;
+      color: #DCD8D0;
+      line-height: 1.38;
     }
     .vn-artifact-badge {
       font-family: var(--font-mono);
@@ -5891,14 +6117,14 @@ body.cs-modal-open {
     /* Flow State Web Audio Synth Toggle */
     .vn-synth-btn {
       width: 100%;
-      min-height: 38px;
-      padding: 8px 12px;
+      min-height: 42px;
+      padding: 9px 14px;
       border-radius: 8px;
       border: 1px solid var(--rule);
       background: var(--bg3);
       color: var(--text-bone);
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -5941,10 +6167,10 @@ body.cs-modal-open {
       background: #08080A;
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 10px;
-      padding: 12px 14px;
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
     .vn-calc-head {
       display: flex;
@@ -6037,13 +6263,13 @@ body.cs-modal-open {
     }
     .vn-calc-advice {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 13px;
       color: var(--text-bone);
       background: rgba(165, 186, 40, 0.06);
       border: 1px solid rgba(165, 186, 40, 0.22);
       border-radius: 7px;
-      padding: 7px 10px;
-      line-height: 1.4;
+      padding: 8px 12px;
+      line-height: 1.48;
     }
 
     /* Specular Cursor Spotlight (GPU-friendly CSS vars) */
@@ -6254,13 +6480,13 @@ body.cs-modal-open {
       font-family: var(--font-mono);
       font-size: 12.5px;
       font-weight: 800;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      padding: 13px 22px;
+      padding: 11px 15px;
       border-radius: 12px;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       box-shadow: 0 0 24px var(--accent-glow);
       transition: all 0.25s ease;
       cursor: pointer;
@@ -6276,42 +6502,43 @@ body.cs-modal-open {
       background: var(--bg-card);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--rule);
+      border: 1px solid rgba(165, 186, 40, 0.42);
       color: var(--text-bone);
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 600;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      padding: 12px 18px;
+      padding: 11px 14px;
       border-radius: 12px;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       transition: all 0.25s ease;
       min-height: 44px;
       white-space: nowrap;
+      cursor: pointer;
     }
     .hero-btn-secondary:hover {
       border-color: var(--accent);
-      color: var(--accent);
+      color: var(--accent-bright);
       background: var(--accent-soft);
       transform: translateY(-2px);
     }
     .hero-btn-tertiary {
       background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: var(--text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #DCD8D0;
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 600;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      padding: 12px 16px;
+      padding: 11px 13px;
       border-radius: 12px;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       transition: all 0.25s ease;
       min-height: 44px;
       white-space: nowrap;
@@ -6326,8 +6553,8 @@ body.cs-modal-open {
     /* Streamlined 1-Row Editorial Colophon Footer */
     footer.site-footer {
       border-top: 1px solid var(--rule);
-      padding: 28px 24px;
-      margin-top: 48px;
+      padding: 24px 24px;
+      margin-top: 32px;
       background: var(--bg2);
     }
     .footer-inner {
@@ -6411,12 +6638,41 @@ body.cs-modal-open {
       }
     }
 
+    /* Mobile 320px/375px Display Heading & Card Safety Scale */
+    @media (max-width: 640px) {
+      .section-title,
+      .ab-title {
+        font-size: clamp(20px, 5.4vw, 28px);
+        overflow-wrap: break-word;
+      }
+      .fr-title,
+      .fr-participation-grid .fr-title {
+        font-size: clamp(20px, 5.4vw, 26px);
+        overflow-wrap: break-word;
+      }
+      .case-card.fr-card,
+      .fr-participation-grid .case-card.fr-card.fr-compact-card,
+      [id^="comp-"] {
+        padding: 18px 14px !important;
+      }
+      section#competitions {
+        padding: 34px 10px 24px;
+      }
+      .contact-left h3 {
+        font-size: clamp(19px, 5.4vw, 28px);
+        overflow-wrap: break-word;
+      }
+      .contact-card {
+        padding: 24px 16px;
+      }
+    }
+
 </style>
 
   <!-- BRK-03: Strict JS-Disabled Fallback Stylesheet -->
   <noscript>
     <style>
-      .reveal, .stat-card, .ab-milestone-card, .ab-milestone-compact, .case-card, .venture-card, .ab-reveal, .ab-header, #ab-thesis-card, #ab-foundation-card, .ab-timeline-meta, .ab-milestone {
+      .reveal, .stat-card, .ab-card, .ab-milestone-card, .ab-milestone-compact, .case-card, .venture-card, .ab-reveal, .ab-header, #ab-thesis-card, #ab-foundation-card, .ab-timeline-meta, .ab-milestone, .fr-outcome-banner {
         opacity: 1 !important;
         transform: none !important;
       }
@@ -6445,15 +6701,15 @@ body.cs-modal-open {
         <span>RUDRA SHARMA</span>
       </a>
       <ul class="nav-links">
-        <li><a href="#about" class="ab-nav-link"><span class="idx">00</span>About</a></li>
-        <li><a href="#competitions"><span class="idx">01</span>Record</a></li>
-        <li><a href="#ventures"><span class="idx">02</span>Ventures</a></li>
+        <li><a href="#ventures"><span class="idx">00</span>Projects</a></li>
+        <li><a href="#competitions"><span class="idx">01</span>Wins</a></li>
+        <li><a href="#about" class="ab-nav-link"><span class="idx">02</span>About</a></li>
         <li><a href="#contact"><span class="idx">03</span>Contact</a></li>
       </ul>
-      <button id="rm-toggle" class="rm-toggle-btn" aria-pressed="false" aria-expanded="false" aria-controls="rm-summary-drawer" type="button">
+      <button id="rm-toggle" class="rm-toggle-btn" aria-pressed="false" aria-expanded="false" aria-controls="rm-summary-drawer" title="Toggle 30-second executive view" type="button">
         <span class="rm-toggle-beacon" aria-hidden="true"></span>
-        <span class="rm-toggle-badge">EXECUTIVE</span>
-        <span class="rm-toggle-label">Recruiter Mode</span>
+        <span class="rm-toggle-badge" aria-hidden="true">EXECUTIVE</span>
+        <span class="rm-toggle-label">Recruiter Brief</span>
         <span class="rm-toggle-shortcut" aria-hidden="true">30s view</span>
       </button>
       <button type="button" id="cmd-palette-trigger" class="cmd-trigger-btn" aria-label="⌘K Open Command Palette" title="Command Palette (⌘K)">
@@ -6469,15 +6725,15 @@ body.cs-modal-open {
   </div>
 
   <!-- Mobile Drawer -->
-  <div id="mobileMenu" role="dialog" aria-modal="true" aria-label="Navigation Menu">
-    <a href="#about" class="ab-mobile-link"><span class="idx">00</span>About &amp; Trajectory</a>
-    <a href="#competitions"><span class="idx">01</span>Track Record &amp; Proof</a>
-    <a href="#ventures"><span class="idx">02</span>Ventures &amp; Systems</a>
-    <a href="#contact"><span class="idx">03</span>Direct Contact</a>
+  <div id="mobileMenu" role="dialog" aria-modal="true" aria-label="Navigation Menu" aria-hidden="true" inert>
+    <a href="#ventures"><span class="idx">00</span>Projects &amp; Tools</a>
+    <a href="#competitions"><span class="idx">01</span>Competitions &amp; Wins</a>
+    <a href="#about" class="ab-mobile-link"><span class="idx">02</span>About &amp; Background</a>
+    <a href="#contact"><span class="idx">03</span>Contact</a>
     <a href="https://github.com/rudras2048-arch" target="_blank" rel="noopener"><span class="idx">↗</span>GitHub Profile</a>
     <a href="https://www.linkedin.com/in/rudra-sharma-7bb78b410/" target="_blank" rel="noopener"><span class="idx">↗</span>LinkedIn Profile</a>
     <button type="button" id="rm-toggle-mobile" class="rm-mobile-link" aria-controls="rm-summary-drawer" aria-expanded="false">
-      <span class="idx">EXEC //</span>Recruiter Mode
+      <span class="idx">EXEC //</span>Recruiter Brief
     </button>
     <button type="button" id="cmd-palette-trigger-mobile" class="cmd-mobile-link">
       <span class="idx">⌘K //</span>Command Palette
@@ -6508,23 +6764,26 @@ body.cs-modal-open {
           </div>
 
           <p class="hero-statement reveal">
-            I build software systems and stress-test commercial models in live competitive arenas.
+            First-year CS &amp; Data Science builder turning hard deadlines into winning ventures, rapid software prototypes, and practical AI tools.
           </p>
 
           <!-- Dynamic Count-Up Stats -->
 <!-- {{INJECT_HERO_STATS}} -->
 
           <div class="hero-actions reveal">
-            <a href="#competitions" class="btn-solid hero-btn-primary">
-              <span>View Record</span>
+            <a href="#ventures" class="btn-solid hero-btn-primary">
+              <span>Explore Projects</span>
               <span class="btn-arrow">↓</span>
             </a>
-            <a href="https://www.linkedin.com/in/rudra-sharma-7bb78b410/" class="btn-outline hero-btn-secondary" target="_blank" rel="noopener">
-              <span>LinkedIn</span>
-              <span class="btn-arrow">↗</span>
-            </a>
+            <button type="button" class="btn-outline hero-btn-secondary" id="hero-rm-btn">
+              <span>30s Recruiter Brief</span>
+            </button>
             <a href="assets/rudra-sharma-resume.pdf" class="btn-outline hero-btn-tertiary" target="_blank" rel="noopener">
               <span>Résumé PDF</span>
+              <span class="btn-arrow">↗</span>
+            </a>
+            <a href="https://www.linkedin.com/in/rudra-sharma-7bb78b410/" class="btn-outline hero-btn-tertiary" target="_blank" rel="noopener">
+              <span>LinkedIn</span>
               <span class="btn-arrow">↗</span>
             </a>
           </div>
@@ -6547,19 +6806,19 @@ body.cs-modal-open {
     </section>
 
     <!-- ========================================================================
-         SECTION 00: ABOUT & BUILDER JOURNEY
+         SECTION 00: ENGINEERING & VENTURES (WITH LIVE INTERACTIVE LAB)
          ======================================================================== -->
-<!-- {{INJECT_ABOUT_SECTION}} -->
+<!-- {{INJECT_VENTURES_SECTION}} -->
 
     <!-- ========================================================================
-         SECTION 01: COMPETITIVE FIELD RECORD (WITH DYNAMIC FILTERING)
+         SECTION 01: COMPETITIVE ARENA RECORD (WITH DYNAMIC FILTERING)
          ======================================================================== -->
 <!-- {{INJECT_COMPETITIONS_SECTION}} -->
 
     <!-- ========================================================================
-         SECTION 02: VENTURES & SYSTEMS (WITH LIVE CODE TERMINALS)
+         SECTION 02: ABOUT & BACKGROUND
          ======================================================================== -->
-<!-- {{INJECT_VENTURES_SECTION}} -->
+<!-- {{INJECT_ABOUT_SECTION}} -->
 
     <!-- ========================================================================
          SECTION 03: TRANSMISSION (CONTACT & NETWORK)
@@ -6574,7 +6833,7 @@ body.cs-modal-open {
   <div class="cs-modal__window" role="document">
     <div class="cs-modal__header">
       <div>
-        <span class="cs-modal__badge" id="cs-modal-badge">Unit Economics</span>
+        <span class="cs-modal__badge" id="cs-modal-badge">Case Story &amp; Breakdown</span>
         <h3 class="cs-modal__title" id="cs-modal-title">Case Breakdown</h3>
         <p class="cs-modal__meta" id="cs-modal-meta"></p>
       </div>
@@ -6614,9 +6873,9 @@ body.cs-modal-open {
         <span class="footer-brand">RUDRA SHARMA // CLASS OF 2030</span>
         <span class="footer-ethos">EVIDENCE, NOT NOISE</span>
         <div class="footer-colophon-links" role="navigation" aria-label="Footer quick links">
+          <a href="#ventures">Projects</a>
+          <a href="#competitions">Wins</a>
           <a href="#about">About</a>
-          <a href="#competitions">Record</a>
-          <a href="#ventures">Ventures</a>
           <button type="button" id="cmd-palette-trigger-footer" class="footer-cmd-btn" title="Open Command Palette (Cmd+K / Ctrl+K)">⌘K COMMANDS</button>
           <a href="#hero" class="footer-top-link">TOP ↑</a>
         </div>
@@ -6652,22 +6911,26 @@ body.cs-modal-open {
     const burger = document.getElementById('burger');
     const mobileMenu = document.getElementById('mobileMenu');
     if (burger && mobileMenu) {
-      burger.addEventListener('click', () => {
-        const open = document.body.classList.toggle('menu-open');
+      function setMobileMenuOpen(open) {
+        document.body.classList.toggle('menu-open', open);
         burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        mobileMenu.setAttribute('aria-hidden', open ? 'false' : 'true');
+        if (open) mobileMenu.removeAttribute('inert');
+        else mobileMenu.setAttribute('inert', '');
+      }
+      burger.addEventListener('click', () => {
+        setMobileMenuOpen(!document.body.classList.contains('menu-open'));
       });
       document.querySelectorAll('#mobileMenu a, #mobileMenu button:not(#rm-toggle-mobile)').forEach(a => {
         a.addEventListener('click', () => {
-          document.body.classList.remove('menu-open');
-          burger.setAttribute('aria-expanded', 'false');
+          setMobileMenuOpen(false);
         });
       });
       const rmToggleMobile = document.getElementById('rm-toggle-mobile');
       if (rmToggleMobile) {
         rmToggleMobile.addEventListener('click', (e) => {
           e.preventDefault();
-          document.body.classList.remove('menu-open');
-          burger.setAttribute('aria-expanded', 'false');
+          setMobileMenuOpen(false);
           const rmToggle = document.getElementById('rm-toggle');
           if (rmToggle) {
             rmToggle.click();
@@ -6677,14 +6940,13 @@ body.cs-modal-open {
       }
       mobileMenu.addEventListener('click', (e) => {
         if (e.target === mobileMenu) {
-          document.body.classList.remove('menu-open');
-          burger.setAttribute('aria-expanded', 'false');
+          setMobileMenuOpen(false);
         }
       });
       document.addEventListener('keydown', e => {
         if (e.key === 'Escape' && document.body.classList.contains('menu-open')) {
-          document.body.classList.remove('menu-open');
-          burger.setAttribute('aria-expanded', 'false');
+          setMobileMenuOpen(false);
+          burger.focus();
         }
       });
     }
@@ -7624,12 +7886,12 @@ body.cs-modal-open {
         toggleBtn.setAttribute('aria-pressed', 'false');
         toggleBtn.setAttribute('aria-expanded', 'false');
         toggleBtn.setAttribute('aria-controls', 'rm-summary-drawer');
-        toggleBtn.setAttribute('aria-label', 'Toggle Recruiter Mode (30-second executive view)');
+        toggleBtn.setAttribute('title', 'Toggle 30-second executive view');
         toggleBtn.type = 'button';
         toggleBtn.innerHTML = `
           <span class="rm-toggle-beacon" aria-hidden="true"></span>
-          <span class="rm-toggle-badge">EXECUTIVE</span>
-          <span class="rm-toggle-label">Recruiter Mode</span>
+          <span class="rm-toggle-badge" aria-hidden="true">EXECUTIVE</span>
+          <span class="rm-toggle-label">Recruiter Brief</span>
           <span class="rm-toggle-shortcut" aria-hidden="true">30s view</span>
         `;
         const burger = nav.querySelector('#burger');
@@ -7768,6 +8030,10 @@ body.cs-modal-open {
         rmToggleMobile.setAttribute('aria-expanded', nextActive ? 'true' : 'false');
       }
 
+      document.querySelectorAll('#hero-rm-btn, [data-open-recruiter]').forEach(function(btn) {
+        btn.setAttribute('aria-expanded', nextActive ? 'true' : 'false');
+      });
+
       // Update Drawer ARIA & visibility
       if (nextActive) {
         drawerEl.hidden = false;
@@ -7822,6 +8088,19 @@ body.cs-modal-open {
       });
     }
 
+    // Bind Hero 30s Recruiter Brief CTA & About [data-open-recruiter] buttons to #rm-toggle.click()
+    document.querySelectorAll('#hero-rm-btn, [data-open-recruiter]').forEach(function(btn) {
+      if (!btn.dataset.rmOpenBound) {
+        btn.dataset.rmOpenBound = 'true';
+        btn.setAttribute('aria-controls', 'rm-summary-drawer');
+        btn.setAttribute('aria-expanded', getState() ? 'true' : 'false');
+        btn.addEventListener('click', function(e) {
+          e.preventDefault();
+          toggleBtn.click();
+        });
+      }
+    });
+
     // Bind Close Button inside Drawer (avoid multiple bindings)
     const closeBtn = drawerEl.querySelector('#rm-close-btn');
     if (closeBtn && !closeBtn.dataset.rmBound) {
@@ -7847,7 +8126,7 @@ body.cs-modal-open {
           const csModal = document.getElementById('cs-modal');
           const frLightbox = document.getElementById('fr-lightbox');
           const mobileMenu = document.getElementById('mobileMenu');
-          if ((cmdPal && cmdPal.open) || (csModal && csModal.open) || (frLightbox && frLightbox.open) || (mobileMenu && mobileMenu.classList.contains('open'))) {
+          if ((cmdPal && cmdPal.open) || (csModal && csModal.open) || (frLightbox && frLightbox.open) || document.body.classList.contains('menu-open')) {
             return;
           }
           if (window.__RECRUITER_MODE && window.__RECRUITER_MODE.active) {
@@ -7913,50 +8192,32 @@ body.cs-modal-open {
     const data = getPortfolioData(content);
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // 1. Ensure DOM Section Mount (Inserted between #hero and #competitions)
+    // 1. Ensure DOM Section Mount (Respect flipped section order: 00 Ventures -> 01 Competitions -> 02 About -> 03 Contact)
     let section = document.getElementById('about');
     if (!section) {
-      // Find template or create element
       const template = document.querySelector('section#about.ab-section');
       if (template) {
         section = template;
       }
     }
 
-    if (section) {
-      const competitions = document.getElementById('competitions');
-      const hero = document.getElementById('hero');
-      if (competitions && competitions.parentNode) {
-        // Guarantee insertion immediately BEFORE #competitions
-        if (section.nextElementSibling !== competitions) {
-          competitions.parentNode.insertBefore(section, competitions);
-        }
-      } else if (hero && hero.parentNode) {
-        // Or immediately AFTER #hero
-        if (hero.nextElementSibling !== section) {
-          hero.parentNode.insertBefore(section, hero.nextSibling);
-        }
-      }
-    }
-
-    // 2. Hook Nav Item into .nav-links without breaking existing order
+    // 2. Hook Nav Item into .nav-links at 02 position if missing
     const navLinks = document.querySelector('.nav-links');
     if (navLinks) {
       let aboutNavLi = navLinks.querySelector('a[href="#about"]')?.parentElement;
       if (!aboutNavLi) {
         aboutNavLi = document.createElement('li');
-        aboutNavLi.innerHTML = '<a href="#about" class="ab-nav-link"><span class="idx">00</span>About</a>';
-        
-        const compLi = navLinks.querySelector('a[href="#competitions"]')?.parentElement;
-        if (compLi) {
-          navLinks.insertBefore(aboutNavLi, compLi);
+        aboutNavLi.innerHTML = '<a href="#about" class="ab-nav-link"><span class="idx">02</span>About</a>';
+        const contactLi = navLinks.querySelector('a[href="#contact"]')?.parentElement;
+        if (contactLi) {
+          navLinks.insertBefore(aboutNavLi, contactLi);
         } else {
-          navLinks.insertBefore(aboutNavLi, navLinks.firstChild);
+          navLinks.appendChild(aboutNavLi);
         }
       }
     }
 
-    // 3. Hook Nav Item into #mobileMenu without breaking existing order
+    // 3. Hook Nav Item into #mobileMenu at 02 position if missing
     const mobileMenu = document.getElementById('mobileMenu');
     if (mobileMenu) {
       let aboutMobileA = mobileMenu.querySelector('a[href="#about"]');
@@ -7964,20 +8225,21 @@ body.cs-modal-open {
         aboutMobileA = document.createElement('a');
         aboutMobileA.href = '#about';
         aboutMobileA.className = 'ab-mobile-link';
-        aboutMobileA.innerHTML = '<span class="idx">00</span>About &amp; Trajectory';
+        aboutMobileA.innerHTML = '<span class="idx">02</span>About &amp; Background';
 
-        // Ensure clicking closes mobile drawer
         aboutMobileA.addEventListener('click', function() {
           document.body.classList.remove('menu-open');
           const burger = document.getElementById('burger');
           if (burger) burger.setAttribute('aria-expanded', 'false');
+          mobileMenu.setAttribute('aria-hidden', 'true');
+          mobileMenu.setAttribute('inert', '');
         });
 
-        const compMobileA = mobileMenu.querySelector('a[href="#competitions"]');
-        if (compMobileA) {
-          mobileMenu.insertBefore(aboutMobileA, compMobileA);
+        const contactMobileA = mobileMenu.querySelector('a[href="#contact"]');
+        if (contactMobileA) {
+          mobileMenu.insertBefore(aboutMobileA, contactMobileA);
         } else {
-          mobileMenu.insertBefore(aboutMobileA, mobileMenu.firstChild);
+          mobileMenu.appendChild(aboutMobileA);
         }
       }
     }
@@ -8382,7 +8644,7 @@ body.cs-modal-open {
       const icon = trigger.querySelector('.cs-trigger-icon, .cs-trigger__icon');
       if (icon) icon.textContent = '−';
       const label = trigger.querySelector('.cs-trigger-label');
-      if (label) label.textContent = 'Collapse Deep-Dive';
+      if (label) label.textContent = 'Collapse Details';
 
       drawer.hidden = false;
       drawer.removeAttribute('hidden');
@@ -8409,7 +8671,7 @@ body.cs-modal-open {
       const icon = trigger.querySelector('.cs-trigger-icon, .cs-trigger__icon');
       if (icon) icon.textContent = '+';
       const label = trigger.querySelector('.cs-trigger-label');
-      if (label) label.textContent = 'Deep Dive: Systems & Retrospective';
+      if (label) label.textContent = 'View Details: Architecture & Retrospective';
 
       drawer.classList.remove('cs-open');
 
@@ -8566,7 +8828,7 @@ body.cs-modal-open {
   }
 })();
 
-  /* --- 8. Telemetry & Audited Unit Economics Modal Engine --- */
+  /* --- 8. Telemetry & Storytelling Case Details Modal Engine --- */
   window.initTelemetryModal = function(content) {
     function getPortfolioDataSafe(c) {
       if (c && typeof c === 'object') return c;
@@ -8576,6 +8838,16 @@ body.cs-modal-open {
         try { return JSON.parse(el.textContent); } catch (e) {}
       }
       return null;
+    }
+
+    function escapeHtmlStr(str) {
+      if (str === undefined || str === null) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
     function formatINR(val) {
@@ -8591,45 +8863,126 @@ body.cs-modal-open {
     const modal = document.getElementById('cs-modal');
     if (!modal) return { open: function() {}, close: function() {} };
 
+    const modalWindow = modal.querySelector('.cs-modal__window');
     const modalBody = document.getElementById('cs-modal-body');
+    const modalBadge = document.getElementById('cs-modal-badge');
     const modalTitle = document.getElementById('cs-modal-title');
     const modalMeta = document.getElementById('cs-modal-meta');
     const closeBtn = document.getElementById('cs-modal-close');
     const backdrop = document.getElementById('cs-modal-backdrop');
 
     let previousActiveElement = null;
+    let activeTriggerBtn = null;
 
-    function openModal(compId) {
+    function openModal(compId, triggerEl) {
       if (!data || !Array.isArray(data.competitions)) return;
       const comp = data.competitions.find(c => c.id === compId) || data.competitions[0];
       if (!comp) return;
 
-      previousActiveElement = document.activeElement;
+      previousActiveElement = triggerEl || document.activeElement;
+      if (activeTriggerBtn && activeTriggerBtn !== triggerEl) {
+        activeTriggerBtn.setAttribute('aria-expanded', 'false');
+      }
+      activeTriggerBtn = triggerEl || document.querySelector('.cs-deepdive-btn[data-comp-id="' + comp.id + '"], .fr-view-details-btn[data-comp-id="' + comp.id + '"]');
+      if (activeTriggerBtn) {
+        activeTriggerBtn.setAttribute('aria-expanded', 'true');
+      }
+
       window.__ACTIVE_CASE_STUDY = window.__ACTIVE_CASE_STUDY || {};
-      window.__ACTIVE_CASE_STUDY.currentId = compId;
+      window.__ACTIVE_CASE_STUDY.currentId = comp.id;
       window.__ACTIVE_CASE_STUDY.previousActiveElement = previousActiveElement;
 
-      if (modalTitle) modalTitle.textContent = comp.title;
-      if (modalMeta) modalMeta.textContent = (comp.placement || 'Podium') + ' · ' + (comp.host || '') + (comp.event ? ' · ' + comp.event : '') + (comp.date ? ' (' + comp.date + ')' : '');
+      // 1. Highlight Outcome Pill + Meta at top
+      if (modalBadge) modalBadge.textContent = comp.placement || 'Case Breakdown';
+      if (modalTitle) modalTitle.textContent = comp.title || 'Case Breakdown';
+      if (modalMeta) {
+        const metaParts = [comp.host, comp.event, comp.date].filter(isPresent);
+        modalMeta.textContent = metaParts.join(' · ');
+      }
 
       let html = '';
 
-      // Financials Ledger
-      if (comp.financials) {
-        const fin = comp.financials;
-        html += '<div class="cs-modal-section">' +
-          '<h4 class="cs-modal-heading">Unit Economics & Financial Breakdown</h4>' +
-          '<div class="cs-telemetry-grid">' +
-            (isPresent(fin.starting_capital_inr) ? '<div class="cs-telemetry-cell"><span class="cs-telemetry-lbl">Starting Capital</span><span class="cs-telemetry-val">₹' + formatINR(fin.starting_capital_inr) + '</span></div>' : '') +
-            (isPresent(fin.ending_fund_inr) ? '<div class="cs-telemetry-cell"><span class="cs-telemetry-lbl">Ending Fund</span><span class="cs-telemetry-val cs-accent">₹' + formatINR(fin.ending_fund_inr) + '</span></div>' : '') +
-            (isPresent(fin.multiplier) ? '<div class="cs-telemetry-cell"><span class="cs-telemetry-lbl">Growth Multiplier</span><span class="cs-telemetry-val cs-accent">' + fin.multiplier + '</span></div>' : '') +
-            (isPresent(fin.time_window_minutes) ? '<div class="cs-telemetry-cell"><span class="cs-telemetry-lbl">Time Window</span><span class="cs-telemetry-val">' + fin.time_window_minutes + ' mins</span></div>' : '') +
-            (isPresent(fin.total_costs_inr) ? '<div class="cs-telemetry-cell"><span class="cs-telemetry-lbl">Total Costs</span><span class="cs-telemetry-val">₹' + formatINR(fin.total_costs_inr) + '</span></div>' : '') +
-            (isPresent(fin.cash_prize_inr) && Number(fin.cash_prize_inr) > 0 ? '<div class="cs-telemetry-cell"><span class="cs-telemetry-lbl">Cash Prize Won</span><span class="cs-telemetry-val cs-accent">₹' + formatINR(fin.cash_prize_inr) + '</span></div>' : '') +
-          '</div>';
+      // 2. What the Competition Was About (field_context + story.setup)
+      const arenaBrief = typeof comp.field_context === 'string'
+        ? comp.field_context
+        : (comp.field_context && isPresent(comp.field_context.brief) ? comp.field_context.brief : '');
+      const setupText = (comp.story && isPresent(comp.story.setup))
+        ? comp.story.setup
+        : (comp.field_context && typeof comp.field_context === 'object' && isPresent(comp.field_context.setup) ? comp.field_context.setup : '');
 
-        // Visual Proportional ROI Bar when ending_fund_inr is present
-        if (isPresent(fin.ending_fund_inr)) {
+      if (isPresent(arenaBrief) || isPresent(setupText)) {
+        html += '<div class="cs-modal-section">' +
+          '<h4 class="cs-modal-heading">What the Competition Was About</h4>' +
+          '<div class="cs-modal-story">' +
+            (isPresent(arenaBrief) ? '<p>' + escapeHtmlStr(arenaBrief) + '</p>' : '') +
+            (isPresent(setupText) && setupText !== arenaBrief ? '<p>' + escapeHtmlStr(setupText) + '</p>' : '') +
+          '</div>' +
+        '</div>';
+      }
+
+      // 3. How We Approached It & My Contribution (team.rudra_role, squad minus TBD, deliverables, story.key_decision)
+      const hasTeam = Boolean(comp.team);
+      const validMembers = hasTeam && Array.isArray(comp.team.members)
+        ? comp.team.members.filter(m => isPresent(m))
+        : [];
+      const validDeliverables = Array.isArray(comp.deliverables)
+        ? comp.deliverables.filter(d => isPresent(d))
+        : [];
+      const keyDecision = comp.story && isPresent(comp.story.key_decision) ? comp.story.key_decision : '';
+
+      if (hasTeam || validDeliverables.length > 0 || isPresent(keyDecision)) {
+        html += '<div class="cs-modal-section">' +
+          '<h4 class="cs-modal-heading">How We Approached It &amp; My Contribution</h4>' +
+          '<div class="cs-modal-split">' +
+            '<div class="cs-modal-story">' +
+              (hasTeam ? '<p><strong>My Role:</strong> <span class="cs-accent">' + escapeHtmlStr(comp.team.rudra_role || comp.team.role || 'Lead') + '</span></p>' : '') +
+              (hasTeam && isPresent(comp.team.squad_name) ? '<p><strong>Squad:</strong> ' + escapeHtmlStr(comp.team.squad_name) + (isPresent(comp.team.size) ? ' (' + escapeHtmlStr(comp.team.size) + ' members)' : '') + '</p>' : '') +
+              (validMembers.length > 0 ? '<p><strong>Teammates:</strong> ' + escapeHtmlStr(validMembers.join(', ')) + '</p>' : '') +
+              (isPresent(keyDecision) ? '<p><strong>Approach &amp; Execution:</strong> ' + escapeHtmlStr(keyDecision) + '</p>' : '') +
+            '</div>' +
+            (validDeliverables.length > 0 ? (
+              '<div>' +
+                '<p class="cs-modal-p"><strong>Shipped Deliverables</strong></p>' +
+                '<ul class="cs-modal-list">' +
+                  validDeliverables.map(d => '<li>▸ ' + escapeHtmlStr(d) + '</li>').join('') +
+                '</ul>' +
+              '</div>'
+            ) : '') +
+          '</div>' +
+        '</div>';
+      }
+
+      // 4. Key Numbers & Unit Economics (metrics grid + proportional ROI bar + itemized service table when present)
+      const fin = comp.financials || {};
+      const metricCells = [];
+      if (isPresent(fin.starting_capital_inr)) metricCells.push({ lbl: 'Starting Capital', val: '₹' + formatINR(fin.starting_capital_inr), accent: false });
+      if (isPresent(fin.ending_fund_inr)) metricCells.push({ lbl: 'Ending Fund', val: '₹' + formatINR(fin.ending_fund_inr), accent: true });
+      if (isPresent(fin.multiplier)) metricCells.push({ lbl: 'Growth Multiplier', val: fin.multiplier, accent: true });
+      if (isPresent(fin.time_window_minutes)) metricCells.push({ lbl: 'Time Window', val: fin.time_window_minutes + ' mins', accent: false });
+      if (isPresent(fin.total_costs_inr)) metricCells.push({ lbl: 'Total Costs', val: '₹' + formatINR(fin.total_costs_inr), accent: false });
+      if (isPresent(fin.cash_prize_inr) && Number(fin.cash_prize_inr) > 0) metricCells.push({ lbl: 'Cash Prize Won', val: '₹' + formatINR(fin.cash_prize_inr), accent: true });
+
+      if (metricCells.length < 2 && Array.isArray(comp.telemetry)) {
+        comp.telemetry.forEach(t => {
+          if (t && isPresent(t.label) && isPresent(t.value)) {
+            metricCells.push({ lbl: t.label, val: t.value, accent: Boolean(t.accent) });
+          }
+        });
+      }
+
+      const hasRoiBar = isPresent(fin.ending_fund_inr);
+      const hasServiceTable = Array.isArray(fin.service_breakdown) && fin.service_breakdown.length > 0;
+
+      if (metricCells.length > 0 || hasRoiBar || hasServiceTable) {
+        html += '<div class="cs-modal-section">' +
+          '<h4 class="cs-modal-heading">Key Numbers &amp; Unit Economics</h4>' +
+          (metricCells.length > 0 ? (
+            '<div class="cs-telemetry-grid">' +
+              metricCells.map(c => '<div class="cs-telemetry-cell"><span class="cs-telemetry-lbl">' + escapeHtmlStr(c.lbl) + '</span><span class="cs-telemetry-val' + (c.accent ? ' cs-accent' : '') + '">' + escapeHtmlStr(c.val) + '</span></div>').join('') +
+            '</div>'
+          ) : '');
+
+        if (hasRoiBar) {
           const seed = isPresent(fin.starting_capital_inr) ? Math.max(0, Number(fin.starting_capital_inr)) : 0;
           const cost = isPresent(fin.total_costs_inr) ? Math.max(0, Number(fin.total_costs_inr)) : 0;
           const yieldAmt = isPresent(fin.total_service_revenue_inr) ? Math.max(0, Number(fin.total_service_revenue_inr)) : Math.max(0, Number(fin.ending_fund_inr));
@@ -8642,7 +8995,7 @@ body.cs-modal-open {
           html += '<div class="fr-roi-bar-wrap" aria-label="Proportional unit economics flow">' +
             '<div class="fr-roi-bar-head">' +
               '<span class="fr-roi-bar-title">PROPORTIONAL CAPITAL FLOW</span>' +
-              '<span class="fr-roi-bar-total mono">₹' + formatINR(fin.ending_fund_inr) + ' Ending' + multSuffix + '</span>' +
+              '<span class="fr-roi-bar-total mono">₹' + formatINR(fin.ending_fund_inr) + ' Ending' + escapeHtmlStr(multSuffix) + '</span>' +
             '</div>' +
             '<div class="fr-roi-track" role="img" aria-label="Seed, cost, and service yield proportions">' +
               (seedPct > 0 ? '<span class="fr-roi-seg fr-roi-seg--seed" style="width:' + seedPct + '%" title="₹' + formatINR(seed) + ' Seed"></span>' : '') +
@@ -8657,13 +9010,13 @@ body.cs-modal-open {
           '</div>';
         }
 
-        if (Array.isArray(fin.service_breakdown) && fin.service_breakdown.length > 0) {
+        if (hasServiceTable) {
           html += '<div class="cs-service-table-wrap">' +
             '<span class="cs-service-heading">Itemized Revenue Yield Breakdown:</span>' +
             '<table class="cs-service-table">' +
               '<thead><tr><th>Service / Offering</th><th>Revenue</th><th>Mechanism</th></tr></thead>' +
               '<tbody>' +
-                fin.service_breakdown.map(s => '<tr><td><strong>' + s.name + '</strong></td><td class="cs-accent">₹' + formatINR(s.revenue_inr) + '</td><td>' + s.mechanism + '</td></tr>').join('') +
+                fin.service_breakdown.map(s => '<tr><td><strong>' + escapeHtmlStr(s.name) + '</strong></td><td class="cs-accent">₹' + formatINR(s.revenue_inr) + '</td><td>' + escapeHtmlStr(s.mechanism) + '</td></tr>').join('') +
               '</tbody>' +
             '</table>' +
           '</div>';
@@ -8671,56 +9024,38 @@ body.cs-modal-open {
         html += '</div>';
       }
 
-      // Squad & Deliverables
-      if (comp.team || (comp.deliverables && comp.deliverables.length)) {
-        html += '<div class="cs-modal-section"><div class="cs-modal-split">';
-        if (comp.team) {
-          const validMembers = Array.isArray(comp.team.members) ? comp.team.members.filter(m => m && m !== 'TBD') : [];
-          html += '<div>' +
-            '<h4 class="cs-modal-heading">Squad & Role</h4>' +
-            '<p class="cs-modal-p"><strong>Rudra\'s Role:</strong> <span class="cs-accent">' + (comp.team.rudra_role || comp.team.role || 'Lead') + '</span></p>' +
-            (isPresent(comp.team.squad_name) ? '<p class="cs-modal-p"><strong>Squad:</strong> ' + comp.team.squad_name + (isPresent(comp.team.size) ? ' (' + comp.team.size + ' members)' : '') + '</p>' : '') +
-            (validMembers.length > 0 ? '<p class="cs-modal-p"><strong>Personnel:</strong> ' + validMembers.join(', ') + '</p>' : '') +
-          '</div>';
-        }
-        if (comp.deliverables && comp.deliverables.length) {
-          html += '<div>' +
-            '<h4 class="cs-modal-heading">Deliverables Shipped</h4>' +
-            '<ul class="cs-modal-list">' +
-              comp.deliverables.filter(d => d && d !== 'TBD').map(d => '<li>▸ ' + d + '</li>').join('') +
-            '</ul>' +
-          '</div>';
-        }
-        html += '</div></div>';
-      }
+      // 5. Final Outcome & What I Learned (story.result + blockquote story.takeaway)
+      const resultText = comp.story && isPresent(comp.story.result) ? comp.story.result : '';
+      const takeawayText = comp.story && isPresent(comp.story.takeaway) ? comp.story.takeaway : '';
 
-      // Story & Field Protocol
-      if (comp.story) {
+      if (isPresent(resultText) || isPresent(takeawayText)) {
         html += '<div class="cs-modal-section">' +
-          '<h4 class="cs-modal-heading">Field Protocol & Strategy</h4>' +
-          '<div class="cs-modal-story">' +
-            (isPresent(comp.story.setup) ? '<p><strong>The Brief & Setup:</strong> ' + comp.story.setup + '</p>' : '') +
-            (isPresent(comp.story.key_decision) ? '<p><strong>Key Execution Decision:</strong> ' + comp.story.key_decision + '</p>' : '') +
-            (isPresent(comp.story.result) ? '<p><strong>Audited Outcome:</strong> ' + comp.story.result + '</p>' : '') +
-          '</div>' +
-          (isPresent(comp.story.takeaway) ? (
+          '<h4 class="cs-modal-heading">Final Outcome &amp; What I Learned</h4>' +
+          (isPresent(resultText) ? '<div class="cs-modal-story"><p><strong>Final Outcome:</strong> ' + escapeHtmlStr(resultText) + '</p></div>' : '') +
+          (isPresent(takeawayText) ? (
             '<blockquote class="cs-modal-takeaway">' +
-              '<span>Core Field Takeaway:</span>' +
-              '“' + comp.story.takeaway + '”' +
+              '<span>What I Learned:</span>' +
+              '“' + escapeHtmlStr(takeawayText) + '”' +
             '</blockquote>'
           ) : '') +
         '</div>';
       }
 
-      // Evidence Asset inspect link (inline button, NOT position: absolute)
+      // 6. Evidence Photo (prominent Inspect Full Photo ↗ button opening #fr-lightbox)
       if (comp.proof && isPresent(comp.proof.url)) {
+        const photoCaption = isPresent(comp.proof.caption) ? comp.proof.caption : comp.title;
+        const photoStamp = isPresent(comp.proof.stamp) ? comp.proof.stamp : '';
         html += '<div class="cs-modal-section cs-modal-footer-proof">' +
-          '<span>Evidence Artifact: <code>' + comp.proof.url + '</code></span>' +
-          '<button type="button" class="btn-solid cs-modal-inspect-btn" data-asset-src="' + comp.proof.url + '" data-asset-caption="' + (comp.proof.caption || '') + '" data-asset-stamp="' + (comp.proof.stamp || '') + '" data-comp-title="' + comp.title + '">Inspect High-Res Artifact ↗</button>' +
+          '<div class="cs-proof-info">' +
+            '<span class="cs-proof-title">Evidence Photo</span>' +
+            '<p class="cs-modal-p">' + escapeHtmlStr(photoCaption) + (photoStamp ? ' · ' + escapeHtmlStr(photoStamp) : '') + '</p>' +
+          '</div>' +
+          '<button type="button" class="btn-solid cs-modal-inspect-btn" data-asset-src="' + escapeHtmlStr(comp.proof.url) + '" data-asset-caption="' + escapeHtmlStr(photoCaption) + '" data-asset-stamp="' + escapeHtmlStr(photoStamp) + '" data-comp-title="' + escapeHtmlStr(comp.title) + '">Inspect Full Photo ↗</button>' +
         '</div>';
       }
 
       if (modalBody) modalBody.innerHTML = html;
+      if (modalWindow) modalWindow.scrollTop = 0;
 
       if (typeof modal.showModal === 'function') {
         modal.showModal();
@@ -8758,6 +9093,10 @@ body.cs-modal-open {
       }
       modal.setAttribute('aria-hidden', 'true');
       document.body.classList.remove('cs-modal-open');
+      if (activeTriggerBtn) {
+        activeTriggerBtn.setAttribute('aria-expanded', 'false');
+        activeTriggerBtn = null;
+      }
       if (window.__ACTIVE_CASE_STUDY) window.__ACTIVE_CASE_STUDY.currentId = null;
       if (previousActiveElement && typeof previousActiveElement.focus === 'function') {
         previousActiveElement.focus();
@@ -8768,6 +9107,10 @@ body.cs-modal-open {
     if (backdrop) backdrop.onclick = closeModal;
     modal.addEventListener('click', function(e) {
       if (e.target === modal) closeModal();
+    });
+    modal.addEventListener('cancel', function(e) {
+      e.preventDefault();
+      closeModal();
     });
 
     modal.addEventListener('keydown', function(e) {
@@ -8789,16 +9132,16 @@ body.cs-modal-open {
       }
     });
 
-    document.querySelectorAll('.cs-deepdive-btn').forEach(btn => {
+    document.querySelectorAll('.cs-deepdive-btn, .fr-view-details-btn').forEach(btn => {
       btn.onclick = function(e) {
         e.preventDefault();
         const compId = btn.getAttribute('data-comp-id');
-        openModal(compId);
+        openModal(compId, btn);
       };
     });
 
     return {
-      open: openModal,
+      open: function(compId) { openModal(compId, null); },
       close: closeModal
     };
   };
@@ -9025,13 +9368,13 @@ body.cs-modal-open {
     const linkedinUrl = p.linkedin || 'https://www.linkedin.com/in/rudra-sharma-7bb78b410/';
 
     const commands = [
-      { id: 'jump-about', title: 'Jump to 00 // About & Trajectory', group: 'Section', keywords: 'about trajectory ethos rishihood', run: () => document.getElementById('about')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }) },
-      { id: 'jump-record', title: 'Jump to 01 // Competitive Field Record', group: 'Section', keywords: 'competitions record ashoka iim dcrust bootcamp', run: () => document.getElementById('competitions')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }) },
-      { id: 'jump-ventures', title: 'Jump to 02 // Ventures & Systems', group: 'Section', keywords: 'ventures tathya stratum flow state krama', run: () => document.getElementById('ventures')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }) },
-      { id: 'jump-tathya', title: 'Open Tathya Dialect Workbench', group: 'Lab', keywords: 'tathya dialect haryanvi punjabi bhojpuri token', run: () => document.getElementById('tathya-workbench')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }) },
-      { id: 'jump-contact', title: 'Jump to 03 // Direct Contact', group: 'Section', keywords: 'contact email reach out', run: () => document.getElementById('contact')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }) },
-      { id: 'toggle-rm', title: 'Toggle Executive Recruiter Mode (30s View)', group: 'Action', keywords: 'recruiter mode executive brief dossier', run: () => document.getElementById('rm-toggle')?.click() },
-      { id: 'open-ashoka', title: 'Inspect Ashoka Cash Rush Telemetry (8.85x ROI)', group: 'Telemetry', keywords: 'ashoka cash rush modal telemetry ledger 8.85x', run: () => window.__TELEMETRY_MODAL && window.__TELEMETRY_MODAL.open('cash-rush') },
+      { id: 'jump-ventures', title: 'Jump to 00 // Projects & Tools', group: 'Section', keywords: 'projects tools ventures systems tathya stratum flow state krama', run: () => document.getElementById('ventures')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }) },
+      { id: 'jump-tathya', title: 'Open Tathya Dialect Lab', group: 'Lab', keywords: 'tathya dialect workbench lab haryanvi punjabi bhojpuri token', run: () => document.getElementById('tathya-workbench')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }) },
+      { id: 'jump-record', title: 'Jump to 01 // Competitions & Wins', group: 'Section', keywords: 'competitions wins record ashoka iim dcrust bootcamp', run: () => document.getElementById('competitions')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }) },
+      { id: 'jump-about', title: 'Jump to 02 // About & Background', group: 'Section', keywords: 'about profile focus trajectory ethos rishihood', run: () => document.getElementById('about')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }) },
+      { id: 'jump-contact', title: 'Jump to 03 // Contact', group: 'Section', keywords: 'contact email reach out', run: () => document.getElementById('contact')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }) },
+      { id: 'toggle-rm', title: 'Toggle 30s Recruiter Brief', group: 'Action', keywords: 'recruiter mode brief executive dossier 30s', run: () => document.getElementById('rm-toggle')?.click() },
+      { id: 'open-ashoka', title: 'View Cash Rush Details (8.85x ROI)', group: 'Story', keywords: 'ashoka cash rush modal telemetry ledger 8.85x', run: () => window.__TELEMETRY_MODAL && window.__TELEMETRY_MODAL.open('cash-rush') },
       { id: 'toggle-synth', title: 'Toggle Flow State 432Hz Sine Synthesizer', group: 'Audio', keywords: 'flow state 432hz audio synth sine', run: () => window.__toggleFlowStateSynth ? window.__toggleFlowStateSynth() : document.getElementById('flowstate-synth-btn')?.click() },
       { id: 'copy-email', title: 'Copy Institutional Email (' + email + ')', group: 'Action', keywords: 'copy email clipboard contact', run: () => {
         window.__copyPortfolioText(email, () => window.__showPortfolioToast('Copied to clipboard: ' + email));

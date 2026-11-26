@@ -135,16 +135,16 @@
       var dieRatioEl = document.getElementById('tfe-die-ratio');
       var dieTokensEl = document.getElementById('tfe-die-tokens');
       var dieBytesEl = document.getElementById('tfe-die-bytes');
-      if (dieSerialEl) dieSerialEl.textContent = 'SPEC // ' + currentDialect.toUpperCase();
+      if (dieSerialEl) dieSerialEl.textContent = 'DIALECT // ' + currentDialect.toUpperCase();
       if (dieRatioEl) dieRatioEl.textContent = (diaEnc.tokenCount / Math.max(1, stdEnc.tokenCount)).toFixed(2) + '×';
-      if (dieTokensEl) dieTokensEl.textContent = diaEnc.tokenCount + ' TOK';
-      if (dieBytesEl) dieBytesEl.textContent = diaEnc.utf8Bytes + ' B';
+      if (dieTokensEl) dieTokensEl.textContent = diaEnc.tokenCount + ' TOKENS';
+      if (dieBytesEl) dieBytesEl.textContent = diaEnc.utf8Bytes + ' BYTES';
 
       if (fragCountEl) {
-        fragCountEl.textContent = diaEnc.tokenCount + ' tokens · ' + diaEnc.byteFallbackCount + ' byte fallbacks · ' + diaEnc.utf8Bytes + ' B';
+        fragCountEl.textContent = diaEnc.tokenCount + ' tokens · ' + diaEnc.byteFallbackCount + ' byte splits · ' + diaEnc.utf8Bytes + ' B';
       }
       if (stdCountEl) {
-        stdCountEl.textContent = stdEnc.tokenCount + ' tokens · ' + stdEnc.byteFallbackCount + ' byte fallbacks · ' + stdEnc.utf8Bytes + ' B';
+        stdCountEl.textContent = stdEnc.tokenCount + ' tokens · ' + stdEnc.byteFallbackCount + ' byte splits · ' + stdEnc.utf8Bytes + ' B';
       }
 
       if (diaTokensEl) diaTokensEl.innerHTML = buildChips(diaEnc.tokens, false);
