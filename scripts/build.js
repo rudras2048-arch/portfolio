@@ -116,9 +116,9 @@ function renderRecruiterDrawer(content) {
   const comps = content.competitions || [];
   const vens = content.ventures || [];
 
-  return `<div id="rm-summary-drawer" class="rm-summary-drawer" role="region" aria-label="30-Second Portfolio Brief" aria-hidden="true" hidden>
+  return `<div id="rm-summary-drawer" class="rm-summary-drawer" role="region" aria-label="Executive Brief and Recruiter Summary" aria-hidden="true" hidden>
   <div class="rm-drawer-shell">
-    <div class="rm-drawer-watermark" aria-hidden="true">BRIEF</div>
+    <div class="rm-drawer-watermark" aria-hidden="true">EXEC</div>
 
     <!-- Header / Identity & Status -->
     <div class="rm-header-row">
@@ -126,13 +126,13 @@ function renderRecruiterDrawer(content) {
         <div class="rm-header-meta">
           <span class="rm-signal-pill">
             <span class="rm-signal-dot" aria-hidden="true"></span>
-            30-Second Brief
+            Executive Dossier // 30-Second View
           </span>
-          <span class="rm-header-kicker">Portfolio Summary</span>
+          <span class="rm-header-kicker">Candidate Brief</span>
         </div>
         <h2 class="rm-header-title">${escapeHtml(content.hero.headline_first)} <span>${escapeHtml(content.hero.headline_last)}</span></h2>
         <p class="rm-header-desc">
-          ${escapeHtml(p.headline || "Startup Generalist | Founder's Office | Product & Research")} · ${escapeHtml(p.institution || 'Rishihood University, Sonipat')} ('30) · ${escapeHtml(p.phone || '+91 6284835595')}
+          ${escapeHtml(p.headline || "Startup Generalist | Founder's Office | Product & Research")} · ${escapeHtml(p.location || 'Sonipat, Haryana')} · ${escapeHtml(p.phone || '+91 6284835595')}. ${escapeHtml(p.bio_statement)}
         </p>
       </div>
       <div class="rm-header-actions">
@@ -163,7 +163,7 @@ function renderRecruiterDrawer(content) {
       </div>
       <div class="rm-kpi-card">
         <div class="rm-kpi-val">03</div>
-        <div class="rm-kpi-label">Podiums In 5 Mos</div>
+        <div class="rm-kpi-label">Podiums In 4 Mos</div>
         <div class="rm-kpi-sub">Jun–Oct 2026: 2x 1st Place, 1x 3rd Place (DCRUST Murthal). Team Prize Purses (₹8,100+).</div>
       </div>
     </div>
@@ -233,13 +233,13 @@ function renderRecruiterDrawer(content) {
         </div>
       </div>
 
-      <!-- Right Panel: Projects & Skills -->
+      <!-- Right Panel: Venture Portfolio & Technical Systems -->
       <div class="rm-panel">
         <div class="rm-panel-head">
           <h3 class="rm-panel-title">
-            <span>Projects, Skills &amp; Education</span>
+            <span>Ventures, Skills &amp; Education</span>
           </h3>
-          <span class="rm-panel-count">${vens.length} Projects</span>
+          <span class="rm-panel-count">${vens.length} Systems</span>
         </div>
         <div class="rm-projects-list">
           <div class="rm-project-card">
@@ -248,7 +248,7 @@ function renderRecruiterDrawer(content) {
               <span class="rm-project-status">Research Phase</span>
             </div>
             <p class="rm-project-thesis">
-              Evaluation set measuring how LLMs handle Haryanvi, Punjabi &amp; Bhojpuri civic queries, verified with GPT-4o (o200k_base) and GPT-4 (cl100k_base) on matched minimal pairs.
+              Evaluation set measuring LLM errors on Haryanvi, Punjabi &amp; Bhojpuri, plus a civic-scheme verification layer. Live tokenizer demo shows a Haryanvi sentence splitting into 1.39x more tokens than Hindi.
             </p>
           </div>
 
@@ -258,7 +258,7 @@ function renderRecruiterDrawer(content) {
               <span class="rm-project-status">Concept Stage</span>
             </div>
             <p class="rm-project-thesis">
-              Market simulation concept evaluating candidate decision speed and capital efficiency under CPM shocks instead of static case studies.
+              High-velocity market simulation platform evaluating candidate decision speed and capital efficiency under CPM volatility shocks instead of static LLM-cheatable case studies.
             </p>
           </div>
 
@@ -268,13 +268,13 @@ function renderRecruiterDrawer(content) {
               <span class="rm-project-status rm-status-building">Local Build</span>
             </div>
             <p class="rm-project-thesis">
-              Offline Python focus app with local RFC 5545 calendar sync and 16-bit 44.1kHz procedural sine wave audio synthesis (0 MP3 files, zero telemetry).
+              Offline Python focus app with local RFC 5545 calendar synchronization and 16-bit 44.1kHz procedural sine wave audio synthesis (0 MP3 files, zero telemetry).
             </p>
           </div>
 
           <div class="rm-project-card">
             <div class="rm-project-top">
-              <span class="rm-project-name">Bunkr</span>
+              <span class="rm-project-name">Krama / Bunkr (क्रम)</span>
               <span class="rm-project-status rm-status-building">Student Utility</span>
             </div>
             <p class="rm-project-thesis">
@@ -523,7 +523,7 @@ ${rowsHtml}
 
 function renderVentures(content) {
   const vens = content.ventures || [];
-  // Display Bunkr, Flow State, Tathya, Stratum in editorial order matching Juice design
+  // Display Krama, Flow State, Tathya, Stratum in editorial order matching Juice design
   const order = ['krama', 'flow-state', 'tathya', 'stratum'];
   const orderedVens = [...vens].sort((a, b) => {
     const ia = order.indexOf(a.id);
@@ -532,25 +532,26 @@ function renderVentures(content) {
   });
 
   const devanagariMap = {
+    krama: '{क्रम}',
     tathya: '{तथ्य}'
   };
 
   const conciseStatusMap = {
     krama: 'Chrome MV3 extension + Node/Express overlay',
     'flow-state': 'Local build · Python + native OS webview & 16-bit math.sin audio',
-    tathya: 'Early research · tiktoken o200k & cl100k matched pairs',
+    tathya: 'Early research · eval set in progress',
     stratum: 'Concept and pitch stage · sandbox design in progress'
   };
 
   const conciseDescMap = {
-    krama: 'Chrome MV3 extension + userscript for campus LMS tracking exact classes needed to hold the 75% cutoff. Runs 100% on-device with zero backend, paired with a Node/Express overlay.',
+    krama: 'Chrome MV3 extension (bunkr) + userscript for campus LMS tracking exact classes needed to hold the 75% cutoff. Runs 100% on-device with zero backend, paired with a Node/Express schedule overlay.',
     'flow-state': 'Offline Python focus app with local calendar sync and 16-bit procedural audio built to eliminate cloud telemetry leaks and context switching.',
-    tathya: 'Evaluating LLM failures on Haryanvi, Punjabi & Bhojpuri civic queries with GPT-4o (o200k_base) and GPT-4 (cl100k_base) across matched minimal-pair prompts.',
-    stratum: 'Live market simulation concept evaluating candidate decision speed and capital efficiency instead of static case studies.'
+    tathya: 'Building an evaluation set to measure LLM errors on Haryanvi, Punjabi & Bhojpuri, plus a civic-scheme verification layer. Live tokenizer demo shows a Haryanvi sentence splitting into 1.39x more tokens than Hindi.',
+    stratum: 'Live market simulation engine evaluating candidate decision speed and capital efficiency instead of static case studies.'
   };
 
   const cardsHtml = orderedVens.map(ven => {
-    const baseName = ven.id === 'krama' ? 'Bunkr' : ven.name.replace(/\s*\(.*?\)\s*/g, '').trim();
+    const baseName = ven.name.replace(/\s*\(.*?\)\s*/g, '').trim();
     const devLabel = devanagariMap[ven.id] ? `<span class="venture-devanagari">${escapeHtml(devanagariMap[ven.id])}</span>` : '';
     const desc = conciseDescMap[ven.id] || ven.thesis;
     const statusText = conciseStatusMap[ven.id] || ven.status_detail;
@@ -580,14 +581,28 @@ function renderVentures(content) {
         </button>`;
   }).join('\n\n');
 
-  return `    <!-- PROJECTS -->
+  return `    <!-- VENTURES -->
     <section class="ventures" id="ventures" aria-labelledby="ventures-heading">
       <div class="ventures-heading-cell" data-observe>
-        <div class="ventures-tags">
-          <span class="pill-tag">0${orderedVens.length} Projects</span>
-          <span class="pill-tag">2026</span>
+        <div>
+          <div class="ventures-tags">
+            <span class="pill-tag">0${orderedVens.length} Projects</span>
+            <span class="pill-tag">2026</span>
+          </div>
+          <h2 class="ventures-title" id="ventures-heading">Ventures &amp;<br>Initiatives</h2>
         </div>
-        <h2 class="ventures-title" id="ventures-heading">Projects &amp;<br>Prototypes</h2>
+
+        <figure class="ventures-doc-frame">
+          <img
+            src="assets/team-build-session.jpg"
+            width="1024"
+            height="682"
+            alt="Documentary 3:2 photograph of Rudra Sharma and three teammates huddled around a laptop working on auditorium steps"
+            loading="lazy"
+            class="ventures-doc-img"
+          >
+          <figcaption class="ventures-doc-caption">Team build session · Rishihood</figcaption>
+        </figure>
       </div>
 
       <div class="ventures-stack">
@@ -759,23 +774,23 @@ ${expRows}
         <h3 class="rs-section-title">Projects</h3>
         <div class="rs-entry">
           <div class="rs-entry-head">
-            <strong>Tathya — Indian dialect LLM evaluation</strong>
+            <strong>Tathya - how LLMs fail on Haryanvi, Punjabi &amp; Bhojpuri</strong>
             <span class="rs-entry-date">Early research</span>
           </div>
           <ul class="rs-bullets">
-            <li>Benchmarking GPT-4o (o200k_base) and GPT-4 (cl100k_base) on lexically matched Haryanvi, Punjabi, and Bhojpuri civic queries (Punjabi Gurmukhi fragments 1.73x; Devanagari dialect markers break inside stems).</li>
+            <li>Building an evaluation set to measure LLM errors on dialect text, plus a verification layer for civic-scheme answers. Live tokenizer demo on my portfolio shows a Haryanvi sentence splitting into 1.39x more tokens than its Hindi equivalent.</li>
           </ul>
         </div>
         <div class="rs-entry">
           <div class="rs-entry-head">
-            <strong>Bunkr — 75% attendance recovery extension</strong>
+            <strong>Krama / Bunkr - attendance recovery tool</strong>
             <a href="https://github.com/rudras2048-arch/bunkr" target="_blank" rel="noopener" class="rs-entry-date">github.com/rudras2048-arch/bunkr ↗</a>
           </div>
           <ul class="rs-bullets">
-            <li>Chrome extension + userscript for the university LMS tracking exact classes needed to stay above the 75% cutoff. Runs fully on-device, no backend.</li>
+            <li>Chrome extension + userscript for the university LMS that tells students exactly how many classes they need to stay above the 75% cutoff. Runs fully on-device, no backend.</li>
           </ul>
         </div>
-        <p class="rs-note"><strong>Also built:</strong> Flow State (offline Python focus app with local calendar sync) and Stratum (market-simulation concept).</p>
+        <p class="rs-note"><strong>Also built:</strong> Flow State (offline Python focus app with local calendar sync) and Stratum (live market-simulation assessment, concept stage).</p>
       </section>
 
       <section class="rs-section">
@@ -869,14 +884,7 @@ function renderContact(content) {
 }
 
 function renderPortfolioContentData(content) {
-  let tathyaBench = '{}';
-  const tathyaJsonPath = path.join(DATA_DIR, 'tathya.json');
-  if (fs.existsSync(tathyaJsonPath)) {
-    try {
-      tathyaBench = fs.readFileSync(tathyaJsonPath, 'utf-8').trim();
-    } catch (e) {}
-  }
-  return `  <script id="portfolio-content-data" type="application/json">\n${JSON.stringify(content, null, 2)}\n  </script>\n  <script id="tathya-benchmark-data" type="application/json">\n${tathyaBench}\n  </script>`;
+  return `  <script id="portfolio-content-data" type="application/json">\n${JSON.stringify(content, null, 2)}\n  </script>`;
 }
 
 function renderWindowPortfolioContent() {

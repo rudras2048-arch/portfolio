@@ -75,7 +75,7 @@ async function runGate5DiffContent(port = 8087) {
 
         const sectionOrder = Array.from(document.querySelectorAll('section[id], footer[id]'))
           .map(s => s.id)
-          .filter(id => ['hero', 'ventures', 'competitions', 'experience', 'contact'].includes(id));
+          .filter(id => ['hero', 'ventures', 'competitions', 'contact'].includes(id));
 
         const hasCmdPalette = Boolean(document.getElementById('cmd-palette'));
         const hasCsModal = Boolean(document.getElementById('cs-modal'));
@@ -208,7 +208,7 @@ async function runGate5DiffContent(port = 8087) {
     }
 
     // 4b. Audit Information Hierarchy (Ventures first after Hero) & Interactive Surfaces
-    const expectedOrder = ['hero', 'ventures', 'competitions', 'experience', 'contact'];
+    const expectedOrder = ['hero', 'ventures', 'competitions', 'contact'];
     const actualOrder = extracted.sectionOrder || [];
     if (actualOrder.join('>') !== expectedOrder.join('>')) {
       mismatches.push({

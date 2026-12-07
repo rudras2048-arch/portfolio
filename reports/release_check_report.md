@@ -1,7 +1,7 @@
 # Portfolio v2 Automated Release-Check Audit Report
 
-**Generated:** Mon, 07 Dec 2026 05:17:51 GMT  
-**Pipeline Duration:** 68.46s  
+**Generated:** Mon, 07 Dec 2026 06:06:04 GMT  
+**Pipeline Duration:** 71.92s  
 **Overall Release Status:** ✅ **RELEASE APPROVED (PASS)**
 
 ---
@@ -10,10 +10,10 @@
 
 | Gate | Domain | Target | Measured Result | Status |
 | :---: | :--- | :--- | :--- | :---: |
-| **G-01** | **Static Build Engine** | Clean `npm run build` generation into `dist/` | 187.1 KB HTML, 29 assets | **PASS** |
+| **G-01** | **Static Build Engine** | Clean `npm run build` generation into `dist/` | 140.0 KB HTML, 30 assets | **PASS** |
 | **G-02** | **Leak Prevention** | 0 visible TBD, YOUR-DOMAIN, broken asset paths | 0 leaks found (TBD: 0, Domain: 0, Missing Assets: 0) | **PASS** |
 | **G-03** | **Lighthouse & axe-core** | Perf ≥ 90, A11y = 100, SEO = 100 (0 axe bugs) | Perf: 95 | A11y: 100 | SEO: 100 (0 axe violations) | **PASS** |
-| **G-04** | **Link & Asset Integrity** | 100% local assets & external URLs valid | Local: 3/3 | Anchors: 4/4 | Ext: 12/12 | **PASS** |
+| **G-04** | **Link & Asset Integrity** | 100% local assets & external URLs valid | Local: 4/4 | Anchors: 4/4 | Ext: 12/12 | **PASS** |
 | **G-05** | **Content Grounding Diff** | 100% fidelity with `content/content.json` | 0 discrepancy/discrepancies (Critical: 0, High: 0) | **PASS** |
 | **G-06** | **Interactive & Visual** | Flawless keyboard pass, zero 320/768/1440px overflow | Viewports: PASS | Keyboard: PASS | **PASS** |
 
@@ -22,10 +22,10 @@
 ## 2. Gate 01: Static Build Engine (`npm run build`)
 
 - **Execution Status:** SUCCESS (Exit Code 0)
-- **Build Duration:** 8932ms
+- **Build Duration:** 10693ms
 - **Generated Artifacts:**
-  - `dist/index.html` (187.1 KB)
-  - `dist/assets/` (29 static files copied)
+  - `dist/index.html` (140.0 KB)
+  - `dist/assets/` (30 static files copied)
 
 ```
 > rudra-sharma-portfolio@2.0.0 build
@@ -56,18 +56,18 @@ Rendering components strictly from content/content.json:
 [32m✔ [GATE 4 PASSED][0m Recruiter Mode toggle and executive drawer verified.
 
 --- Synchronizing Distribution and Root Artifacts ---
-  ✔ Extracted: dist/app.js (35,814 bytes)
-  ✔ Written: dist/index.html (189,053 bytes)
-  ✔ Synced:  index.html (189,053 bytes)
-  ✔ Synced:  index.v2.html (189,053 bytes)
-  ✔ Synced:  portfolio/index.html (189,053 bytes)
+  ✔ Extracted: dist/app.js (31,511 bytes)
+  ✔ Written: dist/index.html (142,957 bytes)
+  ✔ Synced:  index.html (142,957 bytes)
+  ✔ Synced:  index.v2.html (142,957 bytes)
+  ✔ Synced:  portfolio/index.html (142,957 bytes)
   ✔ Synced:  content.json (root)
   ✔ Synced:  404.html -> dist/404.html
-  ✔ Copied:  referenced assets -> dist/assets/ (28 files, raw unreferenced photos skipped)
+  ✔ Copied:  referenced assets -> dist/assets/ (29 files, raw unreferenced photos skipped)
   ✔ Copied:  data/ -> dist/data/ (1 files)
   ✔ Generated: dist/robots.txt (Sitemap -> https://rudras-portfolio.netlify.app/sitemap.xml)
   ✔ Generated: dist/sitemap.xml (656 bytes)
-  ✔ Generated: dist/llms.txt (5475 bytes)
+  ✔ Generated: dist/llms.txt (5631 bytes)
   ✔ Generated: dist/assets/og/ (10 section OG cards SVG + PNG)
 
 [32m============================================================[0m
@@ -119,7 +119,7 @@ Rendering components strictly from content/content.json:
 
 ## 5. Gate 04: Link & Asset Integrity Audit
 
-- **Local Assets:** 3 of 3 passed (0 failed)
+- **Local Assets:** 4 of 4 passed (0 failed)
 - **Internal Section Anchors:** 4 of 4 passed (0 failed)
 - **External URLs:** 12 of 12 passed (0 failed, 0 bot-challenged/auth)
 

@@ -257,12 +257,12 @@ function renderVenturesOg(content) {
   }).join('');
 
   return renderSvgShell({
-    sectionNum: 'PROJECTS // 02',
-    kicker: 'Projects & Prototypes',
-    title: 'Projects & Prototypes',
-    subtitle: 'Indian dialect LLM evals, simulation concepts, focus utilities, and Bunkr.',
+    sectionNum: 'SYSTEMS // 02',
+    kicker: 'Ventures & Software Systems',
+    title: 'Systems Built Beyond Classroom',
+    subtitle: 'Indian dialect LLM evals, simulation engines, focus OS, and student utilities.',
     contentBody: cardsSvg,
-    footerTag: 'TATHYA RESEARCH · STRATUM · FLOW STATE · BUNKR'
+    footerTag: 'TATHYA RESEARCH · STRATUM SIMULATOR · FLOW STATE · KRAMA OS'
   });
 }
 
@@ -298,12 +298,12 @@ function renderContactOg(content) {
   `;
 
   return renderSvgShell({
-    sectionNum: 'CONTACT // 03',
-    kicker: 'Contact & Links',
-    title: 'Contact & Links',
-    subtitle: 'Available for internships, Founder’s Office roles, and product collaborations.',
+    sectionNum: 'TRANSMISSION // 03',
+    kicker: 'Direct Transmission Channels',
+    title: 'Initiate Direct Transmission',
+    subtitle: 'Available for technical collaboration, venture evaluation, and research discussions.',
     contentBody: bodySvg,
-    footerTag: 'DIRECT CONTACT · RISHIHOOD UNIVERSITY'
+    footerTag: 'DIRECT CHANNELS · NO TELEMETRY INTERMEDIARIES'
   });
 }
 

@@ -4,7 +4,7 @@
 
 First-year CS & Data Science student (Rishihood '30) who executes under tight constraints: two 1st-place finishes, a Top 10 finish among ~700 national teams, and a product shipped in 7 days. Builds prototypes, researches how LLMs fail on Indian dialects, and pitches live.
 
-Thesis: Builds prototypes under tight deadlines, leads creative & growth at 1ne-fleet, and studies how LLMs break on Indian dialects.
+Thesis: First-year CS & Data Science student (Rishihood '30) who executes under tight constraints: builds prototypes, leads creative & marketing at 1ne-fleet, researches how LLMs fail on Indian dialects, and pitches live.
 
 ## Canonical & Contact Links
 - Portfolio: https://rudras-portfolio.netlify.app/
@@ -26,11 +26,11 @@ Thesis: Builds prototypes under tight deadlines, leads creative & growth at 1ne-
 
 ## Key Metrics
 - **02 Championships**: Ashoka & Rishihood
-- **TOP 10 National Finalist**: IIM Amritsar · ~700 teams
+- **TOP 10 National Finalist**: IIM Amritsar · 700+ registrations
 - **03 Podiums**: Jun–Oct 2026
-- **04 Projects**: Tathya, Stratum, Flow State, Bunkr
+- **04 Ventures**: Tathya, Stratum, Flow State, Krama
 
-## Competitions & Results
+## Competitive Field Record
 ### Cash Rush Competition (Ashoka University · Shatranj '26, October 2026)
 - Placement: 1st Place Champion
 - Role: Curiosity Thesis & Live Quiz Lead
@@ -60,11 +60,11 @@ Thesis: Builds prototypes under tight deadlines, leads creative & growth at 1ne-
 - Role: Team Debater
 - Outcome: Competed through rapid rounds demonstrating cognitive flexibility and verbal agility under strict time pressure.
 
-## Projects & Prototypes
-### Tathya (तथ्य) (RESEARCH // EARLY EVALS · RESEARCH PHASE)
-- Thesis: Evaluation set and verification layer measuring how LLMs handle Punjabi, Haryanvi, and Bhojpuri civic queries, benchmarked with GPT-4o (o200k_base) and GPT-4 (cl100k_base) on matched sentence pairs (Gurmukhi Punjabi hits 1.73x; Devanagari dialect markers fragment within stems).
+## Ventures & Software Systems
+### Tathya (तथ्य) (VENTURE // EARLY RESEARCH · RESEARCH PHASE)
+- Thesis: Building an evaluation set to measure LLM errors on non-standard Indian dialects (Punjabi, Haryanvi, Bhojpuri), plus a verification layer for civic-scheme answers. Live tokenizer demo shows a Haryanvi sentence splitting into 1.39x more tokens than its Hindi equivalent.
 - Problem: LLMs perform poorly on regional dialects due to token fragmentation.
-- Status: Early research · tiktoken o200k & cl100k matched pairs
+- Status: Early research · eval set in progress
 ### Stratum (SAAS PLATFORM // SIMULATION · CONCEPT STAGE)
 - Thesis: A live market simulation engine evaluating candidate decision speed and capital efficiency instead of static case studies.
 - Problem: Hiring case studies are easily generated using LLMs without testing live judgment.
@@ -73,7 +73,7 @@ Thesis: Builds prototypes under tight deadlines, leads creative & growth at 1ne-
 - Thesis: A Python-backed offline focus desktop utility built to eliminate cloud telemetry leaks and context switching.
 - Problem: Cloud telemetry leaks and context switching fragment developer focus.
 - Status: Local build · Python + native OS webview & 16-bit math.sin audio
-### Bunkr (BROWSER EXTENSION // ACADEMIC · STUDENT UTILITY)
-- Thesis: Chrome extension + userscript for the university LMS tracking exact classes needed to hold the 75% attendance cutoff. Runs fully on-device, no backend, paired with a Node/Express schedule overlay.
+### Krama (क्रम) (SYSTEM UTILITY // ACADEMIC OS · STUDENT UTILITY)
+- Thesis: Chrome extension (published as bunkr) + userscript for the university LMS that tells students exactly how many classes they need to stay above the 75% eligibility cutoff. Runs fully on-device, no backend, paired with a Node/Express schedule overlay.
 - Problem: Mandatory attendance cutoffs (75%) trigger sudden academic disqualifications without proactive recovery visibility.
-- Status: Student utility · Chrome MV3 extension + Node/Express overlay
+- Status: Student utility · Chrome MV3 extension + Node/Express overlay (bunkr)

@@ -52,7 +52,7 @@
     </text>
 
     <text x="1072" y="10" text-anchor="end" class="font-mono" font-size="12" font-weight="500" fill="#5C5A53" letter-spacing="1.5">
-      PROJECTS // 02
+      SYSTEMS // 02
     </text>
     <line x1="0" y1="28" x2="1072" y2="28" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1" />
   </g>
@@ -61,17 +61,17 @@
   <g transform="translate(64, 120)">
     <!-- Kicker Eyebrow -->
     <text x="0" y="20" class="font-mono" font-size="13" font-weight="600" fill="#9C988D" letter-spacing="2.5">
-      PROJECTS &amp; PROTOTYPES
+      VENTURES &amp; SOFTWARE SYSTEMS
     </text>
 
     <!-- Main Title -->
     <text x="0" y="80" class="font-display" font-size="52" fill="#F5EFE6" letter-spacing="-1">
-      Projects &amp; Prototypes
+      Systems Built Beyond Classroom
     </text>
 
     <!-- Subtitle / Statement -->
     <text x="0" y="120" class="font-body" font-size="18" fill="#9C988D" font-weight="400">
-      Indian dialect LLM evals, simulation concepts, focus utilities, and Bunkr.
+      Indian dialect LLM evals, simulation engines, focus OS, and student utilities.
     </text>
   </g>
 
@@ -84,7 +84,7 @@
       <text x="20" y="38" class="font-mono" font-size="11" font-weight="600" fill="#A5BA28">RESEARCH PHASE</text>
       <text x="20" y="75" class="font-display" font-size="19" fill="#F5EFE6">Tathya (तथ्य)</text>
       <text x="20" y="110" class="font-body" font-size="12" fill="#9C988D">
-        <tspan x="20" dy="0">Evaluation set and</tspan><tspan x="20" dy="18">verification layer measuring</tspan><tspan x="20" dy="18">how LLMs handle Punjabi,</tspan><tspan x="20" dy="18">Haryanvi,</tspan>
+        <tspan x="20" dy="0">Building an evaluation set to</tspan><tspan x="20" dy="18">measure LLM errors on</tspan><tspan x="20" dy="18">non-standard Indian dialects</tspan><tspan x="20" dy="18">(Punjabi,</tspan>
       </text>
       <g transform="translate(20, 192)">
         <rect width="110" height="22" rx="11" fill="#1B1B22" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1" />
@@ -121,9 +121,9 @@
       <rect width="254" height="235" rx="14" fill="#131317" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1" />
       <rect x="0" y="0" width="254" height="4" fill="url(#accentGrad)" opacity="0.8" rx="2" />
       <text x="20" y="38" class="font-mono" font-size="11" font-weight="600" fill="#A5BA28">STUDENT UTILITY</text>
-      <text x="20" y="75" class="font-display" font-size="19" fill="#F5EFE6">Bunkr</text>
+      <text x="20" y="75" class="font-display" font-size="19" fill="#F5EFE6">Krama (क्रम)</text>
       <text x="20" y="110" class="font-body" font-size="12" fill="#9C988D">
-        <tspan x="20" dy="0">Chrome extension + userscript</tspan><tspan x="20" dy="18">for the university LMS</tspan><tspan x="20" dy="18">tracking exact classes needed</tspan><tspan x="20" dy="18">to</tspan>
+        <tspan x="20" dy="0">Chrome extension (published as</tspan><tspan x="20" dy="18">bunkr) + userscript for the</tspan><tspan x="20" dy="18">university LMS that tells</tspan><tspan x="20" dy="18">students</tspan>
       </text>
       <g transform="translate(20, 192)">
         <rect width="110" height="22" rx="11" fill="#1B1B22" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1" />
@@ -136,7 +136,7 @@
   <g transform="translate(64, 565)">
     <line x1="0" y1="0" x2="1072" y2="0" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1" />
     <text x="0" y="24" class="font-mono" font-size="12" font-weight="600" fill="#A5BA28" letter-spacing="1.5">
-      TATHYA RESEARCH · STRATUM · FLOW STATE · BUNKR
+      TATHYA RESEARCH · STRATUM SIMULATOR · FLOW STATE · KRAMA OS
     </text>
     <text x="1072" y="24" text-anchor="end" class="font-mono" font-size="12" fill="#5C5A53">
       B.Tech CS &amp; Data Science · Rishihood University

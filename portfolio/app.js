@@ -137,7 +137,7 @@ window.__PORTFOLIO_CONTENT__ = (function() {
     var btn = e.target.closest('.fr-inspect-btn');
     if (btn) {
       openLightbox(
-        btn.getAttribute('data-asset-src') || 'assets/rudra-pitch-portrait.jpg',
+        btn.getAttribute('data-asset-src') || 'assets/rudra-studio-portrait.jpg',
         btn.getAttribute('data-asset-caption') || '',
         btn.getAttribute('data-comp-title') || 'Field Evidence',
         btn
@@ -203,41 +203,26 @@ window.__PORTFOLIO_CONTENT__ = (function() {
     var extraInteractive = '';
     if (ven.id === 'krama' && typeof window.KramaMath === 'object') {
       var res = window.KramaMath.analyzeAttendance(17, 25, 0.75);
-      extraInteractive = '<div class="calc-box"><h4>Live Attendance Recovery Calculator (Bunkr)</h4>' +
+      extraInteractive = '<div class="calc-box"><h4>Live Attendance Recovery Calculator (KramaMath)</h4>' +
         '<div class="calc-controls">' +
           '<div class="calc-field"><label for="kr-att">Attended</label><input id="kr-att" type="number" min="0" value="17" style="width:90px"></div>' +
           '<div class="calc-field"><label for="kr-tot">Total Held</label><input id="kr-tot" type="number" min="1" value="25" style="width:90px"></div>' +
         '</div>' +
         '<div class="calc-result" id="kr-out">Current: ' + res.percentageFormatted + ' — Need ' + res.recoveryNeeded + ' consecutive classes to hit 75%.</div></div>';
-    } else if (ven.id === 'tathya') {
-      var benchEl = document.getElementById('tathya-benchmark-data');
-      var bench = {};
-      try { bench = benchEl ? JSON.parse(benchEl.textContent) : {}; } catch (e) {}
-      var samples = Array.isArray(bench.samples) ? bench.samples : [];
-      extraInteractive = '<div class="calc-box" id="tathya-workbench">' +
-        '<h4>Real tiktoken Benchmark: Matched Minimal Pairs (GPT-4o o200k_base &amp; GPT-4 cl100k_base)</h4>' +
-        '<p style="font-size:13px; margin-top:4px;">Pre-computed with OpenAI tiktoken across lexically matched pairs. Punjabi Gurmukhi splits 1.73x on GPT-4o; Devanagari dialects stay near 1.00x–1.14x in count while splitting dialect markers (म्हारी, सैं, खातिर, कवन) inside words.</p>' +
-        '<div class="tathya-tabs" id="tathya-sample-tabs">' +
-        samples.map(function (s, idx) {
-          return '<button type="button" class="tathya-tab' + (idx === 0 ? ' is-active' : '') + '" data-sample-idx="' + idx + '">' + escapeHtml(s.dialect.split(' ')[0]) + ' (' + escapeHtml(s.id.split('-')[1]) + ')</button>';
-        }).join('') +
-        '</div>' +
-        '<div class="tathya-tabs" id="tathya-enc-tabs">' +
-          '<button type="button" class="tathya-tab is-active" data-enc="o200k_base">GPT-4o (o200k_base)</button>' +
-          '<button type="button" class="tathya-tab" data-enc="cl100k_base">GPT-4 (cl100k_base)</button>' +
-        '</div>' +
-        '<div id="tathya-bench-view"></div>' +
-        '<div class="calc-controls" style="flex-direction:column; align-items:stretch; margin-top:14px;">' +
-          '<div class="calc-field"><label for="tf-input">Custom String Byte &amp; Grapheme Inspector (live browser check, not LLM BPE)</label><input id="tf-input" type="text" value="म्हारी सरकार की लाडो योजना के के फायदे सैं?" style="width:100%"></div>' +
+    } else if (ven.id === 'tathya' && typeof window.TathyaTokenizer === 'object') {
+      extraInteractive = '<div class="calc-box" id="tathya-workbench"><h4>Live Hindi Dialect Token Fragmentation Explorer</h4>' +
+        '<p style="font-size:13px; margin-top:4px;">Inspect how standard-Hindi subword tokenization fragments Haryanvi, Punjabi, or Bhojpuri text.</p>' +
+        '<div class="calc-controls" style="flex-direction:column; align-items:stretch;">' +
+          '<div class="calc-field"><label for="tf-input">Sample Input</label><input id="tf-input" type="text" value="म्हारी सरकार की लाडो योजना के के फायदे सैं?" style="width:100%"></div>' +
         '</div>' +
         '<div class="calc-result" id="tf-out"></div></div>';
     }
 
     csBody.innerHTML =
-      '<h2 class="dialog-title" id="cs-modal-title">' + escapeHtml(ven.id === 'krama' ? 'Bunkr' : ven.name) + '</h2>' +
+      '<h2 class="dialog-title" id="cs-modal-title">' + escapeHtml(ven.name) + '</h2>' +
       '<p class="dialog-sub">' + escapeHtml(ven.status_detail || ven.badge) + '</p>' +
       '<div class="dialog-copy-block"><h4>Problem</h4><p>' + escapeHtml(ven.problem || '') + '</p></div>' +
-      '<div class="dialog-copy-block"><h4>Architecture &amp; Notes</h4><p>' + escapeHtml(ven.thesis || '') + '</p></div>' +
+      '<div class="dialog-copy-block"><h4>Architecture &amp; Thesis</h4><p>' + escapeHtml(ven.thesis || '') + '</p></div>' +
       (ven.repo_url ? '<div class="dialog-proof-row"><a class="fr-inspect-btn" href="' + escapeHtml(ven.repo_url) + '" target="_blank" rel="noopener">Open Repository ↗</a></div>' : '') +
       extraInteractive;
 
@@ -258,74 +243,15 @@ window.__PORTFOLIO_CONTENT__ = (function() {
       totEl.addEventListener('input', updateKrama);
     }
 
-    if (ven.id === 'tathya') {
-      var benchEl2 = document.getElementById('tathya-benchmark-data');
-      var bench2 = {};
-      try { bench2 = benchEl2 ? JSON.parse(benchEl2.textContent) : {}; } catch (e) {}
-      var samples2 = Array.isArray(bench2.samples) ? bench2.samples : [];
-      var activeSampleIdx = 0;
-      var activeEnc = 'o200k_base';
-      var viewEl = document.getElementById('tathya-bench-view');
-
-      function renderTokensHtml(tokens) {
-        return tokens.map(function (t) {
-          return '<span class="tathya-chip"><span>' + escapeHtml(t.text) + '</span><span class="tathya-chip--id">#' + t.id + '</span></span>';
-        }).join('');
-      }
-
-      function renderBench() {
-        if (!viewEl || !samples2[activeSampleIdx]) return;
-        var s = samples2[activeSampleIdx];
-        var enc = s.encodings && s.encodings[activeEnc];
-        if (!enc) return;
-        viewEl.innerHTML =
-          '<p style="font-size:12px; margin-top:10px;"><strong>Match Note:</strong> ' + escapeHtml(s.controlled_note) + ' · <strong>Ratio: ' + enc.ratio.toFixed(2) + 'x</strong> (' + enc.dialect_count + ' vs ' + enc.standard_count + ' tokens)</p>' +
-          '<div class="tathya-pair-grid">' +
-            '<div class="tathya-pane">' +
-              '<div class="tathya-pane-head"><span>' + escapeHtml(s.dialect) + '</span><span>' + enc.dialect_count + ' tokens</span></div>' +
-              '<div style="font-size:14px;">' + escapeHtml(s.prompt) + '</div>' +
-              '<div class="tathya-chips">' + renderTokensHtml(enc.dialect_tokens || []) + '</div>' +
-            '</div>' +
-            '<div class="tathya-pane">' +
-              '<div class="tathya-pane-head"><span>Standard Hindi (matched)</span><span>' + enc.standard_count + ' tokens</span></div>' +
-              '<div style="font-size:14px;">' + escapeHtml(s.standard_hindi) + '</div>' +
-              '<div class="tathya-chips">' + renderTokensHtml(enc.standard_tokens || []) + '</div>' +
-            '</div>' +
-          '</div>';
-      }
-
-      document.querySelectorAll('#tathya-sample-tabs .tathya-tab').forEach(function (tab) {
-        tab.addEventListener('click', function () {
-          activeSampleIdx = parseInt(tab.getAttribute('data-sample-idx'), 10) || 0;
-          document.querySelectorAll('#tathya-sample-tabs .tathya-tab').forEach(function (b) { b.classList.remove('is-active'); });
-          tab.classList.add('is-active');
-          renderBench();
-        });
-      });
-
-      document.querySelectorAll('#tathya-enc-tabs .tathya-tab').forEach(function (tab) {
-        tab.addEventListener('click', function () {
-          activeEnc = tab.getAttribute('data-enc') || 'o200k_base';
-          document.querySelectorAll('#tathya-enc-tabs .tathya-tab').forEach(function (b) { b.classList.remove('is-active'); });
-          tab.classList.add('is-active');
-          renderBench();
-        });
-      });
-
-      renderBench();
-
+    if (ven.id === 'tathya' && typeof window.TathyaTokenizer === 'object') {
       var tfIn = document.getElementById('tf-input');
       var tfOut = document.getElementById('tf-out');
       function updateTathya() {
-        var val = tfIn.value || '';
-        var bytes = typeof TextEncoder !== 'undefined' ? new TextEncoder().encode(val).length : val.length;
-        var graphemes = typeof Intl !== 'undefined' && Intl.Segmenter ? Array.from(new Intl.Segmenter('hi', { granularity: 'grapheme' }).segment(val)).length : Array.from(val).length;
-        tfOut.textContent = graphemes + ' graphemes · ' + bytes + ' UTF-8 bytes';
+        var enc = window.TathyaTokenizer.encode(tfIn.value || '');
+        tfOut.textContent = enc.tokenCount + ' tokens · ' + enc.utf8Bytes + ' UTF-8 bytes · ' + enc.byteFallbackCount + ' byte fallbacks';
       }
-      if (tfIn && tfOut) {
-        tfIn.addEventListener('input', updateTathya);
-        updateTathya();
-      }
+      tfIn.addEventListener('input', updateTathya);
+      updateTathya();
     }
 
     if (typeof csModal.showModal === 'function') csModal.showModal();

@@ -52,7 +52,7 @@
     </text>
 
     <text x="1072" y="10" text-anchor="end" class="font-mono" font-size="12" font-weight="500" fill="#5C5A53" letter-spacing="1.5">
-      CONTACT // 03
+      TRANSMISSION // 03
     </text>
     <line x1="0" y1="28" x2="1072" y2="28" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1" />
   </g>
@@ -61,17 +61,17 @@
   <g transform="translate(64, 120)">
     <!-- Kicker Eyebrow -->
     <text x="0" y="20" class="font-mono" font-size="13" font-weight="600" fill="#9C988D" letter-spacing="2.5">
-      CONTACT &amp; LINKS
+      DIRECT TRANSMISSION CHANNELS
     </text>
 
     <!-- Main Title -->
     <text x="0" y="80" class="font-display" font-size="52" fill="#F5EFE6" letter-spacing="-1">
-      Contact &amp; Links
+      Initiate Direct Transmission
     </text>
 
     <!-- Subtitle / Statement -->
     <text x="0" y="120" class="font-body" font-size="18" fill="#9C988D" font-weight="400">
-      Available for internships, Founder’s Office roles, and product collaborations.
+      Available for technical collaboration, venture evaluation, and research discussions.
     </text>
   </g>
 
@@ -107,7 +107,7 @@
   <g transform="translate(64, 565)">
     <line x1="0" y1="0" x2="1072" y2="0" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1" />
     <text x="0" y="24" class="font-mono" font-size="12" font-weight="600" fill="#A5BA28" letter-spacing="1.5">
-      DIRECT CONTACT · RISHIHOOD UNIVERSITY
+      DIRECT CHANNELS · NO TELEMETRY INTERMEDIARIES
     </text>
     <text x="1072" y="24" text-anchor="end" class="font-mono" font-size="12" fill="#5C5A53">
       B.Tech CS &amp; Data Science · Rishihood University

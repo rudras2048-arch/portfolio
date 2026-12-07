@@ -46,25 +46,25 @@ function renderHeadMeta(content, section = 'hero') {
     ogSectionUrl = `${domain}#competitions`;
   } else if (section === 'ventures') {
     ogImageName = 'og-ventures.png';
-    ogSectionTitle = `${escapeHtml(p.name)} — Projects & Prototypes`;
+    ogSectionTitle = `${escapeHtml(p.name)} — Ventures & Software Systems`;
     ogSectionUrl = `${domain}#ventures`;
   } else if (section === 'contact') {
     ogImageName = 'og-contact.png';
-    ogSectionTitle = `${escapeHtml(p.name)} — Contact & Links`;
+    ogSectionTitle = `${escapeHtml(p.name)} — Direct Transmission Channels`;
     ogSectionUrl = `${domain}#contact`;
   }
 
   const ogImageUrl = `${domain}assets/og/${ogImageName}`;
   const ogSvgUrl = `${domain}assets/og/${ogImageName.replace('.png', '.svg')}`;
-  const ogAlt = `${p.name} — ${section.toUpperCase()} Card`;
+  const ogAlt = `${p.name} — ${section.toUpperCase()} Card (Evidence, Not Noise)`;
 
   return `  <title>${title}</title>
   <meta name="description" content="${desc}">
   <meta name="author" content="${escapeHtml(p.name)}">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-  <meta name="theme-color" content="#fffdf0">
-  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#0C0C0E">
+  <meta name="color-scheme" content="dark">
 
   <!-- Canonical Link & AI Context Summary -->
   <link rel="canonical" href="${domain}">
