@@ -109,3 +109,19 @@ test('Content JSON: verified Krama/bunkr link, Flow State stack, Turn the Coat, 
   assert.ok(turnTheCoat, 'dcrust-turn-the-coat missing');
   assert.ok(turnTheCoat.title.includes('Turn the Coat'));
 });
+
+test('Tathya benchmarks: verified tiktoken o200k_base & cl100k_base controlled minimal pairs', () => {
+  const tathyaPath = path.resolve(__dirname, '../../data/tathya.json');
+  const bench = JSON.parse(fs.readFileSync(tathyaPath, 'utf8'));
+  assert.equal(bench.dataset, 'tathya-tiktoken-controlled-pairs');
+  assert.ok(Array.isArray(bench.samples) && bench.samples.length >= 4);
+  for (const s of bench.samples) {
+    assert.ok(s.encodings.o200k_base.dialect_tokens.length === s.encodings.o200k_base.dialect_count);
+    assert.ok(s.encodings.cl100k_base.standard_tokens.length === s.encodings.cl100k_base.standard_count);
+  }
+  const lado = bench.samples.find(s => s.id === 'haryanvi-lado');
+  assert.ok(lado.prompt.includes('फायदे') && lado.standard_hindi.includes('फायदे'), 'Haryanvi Lado pair must control lexical content words');
+  assert.equal(lado.encodings.o200k_base.ratio, 1.14);
+  const punjabi = bench.samples.find(s => s.id === 'punjabi-hospital');
+  assert.equal(punjabi.encodings.o200k_base.ratio, 1.73);
+});

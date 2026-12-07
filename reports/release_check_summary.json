@@ -1,22 +1,22 @@
 {
-  "timestamp": "2026-12-07T05:01:50.933Z",
-  "durationSeconds": 69.13,
+  "timestamp": "2026-12-07T05:17:51.367Z",
+  "durationSeconds": 68.46,
   "allPassed": true,
   "gates": [
     {
       "gate": "G-01",
       "name": "Static Build Engine",
       "target": "Clean npm run build generation into dist/",
-      "measured": "138.0 KB HTML, 29 assets",
+      "measured": "187.1 KB HTML, 29 assets",
       "passed": true,
       "data": {
         "gate": "G-01",
         "name": "Static Build Engine",
         "passed": true,
-        "durationMs": 8727,
-        "htmlSize": 141344,
+        "durationMs": 8932,
+        "htmlSize": 191570,
         "assetsCount": 29,
-        "stdout": "\n> rudra-sharma-portfolio@2.0.0 build\n> node scripts/build.js\n\n\u001b[36m============================================================\u001b[0m\n\u001b[36mPORTFOLIO BUILD & STATIC RECONCILIATION ENGINE\u001b[0m\n\u001b[36m============================================================\u001b[0m\nTarget: /Users/rudrasharma/Desktop/portfolio\\/portfolio\nMode:   Full Static Generation & Sync\n\nRendering components strictly from content/content.json:\n  ✔ Head metadata & canonical tags\n  ✔ Schema.org JSON-LD graph\n  ✔ Hero quick stats\n  ✔ Recruiter Mode executive drawer\n  ✔ About & trajectory sprint arc\n  ✔ Competitive field record (4-pillar proof layer)\n  ✔ Ventures & systems (expandable case studies)\n  ✔ Tathya LLM failure explorer (templates/demo/)\n  ✔ Direct contact transmission channels\n  ✔ Single-source JSON payload + shared domain engines\n\n--- Running Strict Architecture Validation Gates ---\n\u001b[32m✔ [GATE 1 PASSED]\u001b[0m Zero literal \"TBD\" strings rendered to visible DOM.\n\u001b[32m✔ [GATE 2 PASSED]\u001b[0m All \"Verified\" badges strictly gated on existing evidence_urls.\n\u001b[32m✔ [GATE 3 PASSED]\u001b[0m Valid Schema.org JSON-LD graph embedded.\n\u001b[32m✔ [GATE 4 PASSED]\u001b[0m Recruiter Mode toggle and executive drawer verified.\n\n--- Synchronizing Distribution and Root Artifacts ---\n  ✔ Extracted: dist/app.js (31,510 bytes)\n  ✔ Written: dist/index.html (140,943 bytes)\n  ✔ Synced:  index.html (140,943 bytes)\n  ✔ Synced:  index.v2.html (140,943 bytes)\n  ✔ Synced:  portfolio/index.html (140,943 bytes)\n  ✔ Synced:  content.json (root)\n  ✔ Synced:  404.html -> dist/404.html\n  ✔ Copied:  referenced assets -> dist/assets/ (28 files, raw unreferenced photos skipped)\n  ✔ Copied:  data/ -> dist/data/ (1 files)\n  ✔ Generated: dist/robots.txt (Sitemap -> https://rudras-portfolio.netlify.app/sitemap.xml)\n  ✔ Generated: dist/sitemap.xml (656 bytes)\n  ✔ Generated: dist/llms.txt (5631 bytes)\n  ✔ Generated: dist/assets/og/ (10 section OG cards SVG + PNG)\n\n\u001b[32m============================================================\u001b[0m\n\u001b[32mBUILD COMPLETE: 100% PRODUCTION READY\u001b[0m\n\u001b[32m============================================================\u001b[0m\n\n",
+        "stdout": "\n> rudra-sharma-portfolio@2.0.0 build\n> node scripts/build.js\n\n\u001b[36m============================================================\u001b[0m\n\u001b[36mPORTFOLIO BUILD & STATIC RECONCILIATION ENGINE\u001b[0m\n\u001b[36m============================================================\u001b[0m\nTarget: /Users/rudrasharma/Desktop/portfolio\\/portfolio\nMode:   Full Static Generation & Sync\n\nRendering components strictly from content/content.json:\n  ✔ Head metadata & canonical tags\n  ✔ Schema.org JSON-LD graph\n  ✔ Hero quick stats\n  ✔ Recruiter Mode executive drawer\n  ✔ About & trajectory sprint arc\n  ✔ Competitive field record (4-pillar proof layer)\n  ✔ Ventures & systems (expandable case studies)\n  ✔ Tathya LLM failure explorer (templates/demo/)\n  ✔ Direct contact transmission channels\n  ✔ Single-source JSON payload + shared domain engines\n\n--- Running Strict Architecture Validation Gates ---\n\u001b[32m✔ [GATE 1 PASSED]\u001b[0m Zero literal \"TBD\" strings rendered to visible DOM.\n\u001b[32m✔ [GATE 2 PASSED]\u001b[0m All \"Verified\" badges strictly gated on existing evidence_urls.\n\u001b[32m✔ [GATE 3 PASSED]\u001b[0m Valid Schema.org JSON-LD graph embedded.\n\u001b[32m✔ [GATE 4 PASSED]\u001b[0m Recruiter Mode toggle and executive drawer verified.\n\n--- Synchronizing Distribution and Root Artifacts ---\n  ✔ Extracted: dist/app.js (35,814 bytes)\n  ✔ Written: dist/index.html (189,053 bytes)\n  ✔ Synced:  index.html (189,053 bytes)\n  ✔ Synced:  index.v2.html (189,053 bytes)\n  ✔ Synced:  portfolio/index.html (189,053 bytes)\n  ✔ Synced:  content.json (root)\n  ✔ Synced:  404.html -> dist/404.html\n  ✔ Copied:  referenced assets -> dist/assets/ (28 files, raw unreferenced photos skipped)\n  ✔ Copied:  data/ -> dist/data/ (1 files)\n  ✔ Generated: dist/robots.txt (Sitemap -> https://rudras-portfolio.netlify.app/sitemap.xml)\n  ✔ Generated: dist/sitemap.xml (656 bytes)\n  ✔ Generated: dist/llms.txt (5475 bytes)\n  ✔ Generated: dist/assets/og/ (10 section OG cards SVG + PNG)\n\n\u001b[32m============================================================\u001b[0m\n\u001b[32mBUILD COMPLETE: 100% PRODUCTION READY\u001b[0m\n\u001b[32m============================================================\u001b[0m\n\n",
         "error": null
       }
     },
@@ -69,12 +69,12 @@
           "passesCount": 33
         },
         "perfMetrics": {
-          "ttfb": 3,
-          "domContentLoaded": 128,
-          "loadEvent": 195,
-          "firstContentfulPaintMs": 180,
+          "ttfb": 4,
+          "domContentLoaded": 147,
+          "loadEvent": 211,
+          "firstContentfulPaintMs": 196,
           "domNodes": 670,
-          "totalTransferBytes": 172019,
+          "totalTransferBytes": 176359,
           "largeResources": []
         },
         "perfIssues": [],
@@ -101,7 +101,7 @@
       "gate": "G-04",
       "name": "Link & Asset Integrity",
       "target": "100% local assets & external URLs valid (0 broken)",
-      "measured": "Local: 3/3 | Anchors: 4/4 | Ext: 11/12",
+      "measured": "Local: 3/3 | Anchors: 4/4 | Ext: 12/12",
       "passed": true,
       "data": {
         "gate": "G-04",
@@ -127,10 +127,10 @@
               "status": "PASS"
             },
             {
-              "reference": "app.js?v=e299bbf8",
+              "reference": "app.js?v=01b9ae80",
               "resolvedPath": "/Users/rudrasharma/Desktop/portfolio\\/portfolio/dist/app.js",
               "exists": true,
-              "sizeBytes": 32145,
+              "sizeBytes": 36485,
               "status": "PASS"
             }
           ]
@@ -168,9 +168,9 @@
         },
         "externalUrls": {
           "total": 12,
-          "passed": 11,
+          "passed": 12,
           "failed": 0,
-          "blocked": 1,
+          "blocked": 0,
           "items": [
             {
               "url": "https://rudras-portfolio.netlify.app/",
@@ -219,9 +219,9 @@
             },
             {
               "url": "https://www.linkedin.com/in/rudra-sharma-7bb78b410/",
-              "statusCode": 999,
-              "statusMessage": "<none>",
-              "status": "BLOCKED/AUTH"
+              "statusCode": 301,
+              "statusMessage": "Moved Permanently",
+              "status": "PASS"
             },
             {
               "url": "https://github.com/rudras2048-arch",
@@ -340,7 +340,7 @@
                 "tagName": "A",
                 "id": "",
                 "className": "header-cell header-status",
-                "text": "Ventures",
+                "text": "Projects",
                 "ariaLabel": null
               },
               {
@@ -403,7 +403,7 @@
                 "tagName": "A",
                 "id": "",
                 "className": "venture-card",
-                "text": "Krama{क्रम}\n\nChrome MV3 extens",
+                "text": "Bunkr\n\nChrome MV3 extension + ",
                 "ariaLabel": null
               }
             ]

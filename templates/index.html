@@ -2088,6 +2088,82 @@
       }
     }
 
+    .tathya-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .tathya-tab {
+      min-height: 36px;
+      padding: 6px 10px;
+      border: 1px solid var(--ink);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tathya-tab.is-active {
+      background: var(--red-fill);
+      border-color: var(--red-fill);
+      color: var(--paper);
+    }
+
+    .tathya-pair-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .tathya-pane {
+      border: 1px solid var(--ink);
+      padding: 10px;
+      background: var(--paper);
+    }
+
+    .tathya-pane-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .tathya-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 8px;
+    }
+
+    .tathya-chip {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      padding: 2px 6px;
+      border: 1px solid var(--ink);
+      font-size: 12px;
+      line-height: 1.3;
+      background: var(--paper);
+    }
+
+    .tathya-chip--id {
+      font-size: 10px;
+      opacity: 0.7;
+    }
+
+    @media (max-width: 760px) {
+      .tathya-pair-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation: none !important;
@@ -2127,9 +2203,9 @@
         <span class="bio-dot" aria-hidden="true"></span>
         <span>Bio</span>
       </div>
-      <p class="bio-text">Startup Generalist · Founder's Office · Product &amp; Research. Rishihood CS &amp; Data Science ('30) · Chief Vibe Officer @ 1ne-fleet.</p>
+      <p class="bio-text">Startup Generalist · Founder's Office · Rishihood CS &amp; DS ('30) · Creative &amp; Growth @ 1ne-fleet.</p>
     </div>
-    <a href="#ventures" class="header-cell header-status">Ventures</a>
+    <a href="#ventures" class="header-cell header-status">Projects</a>
     <a href="#experience" class="header-cell header-status">1ne-fleet</a>
     <button type="button" class="header-cell header-menu" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
       <span class="menu-glyph" aria-hidden="true">
@@ -2141,11 +2217,11 @@
   </header>
 
   <nav class="nav-drawer" id="navDrawer" aria-label="Section navigation" aria-hidden="true" inert>
-    <a href="#ventures">Ventures &amp; Initiatives</a>
+    <a href="#ventures">Projects &amp; Prototypes</a>
     <a href="#competitions">Competitions &amp; Results</a>
     <a href="#experience">Experience &amp; Skills</a>
-    <button type="button" class="nav-drawer-btn" data-open-recruiter="true">30s Recruiter Brief</button>
-    <button type="button" class="nav-drawer-btn" data-open-resume="true">View Updated Resume (Sheet)</button>
+    <button type="button" class="nav-drawer-btn" data-open-recruiter="true">30-Second Brief</button>
+    <button type="button" class="nav-drawer-btn" data-open-resume="true">View Résumé (Sheet)</button>
     <button type="button" class="nav-drawer-btn" id="cmd-palette-trigger">Command Palette (⌘K)</button>
     <a href="#contact">Contact</a>
     <a href="assets/rudra-sharma-resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
@@ -2167,7 +2243,7 @@
             <span>Founder's Office</span>
             <span>Product &amp; Research</span>
           </div>
-          <p class="hero-statement">First-year CS &amp; DS student (Rishihood '30) &amp; Chief Vibe Officer at 1ne-fleet. Two 1st-place finishes, Top 10 national (~700 teams), ships prototypes &amp; dialect LLM research.</p>
+          <p class="hero-statement">Builds working prototypes under tight deadlines, leads creative &amp; growth at 1ne-fleet, and studies how LLMs break on Indian dialects.</p>
 
           <div class="contact-row">
             <a href="mailto:rudra.s26042@csds.rishihood.edu.in" class="contact-item">
@@ -2283,10 +2359,10 @@
 
   <!-- {{INJECT_RESUME_MODAL}} -->
 
-  <!-- CASE STUDY / WORKBENCH MODAL -->
+  <!-- CASE STUDY / PROJECT MODAL -->
   <dialog id="cs-modal" class="paper-dialog" aria-labelledby="cs-modal-title">
     <div class="dialog-bar">
-      <span class="dialog-kicker" id="cs-modal-kicker">Case Dossier</span>
+      <span class="dialog-kicker" id="cs-modal-kicker">Case Study</span>
       <button type="button" class="dialog-close" id="cs-modal-close" aria-label="Close modal">✕</button>
     </div>
     <div class="dialog-body" id="cs-modal-body">
@@ -2297,7 +2373,7 @@
   <!-- EVIDENCE PHOTO LIGHTBOX -->
   <dialog id="fr-lightbox" class="paper-dialog" aria-labelledby="fr-lightbox-title">
     <div class="dialog-bar">
-      <span class="dialog-kicker" id="fr-lightbox-title">Field Evidence</span>
+      <span class="dialog-kicker" id="fr-lightbox-title">Competition Photo</span>
       <button type="button" class="dialog-close" id="fr-lightbox-close" aria-label="Close lightbox">✕</button>
     </div>
     <div class="dialog-body">
@@ -2315,15 +2391,15 @@
     <div class="dialog-body">
       <input type="text" id="cmd-palette-input" class="cmd-palette-input" placeholder="Jump to section, open 30s brief, or open links..." aria-label="Filter commands">
       <div class="cmd-palette-list" id="cmd-palette-list">
-        <button type="button" class="cmd-palette-item" data-cmd="recruiter"><span>Open 30s Recruiter Brief</span><span>Enter ↵</span></button>
-        <button type="button" class="cmd-palette-item" data-cmd="ventures"><span>Jump to Ventures &amp; Initiatives</span><span>#ventures</span></button>
+        <button type="button" class="cmd-palette-item" data-cmd="recruiter"><span>Open 30-Second Brief</span><span>Enter ↵</span></button>
+        <button type="button" class="cmd-palette-item" data-cmd="ventures"><span>Jump to Projects &amp; Prototypes</span><span>#ventures</span></button>
         <button type="button" class="cmd-palette-item" data-cmd="competitions"><span>Jump to Competitions &amp; Results</span><span>#competitions</span></button>
         <button type="button" class="cmd-palette-item" data-cmd="experience"><span>Jump to Experience &amp; Skills (1ne-fleet)</span><span>#experience</span></button>
-        <button type="button" class="cmd-palette-item" data-cmd="krama-calc"><span>Open Krama 75% Attendance Calculator</span><span>Tool</span></button>
-        <button type="button" class="cmd-palette-item" data-cmd="tathya-lab"><span>Open Tathya Dialect Tokenizer Lab</span><span>Research</span></button>
+        <button type="button" class="cmd-palette-item" data-cmd="krama-calc"><span>Open Bunkr 75% Attendance Calculator</span><span>Tool</span></button>
+        <button type="button" class="cmd-palette-item" data-cmd="tathya-lab"><span>Open Tathya tiktoken Dialect Lab</span><span>Research</span></button>
         <button type="button" class="cmd-palette-item" data-cmd="email"><span>Copy Email (rudra.s26042@csds.rishihood.edu.in)</span><span>Copy</span></button>
         <button type="button" class="cmd-palette-item" data-cmd="github"><span>Open GitHub (rudras2048-arch)</span><span>↗</span></button>
-        <button type="button" class="cmd-palette-item" data-cmd="resume-sheet"><span>View Updated 1-Page Resume Sheet</span><span>Sheet</span></button>
+        <button type="button" class="cmd-palette-item" data-cmd="resume-sheet"><span>View 1-Page Résumé Sheet</span><span>Sheet</span></button>
         <button type="button" class="cmd-palette-item" data-cmd="resume"><span>Open Resume PDF</span><span>↗</span></button>
       </div>
     </div>
@@ -2536,26 +2612,41 @@ window.__PORTFOLIO_CONTENT__ = (function() {
     var extraInteractive = '';
     if (ven.id === 'krama' && typeof window.KramaMath === 'object') {
       var res = window.KramaMath.analyzeAttendance(17, 25, 0.75);
-      extraInteractive = '<div class="calc-box"><h4>Live Attendance Recovery Calculator (KramaMath)</h4>' +
+      extraInteractive = '<div class="calc-box"><h4>Live Attendance Recovery Calculator (Bunkr)</h4>' +
         '<div class="calc-controls">' +
           '<div class="calc-field"><label for="kr-att">Attended</label><input id="kr-att" type="number" min="0" value="17" style="width:90px"></div>' +
           '<div class="calc-field"><label for="kr-tot">Total Held</label><input id="kr-tot" type="number" min="1" value="25" style="width:90px"></div>' +
         '</div>' +
         '<div class="calc-result" id="kr-out">Current: ' + res.percentageFormatted + ' — Need ' + res.recoveryNeeded + ' consecutive classes to hit 75%.</div></div>';
-    } else if (ven.id === 'tathya' && typeof window.TathyaTokenizer === 'object') {
-      extraInteractive = '<div class="calc-box" id="tathya-workbench"><h4>Live Hindi Dialect Token Fragmentation Explorer</h4>' +
-        '<p style="font-size:13px; margin-top:4px;">Inspect how standard-Hindi subword tokenization fragments Haryanvi, Punjabi, or Bhojpuri text.</p>' +
-        '<div class="calc-controls" style="flex-direction:column; align-items:stretch;">' +
-          '<div class="calc-field"><label for="tf-input">Sample Input</label><input id="tf-input" type="text" value="म्हारी सरकार की लाडो योजना के के फायदे सैं?" style="width:100%"></div>' +
+    } else if (ven.id === 'tathya') {
+      var benchEl = document.getElementById('tathya-benchmark-data');
+      var bench = {};
+      try { bench = benchEl ? JSON.parse(benchEl.textContent) : {}; } catch (e) {}
+      var samples = Array.isArray(bench.samples) ? bench.samples : [];
+      extraInteractive = '<div class="calc-box" id="tathya-workbench">' +
+        '<h4>Real tiktoken Benchmark: Matched Minimal Pairs (GPT-4o o200k_base &amp; GPT-4 cl100k_base)</h4>' +
+        '<p style="font-size:13px; margin-top:4px;">Pre-computed with OpenAI tiktoken across lexically matched pairs. Punjabi Gurmukhi splits 1.73x on GPT-4o; Devanagari dialects stay near 1.00x–1.14x in count while splitting dialect markers (म्हारी, सैं, खातिर, कवन) inside words.</p>' +
+        '<div class="tathya-tabs" id="tathya-sample-tabs">' +
+        samples.map(function (s, idx) {
+          return '<button type="button" class="tathya-tab' + (idx === 0 ? ' is-active' : '') + '" data-sample-idx="' + idx + '">' + escapeHtml(s.dialect.split(' ')[0]) + ' (' + escapeHtml(s.id.split('-')[1]) + ')</button>';
+        }).join('') +
+        '</div>' +
+        '<div class="tathya-tabs" id="tathya-enc-tabs">' +
+          '<button type="button" class="tathya-tab is-active" data-enc="o200k_base">GPT-4o (o200k_base)</button>' +
+          '<button type="button" class="tathya-tab" data-enc="cl100k_base">GPT-4 (cl100k_base)</button>' +
+        '</div>' +
+        '<div id="tathya-bench-view"></div>' +
+        '<div class="calc-controls" style="flex-direction:column; align-items:stretch; margin-top:14px;">' +
+          '<div class="calc-field"><label for="tf-input">Custom String Byte &amp; Grapheme Inspector (live browser check, not LLM BPE)</label><input id="tf-input" type="text" value="म्हारी सरकार की लाडो योजना के के फायदे सैं?" style="width:100%"></div>' +
         '</div>' +
         '<div class="calc-result" id="tf-out"></div></div>';
     }
 
     csBody.innerHTML =
-      '<h2 class="dialog-title" id="cs-modal-title">' + escapeHtml(ven.name) + '</h2>' +
+      '<h2 class="dialog-title" id="cs-modal-title">' + escapeHtml(ven.id === 'krama' ? 'Bunkr' : ven.name) + '</h2>' +
       '<p class="dialog-sub">' + escapeHtml(ven.status_detail || ven.badge) + '</p>' +
       '<div class="dialog-copy-block"><h4>Problem</h4><p>' + escapeHtml(ven.problem || '') + '</p></div>' +
-      '<div class="dialog-copy-block"><h4>Architecture &amp; Thesis</h4><p>' + escapeHtml(ven.thesis || '') + '</p></div>' +
+      '<div class="dialog-copy-block"><h4>Architecture &amp; Notes</h4><p>' + escapeHtml(ven.thesis || '') + '</p></div>' +
       (ven.repo_url ? '<div class="dialog-proof-row"><a class="fr-inspect-btn" href="' + escapeHtml(ven.repo_url) + '" target="_blank" rel="noopener">Open Repository ↗</a></div>' : '') +
       extraInteractive;
 
@@ -2576,15 +2667,74 @@ window.__PORTFOLIO_CONTENT__ = (function() {
       totEl.addEventListener('input', updateKrama);
     }
 
-    if (ven.id === 'tathya' && typeof window.TathyaTokenizer === 'object') {
+    if (ven.id === 'tathya') {
+      var benchEl2 = document.getElementById('tathya-benchmark-data');
+      var bench2 = {};
+      try { bench2 = benchEl2 ? JSON.parse(benchEl2.textContent) : {}; } catch (e) {}
+      var samples2 = Array.isArray(bench2.samples) ? bench2.samples : [];
+      var activeSampleIdx = 0;
+      var activeEnc = 'o200k_base';
+      var viewEl = document.getElementById('tathya-bench-view');
+
+      function renderTokensHtml(tokens) {
+        return tokens.map(function (t) {
+          return '<span class="tathya-chip"><span>' + escapeHtml(t.text) + '</span><span class="tathya-chip--id">#' + t.id + '</span></span>';
+        }).join('');
+      }
+
+      function renderBench() {
+        if (!viewEl || !samples2[activeSampleIdx]) return;
+        var s = samples2[activeSampleIdx];
+        var enc = s.encodings && s.encodings[activeEnc];
+        if (!enc) return;
+        viewEl.innerHTML =
+          '<p style="font-size:12px; margin-top:10px;"><strong>Match Note:</strong> ' + escapeHtml(s.controlled_note) + ' · <strong>Ratio: ' + enc.ratio.toFixed(2) + 'x</strong> (' + enc.dialect_count + ' vs ' + enc.standard_count + ' tokens)</p>' +
+          '<div class="tathya-pair-grid">' +
+            '<div class="tathya-pane">' +
+              '<div class="tathya-pane-head"><span>' + escapeHtml(s.dialect) + '</span><span>' + enc.dialect_count + ' tokens</span></div>' +
+              '<div style="font-size:14px;">' + escapeHtml(s.prompt) + '</div>' +
+              '<div class="tathya-chips">' + renderTokensHtml(enc.dialect_tokens || []) + '</div>' +
+            '</div>' +
+            '<div class="tathya-pane">' +
+              '<div class="tathya-pane-head"><span>Standard Hindi (matched)</span><span>' + enc.standard_count + ' tokens</span></div>' +
+              '<div style="font-size:14px;">' + escapeHtml(s.standard_hindi) + '</div>' +
+              '<div class="tathya-chips">' + renderTokensHtml(enc.standard_tokens || []) + '</div>' +
+            '</div>' +
+          '</div>';
+      }
+
+      document.querySelectorAll('#tathya-sample-tabs .tathya-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activeSampleIdx = parseInt(tab.getAttribute('data-sample-idx'), 10) || 0;
+          document.querySelectorAll('#tathya-sample-tabs .tathya-tab').forEach(function (b) { b.classList.remove('is-active'); });
+          tab.classList.add('is-active');
+          renderBench();
+        });
+      });
+
+      document.querySelectorAll('#tathya-enc-tabs .tathya-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activeEnc = tab.getAttribute('data-enc') || 'o200k_base';
+          document.querySelectorAll('#tathya-enc-tabs .tathya-tab').forEach(function (b) { b.classList.remove('is-active'); });
+          tab.classList.add('is-active');
+          renderBench();
+        });
+      });
+
+      renderBench();
+
       var tfIn = document.getElementById('tf-input');
       var tfOut = document.getElementById('tf-out');
       function updateTathya() {
-        var enc = window.TathyaTokenizer.encode(tfIn.value || '');
-        tfOut.textContent = enc.tokenCount + ' tokens · ' + enc.utf8Bytes + ' UTF-8 bytes · ' + enc.byteFallbackCount + ' byte fallbacks';
+        var val = tfIn.value || '';
+        var bytes = typeof TextEncoder !== 'undefined' ? new TextEncoder().encode(val).length : val.length;
+        var graphemes = typeof Intl !== 'undefined' && Intl.Segmenter ? Array.from(new Intl.Segmenter('hi', { granularity: 'grapheme' }).segment(val)).length : Array.from(val).length;
+        tfOut.textContent = graphemes + ' graphemes · ' + bytes + ' UTF-8 bytes';
       }
-      tfIn.addEventListener('input', updateTathya);
-      updateTathya();
+      if (tfIn && tfOut) {
+        tfIn.addEventListener('input', updateTathya);
+        updateTathya();
+      }
     }
 
     if (typeof csModal.showModal === 'function') csModal.showModal();

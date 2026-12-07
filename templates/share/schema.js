@@ -131,13 +131,13 @@ function buildSchemaGraph(content) {
     })
   };
 
-  // 4. ItemList for Software Ventures & Systems
+  // 4. ItemList for Projects & Prototypes
   const vens = Array.isArray(content.ventures) ? content.ventures : [];
   const ventureListNode = {
     "@type": "ItemList",
     "@id": `${domain}#ventures`,
-    "name": "Ventures & Software Systems",
-    "description": `Software products, simulation engines, and AI research ventures initiated and engineered by ${p.name}.`,
+    "name": "Projects & Prototypes",
+    "description": `Software projects, research prototypes, and tools built by ${p.name}.`,
     "numberOfItems": vens.length,
     "itemListElement": vens.map((ven, idx) => {
       const isResearch = (ven.category && ven.category.includes('RESEARCH')) || ven.status === 'idea';

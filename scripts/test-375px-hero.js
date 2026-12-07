@@ -82,7 +82,7 @@ async function testMobileHero() {
 
         const sectionOrder = Array.from(document.querySelectorAll('section[id], footer[id]'))
           .map(s => s.id)
-          .filter(id => ['hero', 'ventures', 'competitions', 'contact'].includes(id));
+          .filter(id => ['hero', 'ventures', 'competitions', 'experience', 'contact'].includes(id));
 
         const overflowPx = Math.max(
           0,
@@ -160,7 +160,7 @@ async function testMobileHero() {
     await client.close();
     await server.stop();
 
-    const venturesFirst = heroAudit.sectionOrder.join('>') === 'hero>ventures>competitions>contact';
+    const venturesFirst = heroAudit.sectionOrder.join('>') === 'hero>ventures>competitions>experience>contact';
     const hasVenturesCta = heroAudit.ctas.some(c => c.href === '#ventures');
     const passed = !heroAudit.headline.clipped &&
                    !heroAudit.headline.staggerClipped &&

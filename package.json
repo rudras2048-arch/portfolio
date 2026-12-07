@@ -10,5 +10,9 @@
     "release-check": "node scripts/gates/release-check.js"
   },
   "author": "Rudra Sharma",
-  "license": "ISC"
+  "license": "ISC",
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "js-tiktoken": "^1.0.21"
+  }
 }

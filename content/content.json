@@ -64,16 +64,16 @@
     "kicker": "Startup Generalist | Founder's Office | Product & Research · Rishihood '30",
     "headline_first": "Rudra",
     "headline_last": "Sharma",
-    "terminal_prompt": "~/whoami $",
+    "terminal_prompt": "$ rudra",
     "typewriter_phrases": [
       "chief vibe officer (creative & marketing lead) at 1ne-fleet",
       "researching how llms fail on punjabi, haryanvi & bhojpuri",
       "1st place cash rush winner at ashoka university",
       "top 10 national finalist at iim amritsar (~700 teams)",
       "1st place winner at builders' bootcamp demo day",
-      "working on stratum, flow state and krama"
+      "working on stratum, flow state and bunkr"
     ],
-    "statement": "First-year CS & Data Science student (Rishihood '30) who executes under tight constraints: builds prototypes, leads creative & marketing at 1ne-fleet, researches how LLMs fail on Indian dialects, and pitches live.",
+    "statement": "Builds prototypes under tight deadlines, leads creative & growth at 1ne-fleet, and studies how LLMs break on Indian dialects.",
     "portrait": {
       "path": "assets/rudra-pitch-portrait.jpg",
       "alt": "Rudra Sharma pitching venture strategy",
@@ -93,7 +93,7 @@
         "value": "TOP 10",
         "count": null,
         "label": "National Finalist",
-        "description": "IIM Amritsar · 700+ registrations",
+        "description": "IIM Amritsar · ~700 teams",
         "verified": true
       },
       {
@@ -108,8 +108,8 @@
         "id": "projects",
         "value": "04",
         "count": 4,
-        "label": "Ventures",
-        "description": "Tathya, Stratum, Flow State, Krama",
+        "label": "Projects",
+        "description": "Tathya, Stratum, Flow State, Bunkr",
         "verified": true
       }
     ]
@@ -225,7 +225,7 @@
       "trophy_pill": "<span aria-hidden=\"true\">⚡</span> Top 10 National Finalist",
       "tags": [
         "Top 10 Nationally",
-        "~700 Team Registrations",
+        "~700 Teams",
         "Team Lead · \"Team Big 4\"",
         "First-year undergrad team"
       ],
@@ -698,11 +698,11 @@
     {
       "id": "tathya",
       "name": "Tathya (तथ्य)",
-      "category": "VENTURE // EARLY RESEARCH",
+      "category": "RESEARCH // EARLY EVALS",
       "badge": "RESEARCH PHASE",
       "status": "idea",
-      "status_detail": "Early research · eval set in progress",
-      "thesis": "Building an evaluation set to measure LLM errors on non-standard Indian dialects (Punjabi, Haryanvi, Bhojpuri), plus a verification layer for civic-scheme answers. Live tokenizer demo shows a Haryanvi sentence splitting into 1.39x more tokens than its Hindi equivalent.",
+      "status_detail": "Early research · tiktoken o200k & cl100k matched pairs",
+      "thesis": "Evaluation set and verification layer measuring how LLMs handle Punjabi, Haryanvi, and Bhojpuri civic queries, benchmarked with GPT-4o (o200k_base) and GPT-4 (cl100k_base) on matched sentence pairs (Gurmukhi Punjabi hits 1.73x; Devanagari dialect markers fragment within stems).",
       "problem": "LLMs perform poorly on regional dialects due to token fragmentation.",
       "features": [
         "Dialect token fragmentation analysis",
@@ -833,12 +833,12 @@
     },
     {
       "id": "krama",
-      "name": "Krama (क्रम)",
-      "category": "SYSTEM UTILITY // ACADEMIC OS",
+      "name": "Bunkr",
+      "category": "BROWSER EXTENSION // ACADEMIC",
       "badge": "STUDENT UTILITY",
       "status": "building",
-      "status_detail": "Student utility · Chrome MV3 extension + Node/Express overlay (bunkr)",
-      "thesis": "Chrome extension (published as bunkr) + userscript for the university LMS that tells students exactly how many classes they need to stay above the 75% eligibility cutoff. Runs fully on-device, no backend, paired with a Node/Express schedule overlay.",
+      "status_detail": "Student utility · Chrome MV3 extension + Node/Express overlay",
+      "thesis": "Chrome extension + userscript for the university LMS tracking exact classes needed to hold the 75% attendance cutoff. Runs fully on-device, no backend, paired with a Node/Express schedule overlay.",
       "problem": "Mandatory attendance cutoffs (75%) trigger sudden academic disqualifications without proactive recovery visibility.",
       "features": [
         "JavaScript Chrome MV3 extension & userscript with Node/Express local tooling",
@@ -847,11 +847,11 @@
       ],
       "terminal_preview": {
         "filename": "bunkr-engine.js",
-        "command": "krama analyze --threshold 75%",
+        "command": "bunkr analyze --threshold 75%",
         "lines": [
           {
             "type": "comment",
-            "text": "$ krama analyze --threshold 75%"
+            "text": "$ bunkr analyze --threshold 75%"
           },
           {
             "type": "status",
@@ -868,11 +868,11 @@
       "proof_asset": {
         "status": "unlinked",
         "url": "assets/krama-preview.jpg",
-        "alt": "Krama schedule optimization preview"
+        "alt": "Bunkr attendance recovery extension preview"
       },
       "repo_url": "https://github.com/rudras2048-arch/bunkr",
       "action_cta": {
-        "label": "Inquire About Krama",
+        "label": "View Bunkr",
         "target": "#contact"
       },
       "evidence_url": "assets/krama-preview.jpg"

@@ -78,10 +78,10 @@
 
     var ogMap = {
       hero: { image: 'og-hero.png', titleSuffix: 'Builder · Rishihood \'30', hash: '' },
-      about: { image: 'og-hero.png', titleSuffix: 'Trajectory & Journey', hash: '#about' },
-      competitions: { image: 'og-competitions.png', titleSuffix: 'Verified Competitions & Podiums', hash: '#competitions' },
-      ventures: { image: 'og-ventures.png', titleSuffix: 'Ventures & Systems', hash: '#ventures' },
-      contact: { image: 'og-contact.png', titleSuffix: 'Direct Transmission Channels', hash: '#contact' }
+      experience: { image: 'og-hero.png', titleSuffix: '1ne-fleet & Skills', hash: '#experience' },
+      competitions: { image: 'og-competitions.png', titleSuffix: 'Competitions & Results', hash: '#competitions' },
+      ventures: { image: 'og-ventures.png', titleSuffix: 'Projects & Prototypes', hash: '#ventures' },
+      contact: { image: 'og-contact.png', titleSuffix: 'Contact & Links', hash: '#contact' }
     };
 
     var target = ogMap[section] || ogMap.hero;

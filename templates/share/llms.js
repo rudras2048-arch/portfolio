@@ -56,7 +56,7 @@ function generateLlmsTxt(content) {
     '## Key Metrics',
     ...(h.stats || []).map(s => `- **${s.value} ${s.label}**: ${s.description}`),
     '',
-    '## Competitive Field Record',
+    '## Competitions & Results',
     ...comps.map(c => {
       const role = c.team && (c.team.rudra_role || c.team.role);
       const outcome = c.story && (c.story.result || c.story.execution);
@@ -69,7 +69,7 @@ function generateLlmsTxt(content) {
       return summary.join('\n');
     }),
     '',
-    '## Ventures & Software Systems',
+    '## Projects & Prototypes',
     ...vens.map(v => {
       const summary = [
         `### ${v.name} (${v.category} · ${v.badge})`,

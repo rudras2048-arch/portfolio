@@ -57,6 +57,13 @@
           "display": "block"
         },
         {
+          "selector": "#experience",
+          "found": true,
+          "opacity": "1",
+          "visibility": "visible",
+          "display": "grid"
+        },
+        {
           "selector": "#contact",
           "found": true,
           "opacity": "1",
@@ -72,8 +79,8 @@
   "c4_slow3g": {
     "passed": true,
     "clsAndMetrics": {
-      "fcpMs": 1648,
-      "domContentLoadedMs": 8345,
+      "fcpMs": 1664,
+      "domContentLoadedMs": 10180,
       "clsScore": 0,
       "shiftCount": 0,
       "v4OrderOk": true,
@@ -81,6 +88,7 @@
         "hero",
         "ventures",
         "competitions",
+        "experience",
         "contact"
       ],
       "structuralIntegrity": true
