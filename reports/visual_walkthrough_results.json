@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-26T18:14:23.957Z",
+  "timestamp": "2026-12-07T04:57:24.366Z",
   "viewports": {
     "320px": {
       "name": "Ultra-Narrow Mobile (320x568)",
@@ -8,48 +8,11 @@
       "metrics": {
         "innerWidth": 320,
         "scrollWidth": 320,
-        "bodyScrollWidth": 320,
+        "bodyScrollWidth": 290,
         "hasOverflow": false,
         "overflowPx": 0,
-        "overflowingElementsCount": 4,
-        "topOverflowing": [
-          {
-            "tag": "div",
-            "id": "glow",
-            "className": null,
-            "width": 580,
-            "right": 450,
-            "overflowPx": 130,
-            "snippet": ""
-          },
-          {
-            "tag": "span",
-            "id": "typedOutput",
-            "className": "typed-output",
-            "width": 494.8,
-            "right": 601.8,
-            "overflowPx": 281.8,
-            "snippet": "researching how llms fail on punjabi, ha"
-          },
-          {
-            "tag": "span",
-            "id": null,
-            "className": "typed-cursor",
-            "width": 8,
-            "right": 615.8,
-            "overflowPx": 295.8,
-            "snippet": ""
-          },
-          {
-            "tag": "span",
-            "id": null,
-            "className": "cm",
-            "width": 352.5,
-            "right": 396.5,
-            "overflowPx": 76.5,
-            "snippet": "$ tathya eval --lang haryanvi --set gov-"
-          }
-        ]
+        "overflowingElementsCount": 0,
+        "topOverflowing": []
       },
       "screenshot": "viewport-320px.png",
       "passed": true
@@ -61,7 +24,7 @@
       "metrics": {
         "innerWidth": 768,
         "scrollWidth": 768,
-        "bodyScrollWidth": 768,
+        "bodyScrollWidth": 738,
         "hasOverflow": false,
         "overflowPx": 0,
         "overflowingElementsCount": 0,
@@ -77,7 +40,7 @@
       "metrics": {
         "innerWidth": 1440,
         "scrollWidth": 1440,
-        "bodyScrollWidth": 1440,
+        "bodyScrollWidth": 1410,
         "hasOverflow": false,
         "overflowPx": 0,
         "overflowingElementsCount": 0,
@@ -95,71 +58,71 @@
         {
           "tagName": "A",
           "id": "",
-          "className": "skip-link",
-          "text": "SKIP TO MAIN CONTENT",
+          "className": "header-cell header-status",
+          "text": "Student",
           "ariaLabel": null
         },
         {
           "tagName": "A",
           "id": "",
-          "className": "nav-brand",
-          "text": "RUDRA SHARMA",
-          "ariaLabel": null
-        },
-        {
-          "tagName": "A",
-          "id": "",
-          "className": "",
-          "text": "00PROJECTS",
-          "ariaLabel": null
-        },
-        {
-          "tagName": "A",
-          "id": "",
-          "className": "",
-          "text": "01WINS",
-          "ariaLabel": null
-        },
-        {
-          "tagName": "A",
-          "id": "",
-          "className": "ab-nav-link",
-          "text": "02ABOUT",
-          "ariaLabel": null
-        },
-        {
-          "tagName": "A",
-          "id": "",
-          "className": "",
-          "text": "03CONTACT",
+          "className": "header-cell header-status",
+          "text": "Builder",
           "ariaLabel": null
         },
         {
           "tagName": "BUTTON",
-          "id": "rm-toggle",
-          "className": "rm-toggle-btn",
-          "text": "EXECUTIVE\nRECRUITER BRIEF\n30S ",
+          "id": "menuToggle",
+          "className": "header-cell header-menu",
+          "text": "",
+          "ariaLabel": "Toggle navigation menu"
+        },
+        {
+          "tagName": "A",
+          "id": "",
+          "className": "contact-item",
+          "text": "rudra.s26042@csds.rishihood.ed",
+          "ariaLabel": null
+        },
+        {
+          "tagName": "A",
+          "id": "",
+          "className": "contact-item",
+          "text": "github.com/rudras2048-arch",
+          "ariaLabel": null
+        },
+        {
+          "tagName": "A",
+          "id": "",
+          "className": "contact-item",
+          "text": "linkedin.com/in/rudra-sharma-7",
+          "ariaLabel": null
+        },
+        {
+          "tagName": "A",
+          "id": "",
+          "className": "contact-item",
+          "text": "Resume\nPDF",
+          "ariaLabel": null
+        },
+        {
+          "tagName": "A",
+          "id": "",
+          "className": "venture-card",
+          "text": "Krama{क्रम}\n\nOffline-first aca",
           "ariaLabel": null
         },
         {
           "tagName": "BUTTON",
-          "id": "cmd-palette-trigger",
-          "className": "cmd-trigger-btn",
-          "text": "⌘K",
-          "ariaLabel": "⌘K Open Command Palette"
-        },
-        {
-          "tagName": "A",
           "id": "",
-          "className": "nav-action-pill",
-          "text": "LINKEDIN ↗",
+          "className": "venture-card venture-trigger",
+          "text": "Flow State\n\nOffline focus desk",
           "ariaLabel": null
         },
         {
-          "tagName": "A",
+          "tagName": "BUTTON",
           "id": "",
-          "className": "btn-solid hero-btn-primary",
-          "text": "EXPLORE PROJECTS\n↓",
+          "className": "venture-card venture-trigger",
+          "text": "Tathya{तथ्य}\n\nResearch into ho",
           "ariaLabel": null
         }
       ]
@@ -191,13 +154,13 @@
         "isOpen": true,
         "activeTag": "BUTTON",
         "activeId": "cs-modal-close",
-        "activeClass": "cs-modal__close"
+        "activeClass": "dialog-close"
       },
       "stateClosed": {
         "isOpen": false,
         "activeTag": "BUTTON",
         "activeId": "",
-        "activeClass": "cs-deepdive-btn fr-deepdive-btn fr-view-details-btn"
+        "activeClass": "arrow-square ledger-arrow fr-view-details-btn"
       },
       "screenshot": "cs-modal-open.png",
       "passed": true
@@ -221,11 +184,11 @@
       "stateOpen": {
         "isOpen": true,
         "activeId": "cmd-palette-input",
-        "commandCount": 12
+        "commandCount": 8
       },
       "stateClosed": {
         "isOpen": false,
-        "activeId": "cmd-palette-trigger"
+        "activeId": null
       },
       "screenshot": "cmd-palette-open.png",
       "passed": true

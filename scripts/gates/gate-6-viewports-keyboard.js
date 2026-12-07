@@ -288,15 +288,25 @@ async function runGate6ViewportsKeyboard(port = 8088) {
       passed: modalPassed
     });
 
-    // D. Field Record Lightbox (#fr-lightbox)
+    // D. Field Record Lightbox (#fr-lightbox) — ensure #cs-modal is open before focusing nested .fr-inspect-btn
     console.log('Testing Field Record Lightbox dialog (#fr-lightbox)...');
+    await client.evaluate(`
+      (() => {
+        const modal = document.getElementById('cs-modal');
+        if (modal && !modal.open) {
+          const opener = document.querySelector('.fr-view-details-btn[data-comp-id="cash-rush"]');
+          if (opener) opener.click();
+        }
+      })()
+    `);
+    await new Promise(r => setTimeout(r, 200));
     const hasLightboxTrigger = await client.evaluate(`
       (() => {
         const btn = document.querySelector('.fr-inspect-btn, .vn-artifact-btn');
         if (btn) {
           btn.scrollIntoView({ block: 'center' });
           btn.focus();
-          return true;
+          return document.activeElement === btn;
         }
         return false;
       })()
@@ -324,9 +334,10 @@ async function runGate6ViewportsKeyboard(port = 8088) {
       const lbShot = await client.captureScreenshot(lbShotPath);
       fs.writeFileSync(distLbShotPath, lbShot);
 
-      // Press Escape to close
+      // Press Escape to close lightbox (and close parent modal if still open)
       await client.pressKey('Escape', 'Escape', 27);
       await new Promise(r => setTimeout(r, 400));
+      await client.evaluate(`(() => { const m = document.getElementById('cs-modal'); if (m && m.open) m.close(); })()`);
 
       lbClosed = await client.evaluate(`
         (() => {

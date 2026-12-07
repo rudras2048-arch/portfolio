@@ -61,7 +61,7 @@
   <g transform="translate(64, 120)">
     <!-- Kicker Eyebrow -->
     <text x="0" y="20" class="font-mono" font-size="13" font-weight="600" fill="#9C988D" letter-spacing="2.5">
-      FIRST-YEAR B.TECH CS &amp; DATA SCIENCE · BUILDER · RISHIHOOD &apos;30
+      STARTUP GENERALIST | FOUNDER&apos;S OFFICE | PRODUCT &amp; RESEARCH
     </text>
 
     <!-- Main Title -->
@@ -71,7 +71,7 @@
 
     <!-- Subtitle / Statement -->
     <text x="0" y="120" class="font-body" font-size="18" fill="#9C988D" font-weight="400">
-      First-year CS &amp; Data Science undergraduate at Rishihood University (&apos;30). Builder of software tools, local utilities, and early venture prototypes, learning through live execution.
+      First-year CS &amp; Data Science student (Rishihood &apos;30) who executes under tight constraints: two 1st-place finishes, a Top 10 finish among ~700 national teams, and a product shipped in 7 days. Builds prototypes, researches how LLMs fail on Indian dialects, and pitches live.
     </text>
   </g>
 

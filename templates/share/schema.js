@@ -43,6 +43,11 @@ function buildSchemaGraph(content) {
     }
   };
 
+  const exps = Array.isArray(content.experience) ? content.experience : [];
+  const techSkills = (content.skills && Array.isArray(content.skills.technical)) ? content.skills.technical : [];
+  const bizSkills = (content.skills && Array.isArray(content.skills.business_creative)) ? content.skills.business_creative : [];
+  const allSkills = [...techSkills, ...bizSkills];
+
   // 2. Person Node
   const personNode = {
     "@type": "Person",
@@ -54,8 +59,19 @@ function buildSchemaGraph(content) {
     "description": p.bio_statement,
     "url": domain,
     "email": p.email && p.email !== 'TBD' ? `mailto:${p.email}` : undefined,
+    "telephone": p.phone && p.phone !== 'TBD' ? p.phone : undefined,
+    "homeLocation": p.location && p.location !== 'TBD' ? {
+      "@type": "Place",
+      "name": p.location
+    } : undefined,
     "image": portraitUrl,
     "sameAs": sameAs,
+    "worksFor": exps.length > 0 ? {
+      "@type": "Organization",
+      "name": exps[0].organization,
+      "url": exps[0].url
+    } : undefined,
+    "knowsAbout": allSkills.length > 0 ? allSkills : undefined,
     "alumniOf": p.institution && p.institution !== 'TBD' ? {
       "@type": "CollegeOrUniversity",
       "name": p.institution

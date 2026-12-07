@@ -102,13 +102,13 @@ function renderJsonLd(content) {
 
 function renderHeroStats(content) {
   const stats = content.hero.stats || [];
-  return `          <div class="hero-stats-row reveal">
-${stats.map(s => `            <div class="stat-card">
-              <span class="stat-num mono"${s.count !== null ? ` data-count="${s.count}"` : ''}>${escapeHtml(s.value)}</span>
-              <span class="stat-label">${escapeHtml(s.label)}</span>
-              <span class="stat-desc">${escapeHtml(s.description)}</span>
-            </div>`).join('\n')}
-          </div>`;
+  return `        <div class="stat-row">
+${stats.map(s => `          <div class="stat-box">
+            <span class="stat-stamp" aria-hidden="true"></span>
+            <div class="stat-num">${escapeHtml(s.value)}</div>
+            <div class="stat-caption">${escapeHtml(s.label).toUpperCase()}<br>(${escapeHtml(s.description).toUpperCase()})</div>
+          </div>`).join('\n')}
+        </div>`;
 }
 
 function renderRecruiterDrawer(content) {
@@ -132,7 +132,7 @@ function renderRecruiterDrawer(content) {
         </div>
         <h2 class="rm-header-title">${escapeHtml(content.hero.headline_first)} <span>${escapeHtml(content.hero.headline_last)}</span></h2>
         <p class="rm-header-desc">
-          First-Year B.Tech CS &amp; Data Science at Rishihood University (Class of 2030). Builder of software tools, local utilities, and early venture prototypes with documented collegiate wins.
+          ${escapeHtml(p.headline || "Startup Generalist | Founder's Office | Product & Research")} · ${escapeHtml(p.location || 'Sonipat, Haryana')} · ${escapeHtml(p.phone || '+91 6284835595')}. ${escapeHtml(p.bio_statement)}
         </p>
       </div>
       <div class="rm-header-actions">
@@ -222,6 +222,14 @@ function renderRecruiterDrawer(content) {
               Built 4 full campaign deliverables in 45 minutes: poster, video commercial, comedy skit, and live stage pitch for FMCG soap brand.
             </p>
           </div>
+          ${(content.experience || []).map(exp => `<div class="rm-proof-item">
+            <div class="rm-proof-top">
+              <span class="rm-proof-name">${escapeHtml(exp.organization)} · ${escapeHtml(exp.role)}</span>
+              <span class="rm-proof-badge">${escapeHtml(exp.period)}</span>
+            </div>
+            <div class="rm-proof-metrics"><a href="${escapeHtml(exp.url)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">${escapeHtml(exp.display_url || exp.url)} ↗</a></div>
+            <p class="rm-proof-desc">${escapeHtml(exp.summary)}</p>
+          </div>`).join('')}
         </div>
       </div>
 
@@ -229,7 +237,7 @@ function renderRecruiterDrawer(content) {
       <div class="rm-panel">
         <div class="rm-panel-head">
           <h3 class="rm-panel-title">
-            <span>Ventures &amp; Technical Systems</span>
+            <span>Ventures, Skills &amp; Education</span>
           </h3>
           <span class="rm-panel-count">${vens.length} Systems</span>
         </div>
@@ -240,7 +248,7 @@ function renderRecruiterDrawer(content) {
               <span class="rm-project-status">Research Phase</span>
             </div>
             <p class="rm-project-thesis">
-              Evaluation benchmark investigating LLM token fragmentation and failure modes on non-standard Indian dialects (Punjabi, Haryanvi, Bhojpuri) with verification layer for civic queries.
+              Evaluation set measuring LLM errors on Haryanvi, Punjabi &amp; Bhojpuri, plus a civic-scheme verification layer. Live tokenizer demo shows a Haryanvi sentence splitting into 1.39x more tokens than Hindi.
             </p>
           </div>
 
@@ -260,17 +268,29 @@ function renderRecruiterDrawer(content) {
               <span class="rm-project-status rm-status-building">Local Build</span>
             </div>
             <p class="rm-project-thesis">
-              Privacy-first desktop focus environment: zero-OAuth RFC 5545 calendar synchronization and 16-bit 44.1kHz procedural sine wave audio synthesis (0 MP3 files, zero telemetry).
+              Offline Python focus app with local RFC 5545 calendar synchronization and 16-bit 44.1kHz procedural sine wave audio synthesis (0 MP3 files, zero telemetry).
             </p>
           </div>
 
           <div class="rm-project-card">
             <div class="rm-project-top">
-              <span class="rm-project-name">Krama (क्रम)</span>
+              <span class="rm-project-name">Krama / Bunkr (क्रम)</span>
               <span class="rm-project-status rm-status-building">Student Utility</span>
             </div>
             <p class="rm-project-thesis">
-              Offline-first academic schedule overlay and 75% attendance recovery calculus Chrome MV3 extension &amp; Node/Express utility (bunkr) using local browser storage.
+              Chrome MV3 extension + userscript for campus LMS showing exact classes needed to hold the 75% cutoff. Runs fully on-device, zero backend, paired with a Node/Express overlay.
+            </p>
+          </div>
+
+          <div class="rm-project-card">
+            <div class="rm-project-top">
+              <span class="rm-project-name">Skills &amp; Education</span>
+              <span class="rm-project-status">${escapeHtml(p.education_span || '2026 - 2030')}</span>
+            </div>
+            <p class="rm-project-thesis">
+              <strong>Technical:</strong> ${escapeHtml(((content.skills && content.skills.technical) || []).join(', '))}<br>
+              <strong>Business &amp; creative:</strong> ${escapeHtml(((content.skills && content.skills.business_creative) || []).join(', '))}<br>
+              <strong>Education:</strong> ${escapeHtml(p.institution || 'Rishihood University, Sonipat')} — ${escapeHtml(p.degree || 'B.Tech, Computer Science & Data Science')}
             </p>
           </div>
         </div>
@@ -280,9 +300,13 @@ function renderRecruiterDrawer(content) {
     <!-- Action Bar / Direct Outreach -->
     <div class="rm-footer-bar">
       <div class="rm-footer-cta-group">
-        <a href="${escapeHtml(p.resume_url)}" class="rm-btn-primary" target="_blank" rel="noopener noreferrer" download="rudra-sharma-resume.pdf" id="rm-resume-link">
+        <button type="button" class="rm-btn-primary" data-open-resume="true" aria-haspopup="dialog" id="rm-view-sheet-btn">
+          <span>📄</span>
+          <span>View Full Résumé Sheet</span>
+        </button>
+        <a href="${escapeHtml(p.resume_url)}" class="rm-btn-secondary" target="_blank" rel="noopener noreferrer" download="rudra-sharma-resume.pdf" id="rm-resume-link">
           <span>↓</span>
-          <span>Download Résumé (PDF)</span>
+          <span>Download PDF</span>
         </a>
         <button type="button" class="rm-btn-secondary" id="rm-copy-email-btn" aria-label="Copy Rudra's email address">
           <span>✉</span>
@@ -290,7 +314,7 @@ function renderRecruiterDrawer(content) {
         </button>
         <a href="${escapeHtml(p.linkedin)}" class="rm-btn-secondary" target="_blank" rel="noopener noreferrer" id="rm-linkedin-link">
           <span>↗</span>
-          <span>LinkedIn Network</span>
+          <span>LinkedIn</span>
         </a>
       </div>
       <div class="rm-footer-note">
@@ -408,680 +432,441 @@ const COMP_DEMONSTRATES = {
   'dcrust-brand-pitch': 'High-speed creative execution, brand positioning, and live stage delivery.'
 };
 
+const COMP_VENUES = {
+  'cash-rush': 'Sonipat, Haryana',
+  'cinesell': 'Amritsar, Punjab',
+  'builders-bootcamp': 'Sonipat, Haryana',
+  'dcrust-brand-pitch': 'Murthal, Haryana',
+  'venture-varsity': 'Ashoka University · Sonipat',
+  'dcrust-business-pitching': 'DCRUST Murthal · Sonipat',
+  'dcrust-turn-the-coat': 'DCRUST Murthal · Sonipat'
+};
+
+const COMP_DISCIPLINES = {
+  'cash-rush': {
+    label: 'Strategy',
+    svg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.5 3a4.5 4.5 0 0 0-4.3 5.8A4 4 0 0 0 3 12.5a4 4 0 0 0 2.5 3.7A3.5 3.5 0 0 0 9 20h2V3H9.5zm5 0H13v17h2a3.5 3.5 0 0 0 3.5-3.8A4 4 0 0 0 21 12.5a4 4 0 0 0-2.2-3.7A4.5 4.5 0 0 0 14.5 3z" /></svg>'
+  },
+  'cinesell': {
+    label: 'Execution',
+    svg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="13,2 4,14 11,14 10,22 20,10 13,10" /></svg>'
+  },
+  'builders-bootcamp': {
+    label: 'Teamwork',
+    svg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7" r="3" /><circle cx="6" cy="9" r="2.2" /><circle cx="18" cy="9" r="2.2" /><path d="M7 18c0-2.5 2.2-4 5-4s5 1.5 5 4v1H7v-1zm-5 1v-1c0-1.8 1.5-3 3.5-3 .6 0 1.2.1 1.7.3A5.2 5.2 0 0 0 5.5 19H2zm16.5-3.7c.5-.2 1.1-.3 1.7-.3 2 0 3.5 1.2 3.5 3v1h-3.5a5.2 5.2 0 0 0-1.7-3.7z" /></svg>'
+  },
+  'venture-varsity': {
+    label: 'Venture',
+    svg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm3.9 6.1-2.2 5.6-5.6 2.2 2.2-5.6 5.6-2.2z" /></svg>'
+  }
+};
+
+const DEFAULT_PITCH_DISCIPLINE = {
+  label: 'Pitching',
+  svg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm7.2 10.5h1.6v-1.6h-1.6v1.6zm.8-8.2c-1.5 0-2.6 1-2.6 2.4h1.5c0-.6.4-1 1.1-1 .6 0 1 .4 1 .9 0 .5-.3.8-.9 1.2-.8.5-1.1 1-1.1 1.9v.4h1.5v-.3c0-.5.2-.8.9-1.2.8-.5 1.3-1.1 1.3-2.1 0-1.3-1.1-2.2-2.7-2.2z" /></svg>'
+};
+
+const COMP_BADGE_MAP = {
+  'cash-rush': 'CASH RUSH',
+  'cinesell': 'CINE-SELL',
+  'builders-bootcamp': "BUILDERS' BOOTCAMP",
+  'dcrust-brand-pitch': 'ADVERTISING & BRAND PITCH'
+};
+
 function renderCompetitions(content) {
   const comps = content.competitions || [];
-  const primaryComps = comps.filter(c => c.category !== 'participation');
-  const participationComps = comps.filter(c => c.category === 'participation');
 
-  function renderCompCard(comp) {
-    const hasEvidence = Boolean(comp.evidence_url && comp.evidence_url !== 'TBD');
-    const validMembers = (comp.team && Array.isArray(comp.team.members) ? comp.team.members : [])
-      .filter(m => m && m !== 'TBD');
-
-    const trophyPill = comp.trophy_pill || comp.placement;
-    const outcomeHeadline = COMP_OUTCOME_HEADLINES[comp.id] || comp.placement;
-    const contributionLine = COMP_CONTRIBUTIONS[comp.id] || (comp.story && comp.story.result) || '';
-    const demonstratesLine = COMP_DEMONSTRATES[comp.id] || '';
-    const rudraRole = (comp.team && (comp.team.rudra_role || comp.team.role)) || 'Lead';
-    const squadLabel = comp.team && comp.team.squad_name && comp.team.squad_name !== 'TBD' ? comp.team.squad_name : 'Squad';
-    const squadNoteHtml = validMembers.length > 1
-      ? `<span class="fr-squad-note">${escapeHtml(squadLabel)}: ${escapeHtml(validMembers.join(', '))}</span>`
+  const rowsHtml = comps.map(comp => {
+    const badgeLabel = COMP_BADGE_MAP[comp.id] || '';
+    const disc = COMP_DISCIPLINES[comp.id] || DEFAULT_PITCH_DISCIPLINE;
+    const stageText = comp.category === 'participation'
+      ? comp.title.replace(/\s*\(Field Pivot Run\)|\s*\(Impromptu Debate\)/g, m => (m.includes('Impromptu') ? ' Impromptu Debate' : ''))
+      : `${comp.host} ${comp.event}`;
+    const venueText = COMP_VENUES[comp.id] || comp.host;
+    const cashMetricsLine = comp.id === 'cash-rush' && comp.financials
+      ? `<div class="ledger-metrics-line">₹${comp.financials.starting_capital_inr} → ₹${comp.financials.ending_fund_inr.toLocaleString('en-IN')} (${escapeHtml(comp.financials.multiplier)} in ${comp.financials.time_window_minutes}m) · Funnel ₹1,050 · Caricatures ₹800 · Quiz ₹550</div>`
       : '';
 
-    // Compact 3-cell telemetry chips
-    let telemetryChips = '';
-    if (comp.id === 'cash-rush') {
-      telemetryChips = `
-            <div class="telemetry-cell fr-telemetry-chip">
-              <span class="telemetry-lbl fr-telemetry-lbl">Seed → Final</span>
-              <span class="telemetry-val fr-telemetry-val">₹300 → ₹2,655</span>
-            </div>
-            <div class="telemetry-cell fr-telemetry-chip">
-              <span class="telemetry-lbl fr-telemetry-lbl">Growth Run</span>
-              <span class="telemetry-val fr-telemetry-val accent">8.85x (120m)</span>
-            </div>
-            <div class="telemetry-cell fr-telemetry-chip">
-              <span class="telemetry-lbl fr-telemetry-lbl">Total Costs</span>
-              <span class="telemetry-val fr-telemetry-val">₹45</span>
-            </div>`;
-    } else if (comp.id === 'cinesell') {
-      telemetryChips = `
-            <div class="telemetry-cell fr-telemetry-chip">
-              <span class="telemetry-lbl fr-telemetry-lbl">National Rank</span>
-              <span class="telemetry-val fr-telemetry-val accent">Top 10 / ~700</span>
-            </div>
-            <div class="telemetry-cell fr-telemetry-chip">
-              <span class="telemetry-lbl fr-telemetry-lbl">Role</span>
-              <span class="telemetry-val fr-telemetry-val">Team Lead</span>
-            </div>
-            <div class="telemetry-cell fr-telemetry-chip">
-              <span class="telemetry-lbl fr-telemetry-lbl">Field</span>
-              <span class="telemetry-val fr-telemetry-val">MBA &amp; UG Cohorts</span>
-            </div>`;
-    } else if (comp.id === 'builders-bootcamp') {
-      telemetryChips = `
-            <div class="telemetry-cell fr-telemetry-chip">
-              <span class="telemetry-lbl fr-telemetry-lbl">Placement</span>
-              <span class="telemetry-val fr-telemetry-val accent">#1 Overall</span>
-            </div>
-            <div class="telemetry-cell fr-telemetry-chip">
-              <span class="telemetry-lbl fr-telemetry-lbl">Timeline</span>
-              <span class="telemetry-val fr-telemetry-val">7 Days</span>
-            </div>
-            <div class="telemetry-cell fr-telemetry-chip">
-              <span class="telemetry-lbl fr-telemetry-lbl">Shipped</span>
-              <span class="telemetry-val fr-telemetry-val">Web Prototype</span>
-            </div>`;
-    } else if (comp.id === 'dcrust-brand-pitch') {
-      telemetryChips = `
-            <div class="telemetry-cell fr-telemetry-chip">
-              <span class="telemetry-lbl fr-telemetry-lbl">Placement</span>
-              <span class="telemetry-val fr-telemetry-val accent">3rd Place</span>
-            </div>
-            <div class="telemetry-cell fr-telemetry-chip">
-              <span class="telemetry-lbl fr-telemetry-lbl">Cash Prize</span>
-              <span class="telemetry-val fr-telemetry-val">₹1,100</span>
-            </div>
-            <div class="telemetry-cell fr-telemetry-chip">
-              <span class="telemetry-lbl fr-telemetry-lbl">Prep Window</span>
-              <span class="telemetry-val fr-telemetry-val">45m · 4 Assets</span>
-            </div>`;
-    } else if (comp.id === 'venture-varsity') {
-      telemetryChips = `
-            <div class="telemetry-cell fr-telemetry-chip">
-              <span class="telemetry-lbl fr-telemetry-lbl">Starting Fund</span>
-              <span class="telemetry-val fr-telemetry-val">₹0 Seed</span>
-            </div>
-            <div class="telemetry-cell fr-telemetry-chip">
-              <span class="telemetry-lbl fr-telemetry-lbl">Field Pivot</span>
-              <span class="telemetry-val fr-telemetry-val accent">₹1,500 in 2 hrs</span>
-            </div>
-            <div class="telemetry-cell fr-telemetry-chip">
-              <span class="telemetry-lbl fr-telemetry-lbl">Outcome</span>
-              <span class="telemetry-val fr-telemetry-val">R1 Exit → Field Pivot</span>
-            </div>`;
-    } else if (comp.id === 'dcrust-business-pitching') {
-      telemetryChips = `
-            <div class="telemetry-cell fr-telemetry-chip">
-              <span class="telemetry-lbl fr-telemetry-lbl">Concept</span>
-              <span class="telemetry-val fr-telemetry-val">Iris Camera</span>
-            </div>
-            <div class="telemetry-cell fr-telemetry-chip">
-              <span class="telemetry-lbl fr-telemetry-lbl">Tagline</span>
-              <span class="telemetry-val fr-telemetry-val accent">Carry Less. Create More.</span>
-            </div>
-            <div class="telemetry-cell fr-telemetry-chip">
-              <span class="telemetry-lbl fr-telemetry-lbl">Status</span>
-              <span class="telemetry-val fr-telemetry-val">Participation</span>
-            </div>`;
-    } else if (comp.id === 'dcrust-turn-the-coat' || comp.id === 'dcrust-turn-the-court') {
-      telemetryChips = `
-            <div class="telemetry-cell fr-telemetry-chip">
-              <span class="telemetry-lbl fr-telemetry-lbl">Format</span>
-              <span class="telemetry-val fr-telemetry-val">Switch on Clap</span>
-            </div>
-            <div class="telemetry-cell fr-telemetry-chip">
-              <span class="telemetry-lbl fr-telemetry-lbl">Squad</span>
-              <span class="telemetry-val fr-telemetry-val">3 Members</span>
-            </div>
-            <div class="telemetry-cell fr-telemetry-chip">
-              <span class="telemetry-lbl fr-telemetry-lbl">Status</span>
-              <span class="telemetry-val fr-telemetry-val accent">Participation</span>
-            </div>`;
-    }
-
-    // Outcome-First compact treatment for participation entries
-    if (comp.category === 'participation') {
-      return `      <!-- COMPETITION CARD: ${escapeHtml(comp.title)} (${escapeHtml(comp.host)}) -->
-      <article class="case-card fr-card fr-compact-card reveal" data-category="${comp.category}" data-comp-id="${comp.id}" id="comp-${comp.id}">
-        <div class="fr-card-header">
-          <div class="beacon-row fr-beacon-row">
-            <span class="beacon-pulse fr-beacon-pulse" aria-hidden="true"></span>
-            <span>${escapeHtml(comp.host)} · ${escapeHtml(comp.event)} · ${escapeHtml(comp.date)}</span>
+    return `      <div class="ledger-row ledger-row--railed" data-comp-id="${escapeHtml(comp.id)}" id="comp-${escapeHtml(comp.id)}" data-observe>
+        <div class="ledger-col-1">
+          <div class="ledger-result-line">
+            <span class="ledger-result">${escapeHtml(comp.placement)}</span>
+            ${badgeLabel ? `<span class="ledger-badge">${escapeHtml(badgeLabel)}</span>` : ''}
           </div>
-
-          <div class="case-title-row fr-title-row">
-            <h3 class="case-title fr-title">${escapeHtml(comp.title)}</h3>
-            <span class="case-trophy-pill fr-trophy-pill fr-trophy-participation">Participation</span>
+          <div class="ledger-date">${escapeHtml(comp.date)}</div>
+          ${cashMetricsLine}
+          <div class="ledger-discipline">
+            ${disc.svg}
+            <span>${escapeHtml(disc.label)}</span>
           </div>
         </div>
-
-        <div class="fr-outcome-banner fr-outcome-compact">
-          <span class="fr-outcome-kicker">OUTCOME</span>
-          <p class="fr-outcome-headline">${escapeHtml(outcomeHeadline)}</p>
+        <div class="ledger-stage">${escapeHtml(stageText)}</div>
+        <div>
+          <div class="ledger-venue-label">Venue</div>
+          <div class="ledger-venue-place">${escapeHtml(venueText)}</div>
         </div>
-
-        <p class="fr-contribution-text"><strong>${escapeHtml(rudraRole)}:</strong> ${escapeHtml(contributionLine)}</p>
-
-        <div class="case-telemetry-grid fr-telemetry-matrix">
-          ${telemetryChips}
+        <div class="ledger-col-4">
+          <button type="button" class="arrow-square ledger-arrow fr-view-details-btn" data-comp-id="${escapeHtml(comp.id)}" aria-haspopup="dialog" aria-label="View details and field proof for ${escapeHtml(comp.title)}">↗</button>
         </div>
+      </div>`;
+  }).join('\n\n');
 
-        <button type="button" class="cs-deepdive-btn fr-deepdive-btn fr-view-details-btn" data-comp-id="${comp.id}" aria-haspopup="dialog" aria-expanded="false" style="margin-top: auto;">
-          <span>View Details</span>
-          <span class="cs-arrow fr-arrow" aria-hidden="true">→</span>
-        </button>
-      </article>`;
-    }
+  return `    <!-- LEDGER / COMPETITIONS -->
+    <section class="ledger" id="competitions" aria-label="Competitions and Results">
+${rowsHtml}
 
-    // Visual segmented ROI bar + revenue mix for Cash Rush
-    const roiBarHtml = comp.id === 'cash-rush' ? `
-          <div class="fr-roi-bar-wrap" aria-label="Cash Rush Unit Economics Breakdown: ₹300 Seed, ₹45 Cost, ₹2,400 Service Yield ending at ₹2,655 (8.85x)">
-            <div class="fr-roi-bar-head">
-              <span class="fr-roi-bar-title">120-MIN CAPITAL BREAKDOWN</span>
-              <span class="fr-roi-bar-total mono">₹2,655 Ending (8.85x)</span>
-            </div>
-            <div class="fr-roi-track" role="img" aria-label="Proportional breakdown of ₹300 Seed, ₹45 Cost, and ₹2,400 Service Yield">
-              <span class="fr-roi-seg fr-roi-seg--seed" style="width: 11%" title="₹300 Seed"></span>
-              <span class="fr-roi-seg fr-roi-seg--cost" style="width: 2%" title="₹45 Cost"></span>
-              <span class="fr-roi-seg fr-roi-seg--yield" style="width: 87%" title="₹2,400 Service Yield"></span>
-            </div>
-            <div class="fr-rev-mix">
-              <span class="fr-rev-mix-lbl">₹2,400 Mix (₹45 cost):</span>
-              <span class="fr-rev-mix-item">Web QR→LinkedIn: <strong>₹1,050</strong></span>
-              <span class="fr-rev-mix-item">Caricatures: <strong>₹800</strong></span>
-              <span class="fr-rev-mix-item">Quiz: <strong>₹550</strong></span>
-            </div>
-          </div>` : '';
-
-    return `      <!-- COMPETITION CARD: ${escapeHtml(comp.title)} (${escapeHtml(comp.host)}) -->
-      <article class="case-card fr-card reveal" data-category="${comp.category}" data-comp-id="${comp.id}" id="comp-${comp.id}">
-        <div class="fr-card-header">
-          <div class="beacon-row fr-beacon-row">
-            <span class="beacon-pulse fr-beacon-pulse" aria-hidden="true"></span>
-            <span>${escapeHtml(comp.host)} · ${escapeHtml(comp.event)} · ${escapeHtml(comp.date)}</span>
-          </div>
-
-          <div class="case-title-row fr-title-row">
-            <h3 class="case-title fr-title">${escapeHtml(comp.title)}</h3>
-            <span class="case-trophy-pill fr-trophy-pill">${/<span/i.test(trophyPill) ? trophyPill : formatAriaEmoji(escapeHtml(trophyPill))}</span>
-          </div>
-        </div>
-
-        <div class="fr-proof-layer">
-          <div class="fr-proof-column fr-proof-narrative">
-            <div class="fr-outcome-banner">
-              <span class="fr-outcome-kicker">OUTCOME</span>
-              <p class="fr-outcome-headline">${escapeHtml(outcomeHeadline)}</p>
-            </div>
-
-            <div class="case-telemetry-grid fr-telemetry-matrix">
-              ${telemetryChips}
-            </div>
-            ${roiBarHtml}
-
-            <div class="fr-role-highlight">
-              <span class="fr-role-tag">MY ROLE:</span>
-              <span class="fr-role-title">${escapeHtml(rudraRole)}</span>
-              ${squadNoteHtml}
-            </div>
-            <p class="fr-contribution-text">${escapeHtml(contributionLine)}</p>
-
-            <button type="button" class="cs-deepdive-btn fr-deepdive-btn fr-view-details-btn" data-comp-id="${comp.id}" aria-haspopup="dialog" aria-expanded="false">
-              <span>View Details &amp; Breakdown</span>
-              <span class="cs-arrow fr-arrow" aria-hidden="true">→</span>
-            </button>
-          </div>
-
-          <div class="fr-proof-column fr-proof-evidence">
-            <div class="fr-photo-frame" id="fr-visual-${comp.id}" data-zoom-target="${comp.proof.url}">
-              <img class="case-photo fr-primary-photo fr-main-img" id="fr-main-img-${comp.id}"
-                   src="${getThumbPath(comp.proof.url)}"
-                   width="640"
-                   height="400"
-                   alt="${escapeHtml(ARTIFACT_ALT_MAP[comp.proof.url] || comp.proof.caption)}"
-                   loading="lazy">
-              <div class="fr-photo-overlay" aria-hidden="true">
-                <span class="fr-overlay-zoom-pill">
-                  <span class="fr-zoom-icon">🔍</span> Inspect Photo
-                </span>
-              </div>
-              <button type="button" class="fr-inspect-btn"
-                      data-asset-src="${comp.proof.url}"
-                      data-asset-caption="${escapeHtml(comp.proof.caption)}"
-                      data-asset-stamp="${escapeHtml(comp.proof.stamp)}"
-                      data-comp-title="${escapeHtml(comp.title)}"
-                      aria-label="Inspect ${escapeHtml(comp.title)} evidence full size">
-                <span>Inspect</span>
-                <span aria-hidden="true">↗</span>
-              </button>
-            </div>
-
-            <p class="fr-photo-caption" id="fr-caption-${comp.id}">${escapeHtml(comp.proof.caption)} · ${hasEvidence ? 'Field Photo' : 'Field Artifact'}</p>
-          </div>
-        </div>
-      </article>`;
-  }
-
-  return `    <section id="competitions">
-      <div class="section-header">
-        <span class="section-eyebrow reveal">01 · Competitive Arena Record</span>
-        <h2 class="section-title reveal">Competitive Arena Record</h2>
-        <p class="section-lead reveal">
-          Seven collegiate arenas (Jun–Oct 2026): two 1st-place wins, one Top 10 national finish (~700 teams), one 3rd-place podium, and three rapid sprints.
-        </p>
-      </div>
-
-      <!-- Dynamic Filter Controls -->
-      <div class="filter-bar reveal">
-        <button type="button" class="filter-btn active" data-filter="all">All Competitions (07)</button>
-        <button type="button" class="filter-btn" data-filter="1st-place">1st Place Wins (02)</button>
-        <button type="button" class="filter-btn" data-filter="national">National Finalist (IIM Amritsar)</button>
-        <button type="button" class="filter-btn" data-filter="pitch">Brand Pitch (DCRUST)</button>
-        <button type="button" class="filter-btn" data-filter="participation">Other Sprints (03)</button>
-      </div>
-
-      <div class="case-stack fr-case-stack">
-
-${primaryComps.map(renderCompCard).join('\n\n')}
-
-${participationComps.length > 0 ? `      <div class="fr-participation-grid">
-${participationComps.map(renderCompCard).join('\n\n')}
-      </div>` : ''}
-
+      <div class="ledger-row ledger-closing">
+        <span class="index-disc">01</span>
       </div>
     </section>`;
 }
 
 function renderVentures(content) {
   const vens = content.ventures || [];
+  // Display Krama, Flow State, Tathya, Stratum in editorial order matching Juice design
+  const order = ['krama', 'flow-state', 'tathya', 'stratum'];
+  const orderedVens = [...vens].sort((a, b) => {
+    const ia = order.indexOf(a.id);
+    const ib = order.indexOf(b.id);
+    return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+  });
 
-  // Generate Tathya Explorer for the dedicated full-width workbench
-  let tathyaExplorerHtml = '';
-  const { renderTathyaExplorer } = require('../templates/demo/render.js');
-  const tathyaJsonPath = path.join(DATA_DIR, 'tathya.json');
-  let tathyaData = null;
-  if (fs.existsSync(tathyaJsonPath)) {
-    try {
-      tathyaData = JSON.parse(fs.readFileSync(tathyaJsonPath, 'utf8'));
-    } catch (e) {
-      console.warn('[Build] Warning reading data/tathya.json:', e);
-    }
-  }
-  tathyaExplorerHtml = renderTathyaExplorer(tathyaData);
-
-  const deepDiveMap = {
-    tathya: {
-      b1Title: 'Research Hypothesis &amp; Failure Modes',
-      b1Text: 'LLMs trained on standard web Hindi (Manak Hindi) suffer subword token fragmentation on dialectal inputs from Haryana, Punjab, and Bihar. Colloquial words split into multiple byte fragments, inflating sequence length and diluting attention over civic entities.',
-      b2Title: 'Verification Layer Architecture',
-      b2Text: 'Tathya pairs orthographic normalization with deterministic assertion boundary checks, grounding civic and public-health queries against audited municipal records prior to output generation.',
-      b3Title: 'Retrospective: Grounding in Authentic Speech',
-      b3Quote: 'Synthetically generated dialect prompts introduced artificial phrasing. Shifting to native voice notes and community radio transcripts grounded the evaluation set in real spoken syntax.'
-    },
-    stratum: {
-      b1Title: 'Simulation Engine Model',
-      b1Text: 'Stratum replaces static LLM-cheatable case studies with a deterministic finite-state market sandbox where candidates allocate capital across simulated ad auctions under exogenous CPM shocks.',
-      b2Title: 'Latency &amp; Capital Efficiency Audits',
-      b2Text: 'Every budget reallocation and pivot timestamp is logged to an immutable session ledger, scoring candidates on capital velocity, margin protection, and decision speed under uncertainty.',
-      b3Title: 'Retrospective: Headless Engine First',
-      b3Quote: 'Building canvas dashboards first slowed iteration on market invariants. Stripping down to a seeded headless state machine ensured identical scenario playback across candidate cohorts.'
-    },
-    'flow-state': {
-      b1Title: 'Python + Local-First Zero-OAuth Architecture',
-      b1Text: 'Built with a Python backend and native OS webview UI, Flow State avoids cloud data leaks and broad OAuth scopes by parsing local RFC 5545 calendar files with zero network handshakes.',
-      b2Title: '16-Bit Procedural Audio Engine',
-      b2Text: 'Replaced streaming audio loops and MP3 assets with real-time 44.1kHz procedural sine synthesis via Python math.sin (plus live Web Audio preview here), keeping audio generation offline.',
-      b3Title: 'Retrospective: Python + Native Webview over Electron',
-      b3Quote: 'Bundling Chromium via Electron consumed ~450MB of RAM—counterproductive for lightweight focus. Pairing Python with native OS webview primitives kept memory minimal and startup instant.'
-    },
-    krama: {
-      b1Title: '75% Eligibility Recovery Calculus',
-      b1Text: 'Indian undergraduate programs enforce strict 75% attendance cutoffs for exam eligibility. Krama (published as bunkr) models attendance trajectories explicitly so students know exact consecutive classes needed to recover.',
-      b2Title: 'Chrome MV3 Extension &amp; Local Storage',
-      b2Text: 'Built as a JavaScript Chrome MV3 extension and userscript with Node/Express local tooling (bunkr), persisting state in chrome.storage.local without external account creation.',
-      b3Title: 'Retrospective: Explicit Recovery Streaks',
-      b3Quote: 'Raw percentages hide how fast consecutive absences compound. Explicit integer recovery math makes safe skip buffers and consecutive recovery streaks unmistakable.'
-    }
+  const devanagariMap = {
+    krama: '{क्रम}',
+    tathya: '{तथ्य}'
   };
 
-  const ventureMetaMap = {
-    tathya: {
-      label: 'AI Research',
-      stage: 'Research Phase',
-      goal: 'Measure how LLMs break on Haryanvi, Punjabi, and Bhojpuri, and verify civic scheme answers.'
-    },
-    stratum: {
-      label: 'Market Simulation',
-      stage: 'Concept Stage',
-      goal: 'Replace static LLM-cheatable case studies with live market simulations under CPM shocks.'
-    },
-    'flow-state': {
-      label: 'Desktop App',
-      stage: 'Local Build',
-      goal: 'Provide an offline-first Python + native OS webview focus timer with zero-OAuth calendar sync and procedural audio.'
-    },
-    krama: {
-      label: 'Student Utility',
-      stage: 'Chrome MV3 + Node',
-      goal: 'Project university attendance locally (bunkr) and calculate exact classes needed to stay above 75%.'
-    }
+  const conciseStatusMap = {
+    krama: 'Chrome MV3 extension + Node/Express overlay',
+    'flow-state': 'Local build · Python + native OS webview & 16-bit math.sin audio',
+    tathya: 'Early research · eval set in progress',
+    stratum: 'Concept and pitch stage · sandbox design in progress'
   };
 
-  return `    <section id="ventures">
-      <div class="section-header">
-        <span class="section-eyebrow reveal">00 · Engineering &amp; Ventures</span>
-        <h2 class="section-title reveal">Engineering &amp; Ventures</h2>
-        <p class="section-lead reveal">
-          Four systems at varying stages — from dialect NLP evaluation to local-first utilities built for daily use.
-        </p>
-      </div>
+  const conciseDescMap = {
+    krama: 'Chrome MV3 extension (bunkr) + userscript for campus LMS tracking exact classes needed to hold the 75% cutoff. Runs 100% on-device with zero backend, paired with a Node/Express schedule overlay.',
+    'flow-state': 'Offline Python focus app with local calendar sync and 16-bit procedural audio built to eliminate cloud telemetry leaks and context switching.',
+    tathya: 'Building an evaluation set to measure LLM errors on Haryanvi, Punjabi & Bhojpuri, plus a civic-scheme verification layer. Live tokenizer demo shows a Haryanvi sentence splitting into 1.39x more tokens than Hindi.',
+    stratum: 'Live market simulation engine evaluating candidate decision speed and capital efficiency instead of static case studies.'
+  };
 
-      <!-- Architectural System Map Strip -->
-      <div class="vn-pipeline-strip reveal" role="navigation" aria-label="Project quick jump">
-        ${vens.map((ven, idx) => {
-          const vMeta = ventureMetaMap[ven.id] || { label: ven.category, stage: ven.badge };
-          return `
-        <button type="button" class="vn-pipe-node" data-jump-venture="${ven.id}">
-          <span class="vn-pipe-idx">0${idx + 1}</span>
-          <span class="vn-pipe-main">
-            <span class="vn-pipe-name">${escapeHtml(ven.name)}</span>
-            <span class="vn-pipe-badge">${escapeHtml(vMeta.label)} · ${escapeHtml(vMeta.stage)}</span>
-          </span>
-          <span class="vn-pipe-arrow" aria-hidden="true">→</span>
+  const cardsHtml = orderedVens.map(ven => {
+    const baseName = ven.name.replace(/\s*\(.*?\)\s*/g, '').trim();
+    const devLabel = devanagariMap[ven.id] ? `<span class="venture-devanagari">${escapeHtml(devanagariMap[ven.id])}</span>` : '';
+    const desc = conciseDescMap[ven.id] || ven.thesis;
+    const statusText = conciseStatusMap[ven.id] || ven.status_detail;
+
+    if (ven.repo_url && ven.repo_url !== 'TBD') {
+      return `        <a href="${escapeHtml(ven.repo_url)}" target="_blank" rel="noopener" class="venture-card" data-venture-id="${escapeHtml(ven.id)}">
+          <div>
+            <h3 class="venture-name">${escapeHtml(baseName)}${devLabel}</h3>
+            <p class="venture-desc">${escapeHtml(desc)}</p>
+          </div>
+          <div class="venture-meta">
+            <span class="venture-status">${escapeHtml(statusText)}</span>
+            <span class="arrow-square venture-arrow" aria-hidden="true">↗</span>
+          </div>
+        </a>`;
+    }
+
+    return `        <button type="button" class="venture-card venture-trigger" data-venture-id="${escapeHtml(ven.id)}" aria-haspopup="dialog">
+          <div>
+            <h3 class="venture-name">${escapeHtml(baseName)}${devLabel}</h3>
+            <p class="venture-desc">${escapeHtml(desc)}</p>
+          </div>
+          <div class="venture-meta">
+            <span class="venture-status">${escapeHtml(statusText)}</span>
+            <span class="arrow-square venture-arrow" aria-hidden="true">↗</span>
+          </div>
         </button>`;
-        }).join('')}
-      </div>
+  }).join('\n\n');
 
-      <div class="ventures-grid">
-
-${vens.map(ven => {
-  const hasProofAsset = Boolean(ven.proof_asset && ven.proof_asset.url && ven.proof_asset.url !== 'TBD');
-  const vMeta = ventureMetaMap[ven.id] || { label: ven.category, stage: ven.badge, goal: ven.problem };
-
-  let previewHtml = '';
-  const hasInteractiveWidget = ven.id === 'stratum' || ven.id === 'flow-state' || ven.id === 'krama';
-  if (ven.terminal_preview && !hasInteractiveWidget) {
-    const lines = ven.terminal_preview.lines || [];
-    const renderedLines = lines.map(line => {
-      if (typeof line === 'string') {
-        return escapeHtml(line);
-      }
-      if (line.type === 'comment') {
-        return `<span class="cm">${escapeHtml(line.text)}</span>`;
-      }
-      const lineText = escapeHtml(line.text);
-      if (line.prefix) {
-        return `<span class="kw">${escapeHtml(line.prefix)}</span> ${lineText}`;
-      }
-      return lineText;
-    }).join('\n');
-
-    const termTitle = ven.terminal_preview.filename || ven.terminal_preview.title || ven.id;
-
-    previewHtml = `
-            <!-- Integrated CLI Spec -->
-            <div class="term">
-              <div class="term-bar">
-                <i></i><i></i><i></i>
-                <span>${escapeHtml(termTitle)}</span>
-              </div>
-              <pre class="term-body" aria-label="${escapeHtml(ven.name)} CLI spec">${renderedLines}</pre>
-            </div>`;
-  } else if (hasProofAsset && !hasInteractiveWidget) {
-    previewHtml = `
-            <div class="venture-preview-box">
-              <img src="${ven.proof_asset.url}" width="320" height="220" alt="${escapeHtml(ven.proof_asset.alt)}" class="venture-preview-img" loading="lazy">
-            </div>`;
-  }
-
-  // Per-venture tactile interactive object
-  let interactiveHtml = '';
-  if (ven.id === 'stratum') {
-    interactiveHtml = `
-            <div class="vn-sim-widget" data-sim="stratum">
-              <div class="vn-sim-head">
-                <span class="vn-sim-title">CPM SHOCK MICRO-SIM</span>
-                <div class="vn-sim-tabs" role="group" aria-label="Stratum CPM scenario toggle">
-                  <button type="button" class="vn-sim-tab active" data-sim-mode="baseline" aria-pressed="true">Baseline CPM</button>
-                  <button type="button" class="vn-sim-tab" data-sim-mode="shock" aria-pressed="false">+40% Shock</button>
-                </div>
-              </div>
-              <div class="vn-sim-chart" aria-hidden="true">
-                <svg viewBox="0 0 240 52" width="240" height="52" class="vn-sim-svg" preserveAspectRatio="none">
-                  <line x1="0" y1="26" x2="240" y2="26" class="vn-sim-gridline" />
-                  <path id="stratum-spark-path" d="M 4 38 L 48 34 L 92 36 L 136 30 L 180 32 L 236 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </div>
-              <p class="vn-sim-scenario" id="stratum-sim-scenario">Scenario: Baseline auction pace; tracking capital velocity and margin yield.</p>
-              <div class="vn-sim-metrics">
-                <div class="vn-sim-stat">
-                  <span class="vn-sim-lbl">Capital Velocity</span>
-                  <span class="vn-sim-val" id="stratum-readout-cap">Steady Pace</span>
-                </div>
-                <div class="vn-sim-stat">
-                  <span class="vn-sim-lbl">Margin Yield</span>
-                  <span class="vn-sim-val" id="stratum-readout-margin">Protected Baseline</span>
-                </div>
-              </div>
-            </div>`;
-  } else if (ven.id === 'flow-state') {
-    interactiveHtml = `
-            <div class="vn-artifact-stack">
-              <button type="button"
-                      class="vn-artifact-btn"
-                      data-asset-src="assets/flowstate-receipt.png"
-                      data-asset-caption="Flow State · Weekly Local Focus Receipt"
-                      data-asset-stamp="Local Build // Receipt"
-                      data-comp-title="Flow State"
-                      aria-label="Inspect Flow State weekly local focus receipt">
-                <img src="assets/flowstate-receipt.png" width="320" height="220" loading="lazy" alt="Flow State weekly local focus receipt preview">
-                <span class="vn-artifact-meta">
-                  <span class="vn-artifact-kicker">LOCAL BUILD // RECEIPT</span>
-                  <span class="vn-artifact-title">Inspect Focus Receipt ↗</span>
-                </span>
-              </button>
-              <button type="button" class="vn-synth-btn" id="flowstate-synth-btn" aria-pressed="false">
-                <span class="vn-synth-dot" aria-hidden="true"></span>
-                <span id="flowstate-synth-label">▶ Test 432Hz Sine Synth</span>
-              </button>
-            </div>`;
-  } else if (ven.id === 'krama') {
-    interactiveHtml = `
-            <div class="vn-artifact-stack">
-              <button type="button"
-                      class="vn-artifact-btn"
-                      data-asset-src="assets/krama-preview.jpg"
-                      data-asset-caption="Krama (क्रम) · Offline Attendance & Schedule Utility"
-                      data-asset-stamp="Student Utility // UI Preview"
-                      data-comp-title="Krama (क्रम)"
-                      aria-label="Inspect Krama mobile UI preview">
-                <img src="assets/krama-preview.jpg" width="320" height="220" loading="lazy" alt="Krama academic schedule and attendance recovery UI preview">
-                <span class="vn-artifact-meta">
-                  <span class="vn-artifact-kicker">STUDENT UTILITY // UI PREVIEW</span>
-                  <span class="vn-artifact-title">Inspect Mobile UI ↗</span>
-                </span>
-              </button>
-              <div class="vn-calc-widget" id="krama-calc-widget" data-attended="17" data-total="25">
-                <div class="vn-calc-head">
-                  <span class="vn-calc-title">75% RECOVERY CALCULUS</span>
-                  <span class="vn-calc-pct mono" id="krama-pct-readout">68.0%</span>
-                </div>
-                <div class="vn-calc-controls">
-                  <div class="vn-calc-stepper">
-                    <span class="vn-calc-lbl">Attended</span>
-                    <div class="vn-stepper-btns">
-                      <button type="button" class="vn-step-btn" id="krama-att-minus" aria-label="Decrease attended classes">−</button>
-                      <span class="vn-step-val mono" id="krama-att-val">17</span>
-                      <button type="button" class="vn-step-btn" id="krama-att-plus" aria-label="Increase attended classes">+</button>
-                    </div>
-                  </div>
-                  <div class="vn-calc-stepper">
-                    <span class="vn-calc-lbl">Total</span>
-                    <div class="vn-stepper-btns">
-                      <button type="button" class="vn-step-btn" id="krama-tot-minus" aria-label="Decrease total classes">−</button>
-                      <span class="vn-step-val mono" id="krama-tot-val">25</span>
-                      <button type="button" class="vn-step-btn" id="krama-tot-plus" aria-label="Increase total classes">+</button>
-                    </div>
-                  </div>
-                </div>
-                <div class="vn-calc-advice" id="krama-advice-readout">Attend next 7 consecutive classes to recover 75.0%.</div>
-              </div>
-            </div>`;
-  }
-
-  const dd = deepDiveMap[ven.id];
-  const statusHeadline = ven.status === 'building' ? 'Status: Building' : 'Status: Idea';
-  const indicatorClass = ven.status === 'building' ? 'cs-indicator-building' : 'cs-indicator-idea';
-
-  const drawerContent = dd ? `
-              <div class="cs-status-banner">
-                <div class="cs-status-left">
-                  <span class="cs-status-indicator ${indicatorClass}" aria-hidden="true"></span>
-                  <span class="cs-status-headline">${escapeHtml(statusHeadline)} · ${escapeHtml(vMeta.stage)}</span>
-                </div>
-                <span class="cs-status-detail-pill">${escapeHtml(ven.status_detail)}</span>
-              </div>
-
-              <div class="cs-block">
-                <div class="cs-block-header">
-                  <span class="cs-block-num">01</span>
-                  <span class="cs-block-title">${dd.b1Title}</span>
-                </div>
-                <p class="cs-block-text">${dd.b1Text}</p>
-              </div>
-
-              <div class="cs-block">
-                <div class="cs-block-header">
-                  <span class="cs-block-num">02</span>
-                  <span class="cs-block-title">${dd.b2Title}</span>
-                </div>
-                <p class="cs-block-text">${dd.b2Text}</p>
-              </div>
-
-              <div class="cs-block cs-retrospective-card">
-                <div class="cs-retrospective-title">
-                  <span class="cs-retrospective-icon" aria-hidden="true">✦</span>
-                  <span>${dd.b3Title}</span>
-                </div>
-                <blockquote class="cs-retrospective-quote">“${dd.b3Quote}”</blockquote>
-              </div>` : '';
-
-  return `        <!-- VENTURE CARD: ${escapeHtml(ven.name)} -->
-        <article class="venture-card reveal" data-venture-id="${ven.id}">
-          <div class="venture-top">
-            <div class="venture-meta">
-              <span>${escapeHtml(vMeta.label)}</span>
-              <span class="mono" style="color: var(--accent);"><i class="pulse-dot" style="display:inline-block; margin-right:4px;"></i>${escapeHtml(vMeta.stage)}</span>
-            </div>
-            <h3 class="venture-name">${escapeHtml(ven.name)}</h3>
-            <p class="venture-thesis">${escapeHtml(ven.thesis)}</p>
-
-            ${previewHtml}
-            ${interactiveHtml}
-          </div>
-
-          <div class="venture-details" style="gap: 8px; padding-top: 12px;">
-            <div class="venture-detail-row">
-              <span class="lbl">Goal</span>
-              <span class="val">${escapeHtml(vMeta.goal)}</span>
-            </div>
-            <div class="venture-detail-row">
-              <span class="lbl">Stage</span>
-              <span class="val">${escapeHtml(ven.status_detail)}</span>
-            </div>
-          </div>
-
-          <div class="venture-actions">
-            <a href="${escapeHtml(ven.action_cta.target)}" class="btn-solid">${escapeHtml(ven.action_cta.label)} <span class="btn-arrow">→</span></a>
-            ${ven.repo_url && ven.repo_url !== 'TBD' ? `<a href="${escapeHtml(ven.repo_url)}" class="btn-ghost venture-repo-link" target="_blank" rel="noopener">Code ↗</a>` : ''}
-            ${ven.demo_url && ven.demo_url !== 'TBD' ? `<a href="${escapeHtml(ven.demo_url)}" class="btn-ghost venture-demo-link" target="_blank" rel="noopener">Demo ↗</a>` : ''}
-            ${ven.id === 'tathya' ? '<a href="#tathya-workbench" class="btn-outline venture-sub-btn">Open Dialect Lab ↓</a>' : ''}
-          </div>
-
-          <!-- Deep Dive Dynamic Trigger Button -->
-          <button type="button"
-                  id="cs-trigger-${ven.id}"
-                  class="cs-trigger"
-                  data-drawer-target="cs-drawer-${ven.id}"
-                  aria-expanded="false"
-                  aria-controls="cs-drawer-${ven.id}">
-            <span class="cs-trigger-left">
-              <span class="cs-trigger-icon" aria-hidden="true">+</span>
-              <span class="cs-trigger-label">View Details: Architecture &amp; Retrospective</span>
-            </span>
-            <span class="cs-trigger-badge">DETAILS</span>
-          </button>
-
-          <!-- Expandable Deep Dive Drawer Host -->
-          <div id="cs-drawer-${ven.id}" class="cs-drawer" role="region" aria-labelledby="cs-trigger-${ven.id}" hidden>
-            <div class="cs-drawer-inner">
-              <div class="cs-deepdive-body">
-                ${drawerContent}
-                <button type="button" class="cs-close-drawer-btn" data-close-drawer="${ven.id}">↑ Hide Details</button>
-              </div>
-            </div>
-          </div>
-        </article>`;
-}).join('\n\n')}
-
-      </div>
-
-      <div class="ventures-workbench-showcase reveal" id="tathya-workbench">
-        <div class="vw-header">
-          <span class="section-eyebrow">Interactive Demo</span>
-          <h3 class="vw-title">Tathya · Why Hindi LLMs Fail on Regional Dialects</h3>
-          <p class="vw-lead">Type or switch dialects below to see how a standard-Hindi tokenizer splits Haryanvi, Punjabi, and Bhojpuri into smaller pieces than Standard Hindi.</p>
+  return `    <!-- VENTURES -->
+    <section class="ventures" id="ventures" aria-labelledby="ventures-heading">
+      <div class="ventures-heading-cell" data-observe>
+        <div class="ventures-tags">
+          <span class="pill-tag">0${orderedVens.length} Projects</span>
+          <span class="pill-tag">2026</span>
         </div>
-        ${tathyaExplorerHtml}
+        <h2 class="ventures-title" id="ventures-heading">Ventures &amp;<br>Initiatives</h2>
+      </div>
+
+      <div class="ventures-stack">
+${cardsHtml}
       </div>
     </section>`;
 }
 
-function renderContact(content) {
-  const p = content.personal;
-  return `    <section id="contact">
-      <div class="contact-card reveal">
-        <div class="contact-left">
-          <h3>Working on something interesting?</h3>
-          <p>
-            Open to first-year internships, early-stage builder collaborations, and mentorship — reach out directly below.
-          </p>
+function renderExperienceSection(content) {
+  const p = content.personal || {};
+  const exps = content.experience || [];
+  const skills = content.skills || {};
+  const techSkills = skills.technical || [];
+  const bizSkills = skills.business_creative || [];
+
+  const expCards = exps.map(exp => `        <article class="exp-card">
+          <div class="exp-card-top">
+            <span class="exp-period">${escapeHtml(exp.period)}</span>
+            <a href="${escapeHtml(exp.url)}" target="_blank" rel="noopener" class="exp-org-link">${escapeHtml(exp.display_url || exp.organization)} ↗</a>
+          </div>
+          <h3 class="exp-role">${escapeHtml(exp.role)}</h3>
+          <div class="exp-org">${escapeHtml(exp.organization)}</div>
+          <p class="exp-summary">${escapeHtml(exp.summary)}</p>
+        </article>`).join('\n');
+
+  const techHtml = techSkills.map(s => `<span class="skill-chip">${escapeHtml(s)}</span>`).join('');
+  const bizHtml = bizSkills.map(s => `<span class="skill-chip skill-chip--outline">${escapeHtml(s)}</span>`).join('');
+
+  return `    <!-- EXPERIENCE, SKILLS & RESUME SHEET -->
+    <section class="experience-band" id="experience" aria-labelledby="experience-heading">
+      <div class="exp-col exp-col--left">
+        <div class="exp-kicker-row">
+          <span class="pill-tag">Experience</span>
+          <span class="pill-tag">Education</span>
+        </div>
+        <h2 class="exp-heading" id="experience-heading">Startup Role &amp;<br>Foundation</h2>
+${expCards}
+        <div class="exp-edu-box">
+          <div class="exp-edu-meta">
+            <span>Education</span>
+            <span>${escapeHtml(p.education_span || '2026 - 2030')}</span>
+          </div>
+          <div class="exp-edu-title">${escapeHtml(p.institution || 'Rishihood University, Sonipat')} — ${escapeHtml(p.degree || 'B.Tech, Computer Science & Data Science')}</div>
+          <div class="exp-edu-sub">${escapeHtml(p.location || 'Sonipat, Haryana')} · Open to Founder's Office, Product &amp; Research roles</div>
+        </div>
+      </div>
+
+      <div class="exp-col exp-col--right">
+        <div class="exp-kicker-row">
+          <span class="pill-tag">Skills &amp; Toolkit</span>
+          <span class="pill-tag">Updated Resume</span>
+        </div>
+        <div class="skills-group">
+          <h3 class="skills-group-title">Technical</h3>
+          <div class="skills-chip-list">${techHtml}</div>
+        </div>
+        <div class="skills-group">
+          <h3 class="skills-group-title">Business &amp; Creative</h3>
+          <div class="skills-chip-list">${bizHtml}</div>
         </div>
 
-        <div class="contact-channels">
-          <div class="channel-box" id="copyBox" role="button" tabindex="0" aria-label="Copy email address" title="Click to copy ${escapeHtml(p.email)}">
-            <div class="info">
-              <span class="info-lbl">Direct Transmission</span>
-              <span class="info-val">${escapeHtml(p.email)}</span>
-            </div>
-            <span class="channel-action" id="copyTag">[COPY]</span>
+        <div class="resume-spotlight" id="resume">
+          <div class="resume-spotlight-copy">
+            <span class="resume-spotlight-kicker">Updated 1-Page CV</span>
+            <p class="resume-spotlight-desc">Read the full updated résumé inline on any device, copy structured text, or open/download the official PDF.</p>
           </div>
-
-          ${p.linkedin && p.linkedin !== 'TBD' ? `<a href="${escapeHtml(p.linkedin)}" class="channel-box" target="_blank" rel="noopener">
-            <div class="info">
-              <span class="info-lbl">Professional Network</span>
-              <span class="info-val">LinkedIn Profile (${escapeHtml(p.name)})</span>
-            </div>
-            <span class="channel-action">[CONNECT ↗]</span>
-          </a>` : ''}
-
-          ${p.resume_url && p.resume_url !== 'TBD' ? `<a href="${escapeHtml(p.resume_url)}" class="channel-box" target="_blank" rel="noopener">
-            <div class="info">
-              <span class="info-lbl">Résumé</span>
-              <span class="info-val">Download Résumé (PDF)</span>
-            </div>
-            <span class="channel-action" style="color: var(--accent); font-weight: 700;">[DOWNLOAD ↗]</span>
-          </a>` : ''}
-
-          ${p.github && p.github !== 'TBD' ? `<a href="${escapeHtml(p.github)}" class="channel-box" target="_blank" rel="noopener">
-            <div class="info">
-              <span class="info-lbl">Code Repository</span>
-              <span class="info-val">GitHub Profile</span>
-            </div>
-            <span class="channel-action">[VIEW ↗]</span>
-          </a>` : ''}
-
-          ${p.twitter && p.twitter !== 'TBD' ? `<a href="${escapeHtml(p.twitter)}" class="channel-box" target="_blank" rel="noopener">
-            <div class="info">
-              <span class="info-lbl">Social Channel</span>
-              <span class="info-val">Twitter Profile</span>
-            </div>
-            <span class="channel-action">[FOLLOW ↗]</span>
-          </a>` : ''}
+          <div class="resume-spotlight-actions">
+            <button type="button" class="exp-cta-primary" data-open-resume="true" aria-haspopup="dialog">
+              <span>View Updated Resume</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+            <a href="${escapeHtml(p.resume_url)}" target="_blank" rel="noopener" class="exp-cta-secondary">
+              <span>Open PDF</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a href="${escapeHtml(p.resume_url)}" download="Rudra_Sharma_Resume.pdf" class="exp-cta-secondary">
+              <span>Download PDF</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>`;
+}
+
+function renderResumeModalHtml(content) {
+  const p = content.personal || {};
+  const exps = content.experience || [];
+  const skills = content.skills || {};
+  const techSkills = skills.technical || [];
+  const bizSkills = skills.business_creative || [];
+
+  const expRows = exps.map(exp => `        <div class="rs-entry">
+          <div class="rs-entry-head">
+            <strong>${escapeHtml(exp.role)} — ${escapeHtml(exp.organization)}</strong>
+            <span class="rs-entry-date">${escapeHtml(exp.period)}</span>
+          </div>
+          <ul class="rs-bullets">
+            <li>${escapeHtml(exp.summary)} (<a href="${escapeHtml(exp.url)}" target="_blank" rel="noopener">${escapeHtml(exp.display_url || exp.url)} ↗</a>)</li>
+          </ul>
+        </div>`).join('\n');
+
+  return `  <!-- UPDATED FULL RESUME SHEET MODAL -->
+  <dialog id="resume-modal" class="paper-dialog paper-dialog--wide" aria-labelledby="resume-modal-title">
+    <div class="dialog-bar">
+      <span class="dialog-kicker">Updated Résumé · Viewable 1-Page Sheet</span>
+      <div class="rs-toolbar-actions">
+        <button type="button" class="rs-tool-btn" id="resume-copy-btn">Copy Text</button>
+        <a href="${escapeHtml(p.resume_url)}" target="_blank" rel="noopener" class="rs-tool-btn">Open PDF ↗</a>
+        <a href="${escapeHtml(p.resume_url)}" download="Rudra_Sharma_Resume.pdf" class="rs-tool-btn rs-tool-btn--red">Download ↓</a>
+        <button type="button" class="dialog-close" id="resume-modal-close" aria-label="Close resume modal">✕</button>
+      </div>
+    </div>
+    <div class="dialog-body rs-sheet">
+      <header class="rs-header">
+        <h2 class="rs-name" id="resume-modal-title">${escapeHtml(p.name || 'Rudra Sharma')}</h2>
+        <div class="rs-role-focus">${escapeHtml(p.headline || "Startup Generalist | Founder's Office | Product & Research")}</div>
+        <div class="rs-contact-meta">
+          <a href="mailto:${escapeHtml(p.email)}">${escapeHtml(p.email)}</a> ·
+          <a href="tel:+916284835595">${escapeHtml(p.phone || '+91 6284835595')}</a> ·
+          <span>${escapeHtml(p.location || 'Sonipat, Haryana')}</span>
+        </div>
+        <div class="rs-contact-links">
+          <span>Portfolio: <a href="https://rudras-portfolio.netlify.app" target="_blank" rel="noopener">rudras-portfolio.netlify.app</a></span> ·
+          <span>LinkedIn: <a href="${escapeHtml(p.linkedin)}" target="_blank" rel="noopener">linkedin.com/in/rudra-sharma-7bb78b410</a></span> ·
+          <span>GitHub: <a href="${escapeHtml(p.github)}" target="_blank" rel="noopener">github.com/rudras2048-arch</a></span>
+        </div>
+        <p class="rs-summary">${escapeHtml(p.bio_statement)}</p>
+      </header>
+
+      <section class="rs-section">
+        <h3 class="rs-section-title">Track Record</h3>
+        <div class="rs-entry">
+          <div class="rs-entry-head">
+            <strong>Cash Rush, Ashoka University - 1st Place</strong>
+            <span class="rs-entry-date">Oct 2026</span>
+          </div>
+          <ul class="rs-bullets">
+            <li>Team of 4 (Rudra Sharma, Raj Khatri, Hitisha, Sanjani) turned INR 300 into INR 2,655 in 2 hours (8.85x); won INR 7,000. Designed the core idea (people pay to satisfy curiosity), ran the live quiz (INR 550) and co-built the QR-to-LinkedIn web funnel (INR 1,050).</li>
+          </ul>
+        </div>
+        <div class="rs-entry">
+          <div class="rs-entry-head">
+            <strong>CINE-SELL, IIM Amritsar - Top 10 of ~700 teams</strong>
+            <span class="rs-entry-date">Oct 2026</span>
+          </div>
+          <ul class="rs-bullets">
+            <li>Led a first-year team of 4 against MBA cohorts: ran the market research and delivered the live stage pitch.</li>
+          </ul>
+        </div>
+        <div class="rs-entry">
+          <div class="rs-entry-head">
+            <strong>Builders' Bootcamp, Rishihood - #1 Overall Team</strong>
+            <span class="rs-entry-date">Jun 2026</span>
+          </div>
+          <ul class="rs-bullets">
+            <li>Built and shipped a working web prototype in 7 days, then pitched it live to an industry jury on Demo Day.</li>
+          </ul>
+        </div>
+        <p class="rs-note"><strong>Also:</strong> 3rd place, DCRUST E-Summit brand pitch (four campaign assets built in 45 minutes).</p>
+      </section>
+
+      <section class="rs-section">
+        <h3 class="rs-section-title">Experience</h3>
+${expRows}
+      </section>
+
+      <section class="rs-section">
+        <h3 class="rs-section-title">Projects</h3>
+        <div class="rs-entry">
+          <div class="rs-entry-head">
+            <strong>Tathya - how LLMs fail on Haryanvi, Punjabi &amp; Bhojpuri</strong>
+            <span class="rs-entry-date">Early research</span>
+          </div>
+          <ul class="rs-bullets">
+            <li>Building an evaluation set to measure LLM errors on dialect text, plus a verification layer for civic-scheme answers. Live tokenizer demo on my portfolio shows a Haryanvi sentence splitting into 1.39x more tokens than its Hindi equivalent.</li>
+          </ul>
+        </div>
+        <div class="rs-entry">
+          <div class="rs-entry-head">
+            <strong>Krama / Bunkr - attendance recovery tool</strong>
+            <a href="https://github.com/rudras2048-arch/bunkr" target="_blank" rel="noopener" class="rs-entry-date">github.com/rudras2048-arch/bunkr ↗</a>
+          </div>
+          <ul class="rs-bullets">
+            <li>Chrome extension + userscript for the university LMS that tells students exactly how many classes they need to stay above the 75% cutoff. Runs fully on-device, no backend.</li>
+          </ul>
+        </div>
+        <p class="rs-note"><strong>Also built:</strong> Flow State (offline Python focus app with local calendar sync) and Stratum (live market-simulation assessment, concept stage).</p>
+      </section>
+
+      <section class="rs-section">
+        <h3 class="rs-section-title">Skills</h3>
+        <div class="rs-skills-rows">
+          <div><strong>Technical:</strong> ${escapeHtml(techSkills.join(', '))}</div>
+          <div><strong>Business &amp; creative:</strong> ${escapeHtml(bizSkills.join(', '))}</div>
+        </div>
+      </section>
+
+      <section class="rs-section">
+        <h3 class="rs-section-title">Education</h3>
+        <div class="rs-entry-head">
+          <strong>${escapeHtml(p.institution || 'Rishihood University, Sonipat')} - ${escapeHtml(p.degree || 'B.Tech, Computer Science & Data Science')}</strong>
+          <span class="rs-entry-date">${escapeHtml(p.education_span || '2026 - 2030')}</span>
+        </div>
+      </section>
+    </div>
+  </dialog>`;
+}
+
+function renderContact(content) {
+  const p = content.personal;
+  return `  <!-- FOOTER -->
+  <footer class="site-footer" id="contact" data-observe>
+    <div class="footer-cell footer-contact">
+      <h2 class="footer-heading">Contact</h2>
+      <p class="footer-copy">${escapeHtml(p.headline || "Startup Generalist | Founder's Office | Product & Research")} · ${escapeHtml(p.location || 'Sonipat, Haryana')}.</p>
+      <div class="footer-links">
+        <a href="mailto:${escapeHtml(p.email)}" class="footer-link">
+          <span class="link-underline">Email</span>
+          <span class="arrow-inline" aria-hidden="true">↗</span>
+        </a>
+        <a href="tel:+916284835595" class="footer-link">
+          <span class="link-underline">${escapeHtml(p.phone || '+91 6284835595')}</span>
+          <span class="arrow-inline" aria-hidden="true">↗</span>
+        </a>
+        <button type="button" class="footer-link" data-open-resume="true" aria-haspopup="dialog">
+          <span class="link-underline">View Resume</span>
+          <span class="arrow-inline" aria-hidden="true">↗</span>
+        </button>
+        <a href="${escapeHtml(p.resume_url)}" target="_blank" rel="noopener" class="footer-link">
+          <span class="link-underline">Resume</span>
+          <span class="pill-tag">PDF</span>
+          <span class="arrow-inline" aria-hidden="true">↗</span>
+        </a>
+        <button type="button" id="rm-toggle" class="footer-link" aria-haspopup="dialog" aria-expanded="false">
+          <span class="link-underline">30s Brief</span>
+          <span class="arrow-inline" aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="footer-cell">
+      <div class="status-tag">
+        <span class="status-tag__hatch hatch-tag" aria-hidden="true"></span>
+        <span class="status-tag__text">Open to Work</span>
+      </div>
+      <p class="footer-copy footer-copy--spaced">Open to Founder's Office, Product, Research internships, and Chief Vibe Officer collaborations (<a href="https://1ne-fleet.web.app" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">1ne-fleet.web.app ↗</a>).</p>
+    </div>
+
+    <div class="footer-cell">
+      <div class="status-tag">
+        <span class="status-tag__hatch hatch-tag" aria-hidden="true"></span>
+        <span class="status-tag__text">Contact</span>
+      </div>
+      <p class="footer-copy footer-copy--spaced">Reach out across professional and social platforms.</p>
+      <div class="social-row">
+        <a href="mailto:${escapeHtml(p.email)}" class="social-square" aria-label="Email Rudra Sharma">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="1" />
+            <polyline points="2,6 12,13 22,6" />
+          </svg>
+        </a>
+        <a href="${escapeHtml(p.linkedin)}" target="_blank" rel="noopener" class="social-square" aria-label="LinkedIn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="2" />
+            <line x1="7" y1="10" x2="7" y2="17" />
+            <circle cx="7" cy="7" r="0.8" fill="currentColor" />
+            <path d="M11 17v-7m0 2.5a3 3 0 0 1 6 0V17" />
+          </svg>
+        </a>
+        <a href="${escapeHtml(p.github)}" target="_blank" rel="noopener" class="social-square" aria-label="GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 19c-4 1.5-4-2.5-6-3m12 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>`;
 }
 
 function renderPortfolioContentData(content) {
@@ -1270,8 +1055,10 @@ function main() {
   const recruiterDrawer = renderRecruiterDrawer(content);
   const aboutSection = renderAbout(content);
   const competitionsSection = renderCompetitions(content);
+  const experienceSection = renderExperienceSection(content);
   const venturesSection = renderVentures(content);
   const contactSection = renderContact(content);
+  const resumeModalHtml = renderResumeModalHtml(content);
   const portfolioContentData = renderPortfolioContentData(content);
   const windowPortfolioContent = renderWindowPortfolioContent(content);
 
@@ -1282,38 +1069,21 @@ function main() {
     .replace('<!-- {{INJECT_RECRUITER_DRAWER}} -->', recruiterDrawer)
     .replace('<!-- {{INJECT_ABOUT_SECTION}} -->', aboutSection)
     .replace('<!-- {{INJECT_COMPETITIONS_SECTION}} -->', competitionsSection)
+    .replace('<!-- {{INJECT_EXPERIENCE_SECTION}} -->', experienceSection)
     .replace('<!-- {{INJECT_VENTURES_SECTION}} -->', venturesSection)
     .replace('<!-- {{INJECT_CONTACT_SECTION}} -->', contactSection)
+    .replace('<!-- {{INJECT_RESUME_MODAL}} -->', resumeModalHtml)
     .replace('<!-- {{INJECT_PORTFOLIO_CONTENT_DATA}} -->', portfolioContentData)
     .replace('<!-- {{INJECT_WINDOW_PORTFOLIO_CONTENT}} -->', windowPortfolioContent);
 
-  // Ensure Tathya LLM Failure Explorer + KramaMath + TathyaTokenizer are bundled
-  const { getTathyaExplorerCSS, getTathyaExplorerJS, getTathyaTokenizerJS, getKramaMathJS } = require('../templates/demo/render.js');
-  const tfeCss = getTathyaExplorerCSS();
-  const tfeJs = getTathyaExplorerJS();
+  // Bundle shared domain engines (KramaMath + TathyaTokenizer) without legacy dark CSS
+  const { getTathyaTokenizerJS, getKramaMathJS } = require('../templates/demo/render.js');
   const tfeTokJs = getTathyaTokenizerJS();
   const kramaMathJs = getKramaMathJS();
-
-  if (!template.includes('.tfe-viz-grid')) {
-    const firstStyleClose = template.indexOf('</style>');
-    if (firstStyleClose !== -1) {
-      template = template.slice(0, firstStyleClose) + `\n/* TATHYA LLM FAILURE EXPLORER STYLES (.tfe-) */\n${tfeCss}\n` + template.slice(firstStyleClose);
-    }
-  }
-  if (!template.includes('window.initTathyaExplorer = function')) {
-    if (!template.includes('window.initTathyaExplorer()')) {
-      template = template.replace('bootstrapPortfolioV2();', `bootstrapPortfolioV2();\n    if (typeof window.initTathyaExplorer === 'function') {\n      window.__TATHYA_EXPLORER = window.initTathyaExplorer();\n    }`);
-    }
-    const bootstrapAnchor = '  /* --- 12. Orchestrated Bootstrap --- */';
-    const engineBundle = `\n/* SHARED DOMAIN ENGINES (KramaMath + TathyaTokenizer) */\n${kramaMathJs}\n${tfeTokJs}\n/* TATHYA LLM FAILURE EXPLORER SCRIPT */\n${tfeJs}\n`;
-    if (template.includes(bootstrapAnchor)) {
-      template = template.replace(bootstrapAnchor, `${engineBundle}\n${bootstrapAnchor}`);
-    } else {
-      const lastScriptClose = template.lastIndexOf('</script>');
-      if (lastScriptClose !== -1) {
-        template = template.slice(0, lastScriptClose) + engineBundle + template.slice(lastScriptClose);
-      }
-    }
+  const engineBundle = `\n/* SHARED DOMAIN ENGINES (KramaMath + TathyaTokenizer) */\n${kramaMathJs}\n${tfeTokJs}\n`;
+  const lastScriptClose = template.lastIndexOf('</script>');
+  if (lastScriptClose !== -1 && !template.includes('SHARED DOMAIN ENGINES (KramaMath + TathyaTokenizer)')) {
+    template = template.slice(0, lastScriptClose) + engineBundle + template.slice(lastScriptClose);
   }
 
   console.log('  ✔ Head metadata & canonical tags');

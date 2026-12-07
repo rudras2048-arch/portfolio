@@ -66,21 +66,21 @@ async function runGate5DiffContent(port = 8087) {
           sub: s.querySelector('.stat-desc, .stat-sub')?.textContent?.trim()
         }));
 
-        const compCards = Array.from(document.querySelectorAll('.fr-entry-card, .case-card, .fr-card, .fr-compact-card')).map(c => ({
+        const compCards = Array.from(document.querySelectorAll('.ledger-row[data-comp-id], .fr-entry-card, .case-card, .fr-card, .fr-compact-card')).map(c => ({
           id: c.getAttribute('data-comp-id') || c.id || null,
-          title: c.querySelector('.fr-title-text, .case-title, .fr-title')?.textContent?.trim(),
-          badge: c.querySelector('.fr-badge, .case-badge, .fr-result-badge, .case-trophy-pill, .fr-trophy-pill')?.textContent?.trim(),
+          title: c.querySelector('.ledger-badge, .ledger-stage, .fr-title-text, .case-title, .fr-title')?.textContent?.trim(),
+          badge: c.querySelector('.ledger-result, .fr-badge, .case-badge, .fr-result-badge, .case-trophy-pill, .fr-trophy-pill')?.textContent?.trim(),
           text: c.innerText
         }));
 
-        const sectionOrder = Array.from(document.querySelectorAll('section[id]'))
+        const sectionOrder = Array.from(document.querySelectorAll('section[id], footer[id]'))
           .map(s => s.id)
-          .filter(id => ['hero', 'ventures', 'competitions', 'about', 'contact'].includes(id));
+          .filter(id => ['hero', 'ventures', 'competitions', 'contact'].includes(id));
 
         const hasCmdPalette = Boolean(document.getElementById('cmd-palette'));
         const hasCsModal = Boolean(document.getElementById('cs-modal'));
         const hasFrLightbox = Boolean(document.getElementById('fr-lightbox'));
-        const hasTathyaWorkbench = Boolean(document.querySelector('#ventures #tathya-workbench'));
+        const hasTathyaTrigger = Boolean(document.querySelector('[data-venture-id="tathya"]'));
 
         const ventureCards = Array.from(document.querySelectorAll('.venture-card, article[data-venture-id]')).map(v => ({
           id: v.getAttribute('data-venture-id'),
@@ -102,7 +102,7 @@ async function runGate5DiffContent(port = 8087) {
           hasCmdPalette,
           hasCsModal,
           hasFrLightbox,
-          hasTathyaWorkbench,
+          hasTathyaWorkbench: hasTathyaTrigger,
           embeddedScript
         };
       })()
@@ -207,16 +207,16 @@ async function runGate5DiffContent(port = 8087) {
       });
     }
 
-    // 4b. Audit v4 Section Order (Ventures first after Hero) & Interactive Surfaces
-    const expectedOrder = ['hero', 'ventures', 'competitions', 'about', 'contact'];
+    // 4b. Audit Information Hierarchy (Ventures first after Hero) & Interactive Surfaces
+    const expectedOrder = ['hero', 'ventures', 'competitions', 'contact'];
     const actualOrder = extracted.sectionOrder || [];
     if (actualOrder.join('>') !== expectedOrder.join('>')) {
       mismatches.push({
-        area: 'v4 Information Hierarchy',
+        area: 'Information Hierarchy',
         rendered: actualOrder.join(' -> ') || 'missing sections',
         contentJson: expectedOrder.join(' -> '),
         severity: 'HIGH / SECTION ORDER DIVERGENCE',
-        detail: 'v4 architecture requires #ventures (00) immediately after #hero, followed by #competitions (01), #about (02), #contact (03).'
+        detail: 'Architecture requires #ventures immediately after #hero, followed by #competitions and #contact.'
       });
     }
     if (!extracted.hasCmdPalette || !extracted.hasCsModal || !extracted.hasFrLightbox || !extracted.hasTathyaWorkbench) {
@@ -239,14 +239,20 @@ async function runGate5DiffContent(port = 8087) {
 
         if (renderedCard) {
           const expectedStatus = v.status?.trim();
+          const expectedDetail = v.status_detail?.trim();
           const actualStatus = renderedCard.status?.trim();
-          if (expectedStatus && actualStatus && !actualStatus.toLowerCase().includes(expectedStatus.toLowerCase())) {
+          const matchesStatus = expectedStatus && actualStatus.toLowerCase().includes(expectedStatus.toLowerCase());
+          const matchesDetail = expectedDetail && (
+            expectedDetail.toLowerCase().includes(actualStatus.toLowerCase()) ||
+            actualStatus.toLowerCase().includes(expectedDetail.toLowerCase())
+          );
+          if ((expectedStatus || expectedDetail) && actualStatus && !matchesStatus && !matchesDetail) {
             mismatches.push({
               area: `Venture Status: ${v.name}`,
               rendered: actualStatus,
-              contentJson: expectedStatus,
+              contentJson: expectedDetail || expectedStatus,
               severity: 'HIGH / STATUS MISMATCH',
-              detail: `Rendered status "${actualStatus}" diverges from canonical "${expectedStatus}"`
+              detail: `Rendered status "${actualStatus}" diverges from canonical "${expectedDetail || expectedStatus}"`
             });
           }
         }

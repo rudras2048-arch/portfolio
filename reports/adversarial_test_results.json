@@ -4,49 +4,12 @@
     "metrics": {
       "innerW": 320,
       "scrollW": 320,
-      "bodyScrollW": 320,
+      "bodyScrollW": 290,
       "overflowPx": 0,
-      "overflowingElements": [
-        {
-          "tag": "div",
-          "id": "glow",
-          "className": null,
-          "width": 580,
-          "right": 450,
-          "overflowPx": 130,
-          "snippet": ""
-        },
-        {
-          "tag": "span",
-          "id": "typedOutput",
-          "className": "typed-output",
-          "width": 494.8,
-          "right": 601.8,
-          "overflowPx": 281.8,
-          "snippet": "researching how llms fail on punjabi, ha"
-        },
-        {
-          "tag": "span",
-          "id": null,
-          "className": "typed-cursor",
-          "width": 8,
-          "right": 615.8,
-          "overflowPx": 295.8,
-          "snippet": ""
-        },
-        {
-          "tag": "span",
-          "id": null,
-          "className": "cm",
-          "width": 352.5,
-          "right": 396.5,
-          "overflowPx": 76.5,
-          "snippet": "$ tathya eval --lang haryanvi --set gov-"
-        }
-      ],
+      "overflowingElements": [],
       "illegibleTextCount": 0,
       "illegibleTextSamples": [],
-      "totalTouchTargets": 49,
+      "totalTouchTargets": 12,
       "tinyTargetsCount": 0,
       "tinyTargets": []
     },
@@ -58,13 +21,10 @@
       "reducedMatch": true,
       "canvasActive": false,
       "canvasReduced": true,
-      "canvasPausedClass": true,
-      "canvasStaticClass": true,
       "rafCalls500ms": 0,
       "cursorAnim": "none",
-      "cursorOpacity": "1",
-      "hasCursor": true,
-      "revealsCount": 31,
+      "hasCursor": false,
+      "revealsCount": 0,
       "revealsStatic": true,
       "revealsFailing": []
     },
@@ -73,31 +33,24 @@
   "c3_noScript": {
     "passed": true,
     "domCheck": {
-      "bodyBackground": "rgb(12, 12, 14)",
+      "bodyBackground": "rgb(255, 253, 240)",
       "sectionStates": [
         {
           "selector": "#hero",
           "found": true,
           "opacity": "1",
           "visibility": "visible",
-          "display": "flex"
+          "display": "grid"
         },
         {
           "selector": "#ventures",
           "found": true,
           "opacity": "1",
           "visibility": "visible",
-          "display": "block"
+          "display": "grid"
         },
         {
           "selector": "#competitions",
-          "found": true,
-          "opacity": "1",
-          "visibility": "visible",
-          "display": "block"
-        },
-        {
-          "selector": "#about",
           "found": true,
           "opacity": "1",
           "visibility": "visible",
@@ -108,7 +61,7 @@
           "found": true,
           "opacity": "1",
           "visibility": "visible",
-          "display": "block"
+          "display": "grid"
         }
       ],
       "zeroOpacityCount": 0,
@@ -119,8 +72,8 @@
   "c4_slow3g": {
     "passed": true,
     "clsAndMetrics": {
-      "fcpMs": 4020,
-      "domContentLoadedMs": 16954,
+      "fcpMs": 1432,
+      "domContentLoadedMs": 7207,
       "clsScore": 0,
       "shiftCount": 0,
       "v4OrderOk": true,
@@ -128,7 +81,6 @@
         "hero",
         "ventures",
         "competitions",
-        "about",
         "contact"
       ],
       "structuralIntegrity": true

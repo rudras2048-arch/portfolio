@@ -1,7 +1,7 @@
 # Portfolio v2 Automated Release-Check Audit Report
 
-**Generated:** Thu, 26 Nov 2026 18:14:23 GMT  
-**Pipeline Duration:** 72.48s  
+**Generated:** Mon, 07 Dec 2026 04:57:24 GMT  
+**Pipeline Duration:** 68.53s  
 **Overall Release Status:** ✅ **RELEASE APPROVED (PASS)**
 
 ---
@@ -10,10 +10,10 @@
 
 | Gate | Domain | Target | Measured Result | Status |
 | :---: | :--- | :--- | :--- | :---: |
-| **G-01** | **Static Build Engine** | Clean `npm run build` generation into `dist/` | 302.5 KB HTML, 29 assets | **PASS** |
+| **G-01** | **Static Build Engine** | Clean `npm run build` generation into `dist/` | 113.8 KB HTML, 29 assets | **PASS** |
 | **G-02** | **Leak Prevention** | 0 visible TBD, YOUR-DOMAIN, broken asset paths | 0 leaks found (TBD: 0, Domain: 0, Missing Assets: 0) | **PASS** |
 | **G-03** | **Lighthouse & axe-core** | Perf ≥ 90, A11y = 100, SEO = 100 (0 axe bugs) | Perf: 95 | A11y: 100 | SEO: 100 (0 axe violations) | **PASS** |
-| **G-04** | **Link & Asset Integrity** | 100% local assets & external URLs valid | Local: 13/13 | Anchors: 6/6 | Ext: 10/10 | **PASS** |
+| **G-04** | **Link & Asset Integrity** | 100% local assets & external URLs valid | Local: 3/3 | Anchors: 3/3 | Ext: 9/10 | **PASS** |
 | **G-05** | **Content Grounding Diff** | 100% fidelity with `content/content.json` | 0 discrepancy/discrepancies (Critical: 0, High: 0) | **PASS** |
 | **G-06** | **Interactive & Visual** | Flawless keyboard pass, zero 320/768/1440px overflow | Viewports: PASS | Keyboard: PASS | **PASS** |
 
@@ -22,9 +22,9 @@
 ## 2. Gate 01: Static Build Engine (`npm run build`)
 
 - **Execution Status:** SUCCESS (Exit Code 0)
-- **Build Duration:** 9418ms
+- **Build Duration:** 9111ms
 - **Generated Artifacts:**
-  - `dist/index.html` (302.5 KB)
+  - `dist/index.html` (113.8 KB)
   - `dist/assets/` (29 static files copied)
 
 ```
@@ -56,18 +56,18 @@ Rendering components strictly from content/content.json:
 [32m✔ [GATE 4 PASSED][0m Recruiter Mode toggle and executive drawer verified.
 
 --- Synchronizing Distribution and Root Artifacts ---
-  ✔ Extracted: dist/app.js (136,721 bytes)
-  ✔ Written: dist/index.html (308,746 bytes)
-  ✔ Synced:  index.html (308,746 bytes)
-  ✔ Synced:  index.v2.html (308,746 bytes)
-  ✔ Synced:  portfolio/index.html (308,746 bytes)
+  ✔ Extracted: dist/app.js (29,500 bytes)
+  ✔ Written: dist/index.html (116,187 bytes)
+  ✔ Synced:  index.html (116,187 bytes)
+  ✔ Synced:  index.v2.html (116,187 bytes)
+  ✔ Synced:  portfolio/index.html (116,187 bytes)
   ✔ Synced:  content.json (root)
   ✔ Synced:  404.html -> dist/404.html
   ✔ Copied:  referenced assets -> dist/assets/ (28 files, raw unreferenced photos skipped)
   ✔ Copied:  data/ -> dist/data/ (1 files)
   ✔ Generated: dist/robots.txt (Sitemap -> https://rudras-portfolio.netlify.app/sitemap.xml)
   ✔ Generated: dist/sitemap.xml (656 bytes)
-  ✔ Generated: dist/llms.txt (4516 bytes)
+  ✔ Generated: dist/llms.txt (4939 bytes)
   ✔ Generated: dist/assets/og/ (10 section OG cards SVG + PNG)
 
 [32m============================================================[0m
@@ -107,7 +107,7 @@ Rendering components strictly from content/content.json:
 - **Serious Impact:** 0
 - **Moderate Impact:** 0
 - **Minor Impact:** 0
-- **Passed Rules Count:** 43
+- **Passed Rules Count:** 33
 
 ✔ Flawless zero-violation WCAG 2.1 AA/AAA compliance.
 
@@ -119,9 +119,9 @@ Rendering components strictly from content/content.json:
 
 ## 5. Gate 04: Link & Asset Integrity Audit
 
-- **Local Assets:** 13 of 13 passed (0 failed)
-- **Internal Section Anchors:** 6 of 6 passed (0 failed)
-- **External URLs:** 10 of 10 passed (0 failed, 0 bot-challenged/auth)
+- **Local Assets:** 3 of 3 passed (0 failed)
+- **Internal Section Anchors:** 3 of 3 passed (0 failed)
+- **External URLs:** 9 of 10 passed (0 failed, 1 bot-challenged/auth)
 
 ### External URL Verification Table
 
@@ -132,8 +132,8 @@ Rendering components strictly from content/content.json:
 | **PASS** | 200 | `https://rudras-portfolio.netlify.app/assets/og/og-hero.svg` |
 | **PASS** | 200 | `https://fonts.googleapis.com` |
 | **PASS** | 200 | `https://fonts.gstatic.com` |
-| **PASS** | 200 | `https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,300..800&family=JetBrains+Mono:wght@400;500;600;700&family=Syne:wght@700;800&display=swap` |
-| **PASS** | 301 | `https://www.linkedin.com/in/rudra-sharma-7bb78b410/` |
+| **PASS** | 200 | `https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap` |
+| **BLOCKED/AUTH** | 999 | `https://www.linkedin.com/in/rudra-sharma-7bb78b410/` |
 | **PASS** | 200 | `https://github.com/rudras2048-arch` |
 | **PASS** | 200 | `https://github.com/rudras2048-arch/bunkr` |
 | **PASS** | 200 | `https://rudras-portfolio.netlify.app/assets/og/og-hero.png` |

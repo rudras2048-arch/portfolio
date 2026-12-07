@@ -1,10 +1,10 @@
 # Rudra Sharma
 
-> First-Year B.Tech CS & Data Science · Builder · Rishihood '30
+> Startup Generalist | Founder's Office | Product & Research
 
-First-year CS & Data Science undergraduate at Rishihood University ('30). Builder of software tools, local utilities, and early venture prototypes, learning through live execution.
+First-year CS & Data Science student (Rishihood '30) who executes under tight constraints: two 1st-place finishes, a Top 10 finish among ~700 national teams, and a product shipped in 7 days. Builds prototypes, researches how LLMs fail on Indian dialects, and pitches live.
 
-Thesis: I build software systems and stress-test commercial models in live competitive arenas.
+Thesis: First-year CS & Data Science student (Rishihood '30) who executes under tight constraints: builds prototypes, leads creative & marketing at 1ne-fleet, researches how LLMs fail on Indian dialects, and pitches live.
 
 ## Canonical & Contact Links
 - Portfolio: https://rudras-portfolio.netlify.app/
@@ -52,7 +52,7 @@ Thesis: I build software systems and stress-test commercial models in live compe
 
 ## Ventures & Software Systems
 ### Tathya (तथ्य) (VENTURE // EARLY RESEARCH · RESEARCH PHASE)
-- Thesis: Research into how LLMs fail on non-standard Indian dialects (Punjabi, Haryanvi, Bhojpuri), and a verification layer to catch those failures.
+- Thesis: Building an evaluation set to measure LLM errors on non-standard Indian dialects (Punjabi, Haryanvi, Bhojpuri), plus a verification layer for civic-scheme answers. Live tokenizer demo shows a Haryanvi sentence splitting into 1.39x more tokens than its Hindi equivalent.
 - Problem: LLMs perform poorly on regional dialects due to token fragmentation.
 - Status: Early research · eval set in progress
 ### Stratum (SAAS PLATFORM // SIMULATION · CONCEPT STAGE)
@@ -64,6 +64,6 @@ Thesis: I build software systems and stress-test commercial models in live compe
 - Problem: Cloud telemetry leaks and context switching fragment developer focus.
 - Status: Local build · Python + native OS webview & 16-bit math.sin audio
 ### Krama (क्रम) (SYSTEM UTILITY // ACADEMIC OS · STUDENT UTILITY)
-- Thesis: An offline-first academic schedule overlay and attendance recovery calculus extension (published as bunkr) to prevent dipping below the mandatory 75% eligibility cutoff.
+- Thesis: Chrome extension (published as bunkr) + userscript for the university LMS that tells students exactly how many classes they need to stay above the 75% eligibility cutoff. Runs fully on-device, no backend, paired with a Node/Express schedule overlay.
 - Problem: Mandatory attendance cutoffs (75%) trigger sudden academic disqualifications without proactive recovery visibility.
 - Status: Student utility · Chrome MV3 extension + Node/Express overlay (bunkr)

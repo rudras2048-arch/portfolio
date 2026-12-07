@@ -9,32 +9,71 @@
   },
   "personal": {
     "name": "Rudra Sharma",
-    "headline": "First-Year B.Tech CS & Data Science · Builder · Rishihood '30",
-    "bio_statement": "First-year CS & Data Science undergraduate at Rishihood University ('30). Builder of software tools, local utilities, and early venture prototypes, learning through live execution.",
-    "degree": "B.Tech CS & Data Science, Rishihood University Class of 2030",
-    "institution": "Rishihood University",
+    "headline": "Startup Generalist | Founder's Office | Product & Research",
+    "role_focus": "Startup Generalist | Founder's Office | Product & Research",
+    "bio_statement": "First-year CS & Data Science student (Rishihood '30) who executes under tight constraints: two 1st-place finishes, a Top 10 finish among ~700 national teams, and a product shipped in 7 days. Builds prototypes, researches how LLMs fail on Indian dialects, and pitches live.",
+    "degree": "B.Tech, Computer Science & Data Science",
+    "institution": "Rishihood University, Sonipat",
     "class_year": "2030",
-    "current_status": "First-Year Undergraduate",
+    "education_span": "2026 - 2030",
+    "current_status": "First-Year Undergraduate · Chief Vibe Officer @ 1ne-fleet",
     "email": "rudra.s26042@csds.rishihood.edu.in",
+    "phone": "+91 6284835595",
     "linkedin": "https://www.linkedin.com/in/rudra-sharma-7bb78b410/",
     "resume_url": "assets/rudra-sharma-resume.pdf",
     "github": "https://github.com/rudras2048-arch",
+    "portfolio_url": "https://rudras-portfolio.netlify.app",
     "twitter": null,
-    "location": null
+    "location": "Sonipat, Haryana"
+  },
+  "experience": [
+    {
+      "id": "1ne-fleet",
+      "role": "Chief Vibe Officer (Creative & Marketing Lead)",
+      "organization": "1ne-fleet",
+      "url": "https://1ne-fleet.web.app",
+      "display_url": "1ne-fleet.web.app",
+      "period": "Nov 2026 - Present",
+      "status": "Active",
+      "summary": "Run creative, marketing and consulting work for a developer-built startup (1ne-fleet.web.app), owning the non-engineering work the team can't cover themselves.",
+      "highlights": [
+        "Own creative direction, marketing, and consulting work for a developer-built startup (1ne-fleet.web.app).",
+        "Handle positioning, communication, and non-engineering execution so the engineering team can ship."
+      ]
+    }
+  ],
+  "skills": {
+    "technical": [
+      "Python",
+      "JavaScript",
+      "Node/Express",
+      "Chrome extensions",
+      "Git/GitHub",
+      "LLM evaluation basics"
+    ],
+    "business_creative": [
+      "Market research",
+      "Campaign strategy",
+      "Pitch decks",
+      "Live pitching",
+      "Rapid prototyping",
+      "Adobe Express"
+    ]
   },
   "hero": {
-    "kicker": "First-Year B.Tech CS & Data Science · Builder · Rishihood '30",
+    "kicker": "Startup Generalist | Founder's Office | Product & Research · Rishihood '30",
     "headline_first": "Rudra",
     "headline_last": "Sharma",
     "terminal_prompt": "~/whoami $",
     "typewriter_phrases": [
+      "chief vibe officer (creative & marketing lead) at 1ne-fleet",
       "researching how llms fail on punjabi, haryanvi & bhojpuri",
       "1st place cash rush winner at ashoka university",
       "top 10 national finalist at iim amritsar (~700 teams)",
       "1st place winner at builders' bootcamp demo day",
       "working on stratum, flow state and krama"
     ],
-    "statement": "I build software systems and stress-test commercial models in live competitive arenas.",
+    "statement": "First-year CS & Data Science student (Rishihood '30) who executes under tight constraints: builds prototypes, leads creative & marketing at 1ne-fleet, researches how LLMs fail on Indian dialects, and pitches live.",
     "portrait": {
       "path": "assets/rudra-pitch-portrait.jpg",
       "alt": "Rudra Sharma pitching venture strategy",
@@ -663,7 +702,7 @@
       "badge": "RESEARCH PHASE",
       "status": "idea",
       "status_detail": "Early research · eval set in progress",
-      "thesis": "Research into how LLMs fail on non-standard Indian dialects (Punjabi, Haryanvi, Bhojpuri), and a verification layer to catch those failures.",
+      "thesis": "Building an evaluation set to measure LLM errors on non-standard Indian dialects (Punjabi, Haryanvi, Bhojpuri), plus a verification layer for civic-scheme answers. Live tokenizer demo shows a Haryanvi sentence splitting into 1.39x more tokens than its Hindi equivalent.",
       "problem": "LLMs perform poorly on regional dialects due to token fragmentation.",
       "features": [
         "Dialect token fragmentation analysis",
@@ -799,7 +838,7 @@
       "badge": "STUDENT UTILITY",
       "status": "building",
       "status_detail": "Student utility · Chrome MV3 extension + Node/Express overlay (bunkr)",
-      "thesis": "An offline-first academic schedule overlay and attendance recovery calculus extension (published as bunkr) to prevent dipping below the mandatory 75% eligibility cutoff.",
+      "thesis": "Chrome extension (published as bunkr) + userscript for the university LMS that tells students exactly how many classes they need to stay above the 75% eligibility cutoff. Runs fully on-device, no backend, paired with a Node/Express schedule overlay.",
       "problem": "Mandatory attendance cutoffs (75%) trigger sudden academic disqualifications without proactive recovery visibility.",
       "features": [
         "JavaScript Chrome MV3 extension & userscript with Node/Express local tooling",

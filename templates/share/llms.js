@@ -17,6 +17,8 @@ const { getCanonicalUrl } = require('./config');
 function generateLlmsTxt(content) {
   const p = (content && content.personal) || {};
   const h = (content && content.hero) || {};
+  const exps = (content && content.experience) || [];
+  const skills = (content && content.skills) || {};
   const comps = (content && content.competitions) || [];
   const vens = (content && content.ventures) || [];
 
@@ -27,7 +29,7 @@ function generateLlmsTxt(content) {
   const lines = [
     `# ${p.name || 'Rudra Sharma'}`,
     '',
-    `> ${p.headline || "First-Year B.Tech CS & Data Science · Builder · Rishihood '30"}`,
+    `> ${p.headline || "Startup Generalist | Founder's Office | Product & Research"}`,
     '',
     p.bio_statement || '',
     '',
@@ -39,7 +41,17 @@ function generateLlmsTxt(content) {
     p.linkedin && p.linkedin !== 'TBD' ? `- LinkedIn: ${p.linkedin}` : '',
     p.github && p.github !== 'TBD' ? `- GitHub: ${p.github}` : '',
     p.email && p.email !== 'TBD' ? `- Email: ${p.email}` : '',
+    p.phone && p.phone !== 'TBD' ? `- Phone: ${p.phone}` : '',
+    p.location && p.location !== 'TBD' ? `- Location: ${p.location}` : '',
     `- Sitemap: ${sitemapUrl}`,
+    '',
+    '## Experience & Education',
+    ...exps.map(exp => `- **${exp.role} — ${exp.organization}** (${exp.period}, ${exp.url}): ${exp.summary}`),
+    p.institution ? `- **Education**: ${p.institution} — ${p.degree || 'B.Tech, Computer Science & Data Science'} (${p.education_span || '2026 - 2030'})` : '',
+    '',
+    '## Skills',
+    Array.isArray(skills.technical) && skills.technical.length ? `- Technical: ${skills.technical.join(', ')}` : '',
+    Array.isArray(skills.business_creative) && skills.business_creative.length ? `- Business & creative: ${skills.business_creative.join(', ')}` : '',
     '',
     '## Key Metrics',
     ...(h.stats || []).map(s => `- **${s.value} ${s.label}**: ${s.description}`),

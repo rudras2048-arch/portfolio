@@ -271,7 +271,7 @@ async function runAdversarialSuite() {
       domCheck = await client.evaluate(`
         (() => {
           const bodyStyle = window.getComputedStyle(document.body);
-          const sections = ['#hero', '#ventures', '#competitions', '#about', '#contact'];
+          const sections = ['#hero', '#ventures', '#competitions', '#contact'];
           const sectionStates = sections.map(sel => {
             const el = document.querySelector(sel);
             if (!el) return { selector: sel, found: false };
@@ -383,16 +383,15 @@ async function runAdversarialSuite() {
           }
         }
 
-        // Verify key structural elements rendered in v4 order
+        // Verify key structural elements rendered in Juice v5 order
         const hasHero = !!document.querySelector('#hero');
-        const hasAbout = !!document.querySelector('#about');
         const hasComps = !!document.querySelector('#competitions');
         const hasVentures = !!document.querySelector('#ventures');
         const hasContact = !!document.querySelector('#contact');
-        const sectionIds = Array.from(document.querySelectorAll('section[id]'))
+        const sectionIds = Array.from(document.querySelectorAll('section[id], footer[id]'))
           .map(s => s.id)
-          .filter(id => ['hero', 'ventures', 'competitions', 'about', 'contact'].includes(id));
-        const v4OrderOk = sectionIds.join('>') === 'hero>ventures>competitions>about>contact';
+          .filter(id => ['hero', 'ventures', 'competitions', 'contact'].includes(id));
+        const v4OrderOk = sectionIds.join('>') === 'hero>ventures>competitions>contact';
 
         return {
           fcpMs: Math.round(fcp),
@@ -401,7 +400,7 @@ async function runAdversarialSuite() {
           shiftCount: shifts.length,
           v4OrderOk,
           sectionOrder: sectionIds,
-          structuralIntegrity: hasHero && hasAbout && hasComps && hasVentures && hasContact && v4OrderOk
+          structuralIntegrity: hasHero && hasComps && hasVentures && hasContact && v4OrderOk
         };
       })()
     `);
