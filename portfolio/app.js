@@ -273,10 +273,58 @@ window.__PORTFOLIO_CONTENT__ = (function() {
   if (csClose && csModal) {
     csClose.addEventListener('click', function () {
       csModal.close();
+      if (csBody) csBody.innerHTML = '';
       if (lastModalOpener && typeof lastModalOpener.focus === 'function') lastModalOpener.focus();
     });
     csModal.addEventListener('close', function () {
+      if (csBody) csBody.innerHTML = '';
       if (lastModalOpener && typeof lastModalOpener.focus === 'function') lastModalOpener.focus();
+    });
+  }
+
+  // 5b. Updated Full Resume Modal (#resume-modal)
+  var resumeModal = document.getElementById('resume-modal');
+  var resumeClose = document.getElementById('resume-modal-close');
+  var resumeCopyBtn = document.getElementById('resume-copy-btn');
+  var lastResumeOpener = null;
+
+  function openResumeModal(opener) {
+    if (!resumeModal) return;
+    if (navDrawer && navDrawer.classList.contains('is-open') && typeof setNavOpen === 'function') {
+      setNavOpen(false);
+    }
+    lastResumeOpener = opener || document.activeElement;
+    if (typeof resumeModal.showModal === 'function' && !resumeModal.open) {
+      resumeModal.showModal();
+    }
+    if (resumeClose) resumeClose.focus();
+  }
+
+  document.querySelectorAll('[data-open-resume="true"]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      openResumeModal(btn);
+    });
+  });
+
+  if (resumeClose && resumeModal) {
+    resumeClose.addEventListener('click', function () {
+      resumeModal.close();
+      if (lastResumeOpener && typeof lastResumeOpener.focus === 'function') lastResumeOpener.focus();
+    });
+    resumeModal.addEventListener('close', function () {
+      if (lastResumeOpener && typeof lastResumeOpener.focus === 'function') lastResumeOpener.focus();
+    });
+  }
+
+  if (resumeCopyBtn && resumeModal) {
+    resumeCopyBtn.addEventListener('click', function () {
+      var sheet = resumeModal.querySelector('.rs-sheet');
+      var plain = sheet ? sheet.innerText.replace(/\n{3,}/g, '\n\n').trim() : '';
+      if (plain && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(plain).catch(function () {});
+      }
+      resumeCopyBtn.textContent = 'Copied!';
+      setTimeout(function () { resumeCopyBtn.textContent = 'Copy Text'; }, 1800);
     });
   }
 
@@ -311,6 +359,7 @@ window.__PORTFOLIO_CONTENT__ = (function() {
       if (cmd === 'recruiter') openRecruiterDrawer(cmdTrigger);
       else if (cmd === 'ventures') location.hash = '#ventures';
       else if (cmd === 'competitions') location.hash = '#competitions';
+      else if (cmd === 'experience') location.hash = '#experience';
       else if (cmd === 'krama-calc') openVentureModal('krama', cmdTrigger);
       else if (cmd === 'tathya-lab') openVentureModal('tathya', cmdTrigger);
       else if (cmd === 'email') {
@@ -318,6 +367,7 @@ window.__PORTFOLIO_CONTENT__ = (function() {
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(email).catch(function () {});
       }
       else if (cmd === 'github') window.open('https://github.com/rudras2048-arch', '_blank', 'noopener');
+      else if (cmd === 'resume-sheet') openResumeModal(cmdTrigger);
       else if (cmd === 'resume') window.open('assets/rudra-sharma-resume.pdf', '_blank', 'noopener');
     });
   });

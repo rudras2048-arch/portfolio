@@ -67,10 +67,34 @@
       "description": "First-year CS & Data Science student (Rishihood '30) who executes under tight constraints: two 1st-place finishes, a Top 10 finish among ~700 national teams, and a product shipped in 7 days. Builds prototypes, researches how LLMs fail on Indian dialects, and pitches live.",
       "url": "https://rudras-portfolio.netlify.app/",
       "email": "mailto:rudra.s26042@csds.rishihood.edu.in",
+      "telephone": "+91 6284835595",
+      "homeLocation": {
+        "@type": "Place",
+        "name": "Sonipat, Haryana"
+      },
       "image": "https://rudras-portfolio.netlify.app/assets/rudra-pitch-portrait.jpg",
       "sameAs": [
         "https://www.linkedin.com/in/rudra-sharma-7bb78b410/",
         "https://github.com/rudras2048-arch"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "1ne-fleet",
+        "url": "https://1ne-fleet.web.app"
+      },
+      "knowsAbout": [
+        "Python",
+        "JavaScript",
+        "Node/Express",
+        "Chrome extensions",
+        "Git/GitHub",
+        "LLM evaluation basics",
+        "Market research",
+        "Campaign strategy",
+        "Pitch decks",
+        "Live pitching",
+        "Rapid prototyping",
+        "Adobe Express"
       ],
       "alumniOf": {
         "@type": "CollegeOrUniversity",
@@ -739,8 +763,8 @@
 
     .stat-caption {
       margin-top: 9px;
-      font-size: 11px;
-      line-height: 13px;
+      font-size: 12px;
+      line-height: 15px;
       text-transform: uppercase;
       color: var(--ink);
     }
@@ -1021,9 +1045,9 @@
     .ledger-badge {
       background-color: var(--red-fill);
       color: var(--paper);
-      font-size: 11px;
-      line-height: 1;
-      padding: 3px 6px;
+      font-size: 12px;
+      line-height: 1.1;
+      padding: 4px 7px;
       text-transform: uppercase;
     }
 
@@ -1372,8 +1396,8 @@
     .rm-panel-count {
       background-color: var(--red-fill);
       color: var(--paper);
-      font-size: 11px;
-      padding: 3px 6px;
+      font-size: 12px;
+      padding: 3px 7px;
     }
 
     .rm-proof-item,
@@ -1404,10 +1428,10 @@
 
     .rm-proof-badge,
     .rm-project-status {
-      font-size: 11px;
+      font-size: 12px;
       background-color: var(--red-fill);
       color: var(--paper);
-      padding: 3px 6px;
+      padding: 3px 7px;
     }
 
     .rm-proof-metrics {
@@ -1561,7 +1585,7 @@
     }
 
     .dialog-cell-lbl {
-      font-size: 11px;
+      font-size: 12px;
       text-transform: uppercase;
       display: block;
     }
@@ -1681,7 +1705,7 @@
 
     .calc-field label {
       display: block;
-      font-size: 11px;
+      font-size: 12px;
       text-transform: uppercase;
       margin-bottom: 4px;
     }
@@ -1874,8 +1898,8 @@
       }
 
       .stat-caption {
-        font-size: 10px;
-        line-height: 12px;
+        font-size: 12px;
+        line-height: 15px;
       }
 
       .portrait-frame {
@@ -1958,6 +1982,411 @@
       }
     }
 
+    /* ================= EXPERIENCE, SKILLS & RESUME SHEET ================= */
+    button.contact-item--btn {
+      background: transparent;
+      border: none;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+    }
+
+    .experience-band {
+      display: grid;
+      grid-template-columns: 1.08fr 1fr;
+      border-bottom: 1px solid var(--ink, #080907);
+      background: var(--paper, #fffdf0);
+    }
+
+    .exp-col {
+      padding: clamp(24px, 3.2vw, 44px);
+      min-width: 0;
+    }
+
+    .exp-col--left {
+      border-right: 1px solid var(--ink, #080907);
+    }
+
+    .exp-kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .exp-heading {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(26px, 3vw, 38px);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      margin: 0 0 20px;
+      color: var(--ink, #080907);
+    }
+
+    .exp-card {
+      border: 1px solid var(--ink, #080907);
+      border-left: 6px solid var(--red-fill, #d4210e);
+      padding: 18px 20px;
+      background: rgba(8, 9, 7, 0.025);
+    }
+
+    .exp-card-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .exp-period {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink, #080907);
+    }
+
+    .exp-org-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 4px 12px;
+      border: 1px solid var(--ink, #080907);
+      background: var(--paper, #fffdf0);
+      color: var(--ink, #080907);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .exp-org-link:hover,
+    .exp-cta-secondary:hover,
+    .rs-tool-btn:hover {
+      background: var(--ink, #080907);
+      color: var(--paper, #fffdf0);
+    }
+
+    .exp-role {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(18px, 1.8vw, 22px);
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0 0 4px;
+      color: var(--ink, #080907);
+    }
+
+    .exp-org {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--ink, #080907);
+    }
+
+    .exp-summary {
+      font-size: 15px;
+      line-height: 1.55;
+      margin: 0;
+      color: var(--ink, #080907);
+    }
+
+    .exp-edu-box {
+      margin-top: 18px;
+      padding: 16px 20px;
+      border: 1px solid var(--ink, #080907);
+      background: var(--paper, #fffdf0);
+    }
+
+    .exp-edu-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+      color: var(--ink, #080907);
+    }
+
+    .exp-edu-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ink, #080907);
+    }
+
+    .exp-edu-sub {
+      font-size: 14px;
+      line-height: 1.45;
+      margin-top: 4px;
+      color: var(--ink, #080907);
+    }
+
+    .skills-group {
+      margin-bottom: 18px;
+    }
+
+    .skills-group-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin: 0 0 10px;
+      color: var(--ink, #080907);
+    }
+
+    .skills-chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 12px;
+      background: var(--ink, #080907);
+      color: var(--paper, #fffdf0);
+      border: 1px solid var(--ink, #080907);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .skill-chip--outline {
+      background: var(--paper, #fffdf0);
+      color: var(--ink, #080907);
+    }
+
+    .resume-spotlight {
+      margin-top: 22px;
+      padding: 18px 20px;
+      border: 1px solid var(--ink, #080907);
+      border-left: 6px solid var(--ink, #080907);
+      background: rgba(8, 9, 7, 0.03);
+    }
+
+    .resume-spotlight-kicker {
+      display: block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+      color: var(--ink, #080907);
+    }
+
+    .resume-spotlight-desc {
+      font-size: 14.5px;
+      line-height: 1.5;
+      margin: 0;
+      color: var(--ink, #080907);
+    }
+
+    .resume-spotlight-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .exp-cta-primary,
+    .exp-cta-secondary {
+      min-height: 44px;
+      padding: 10px 16px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+
+    .exp-cta-primary {
+      background: var(--red-fill, #d4210e);
+      color: var(--paper, #fffdf0);
+      border: 1px solid var(--red-fill, #d4210e);
+    }
+
+    .exp-cta-primary:hover {
+      background: var(--ink, #080907);
+      border-color: var(--ink, #080907);
+    }
+
+    .exp-cta-secondary {
+      background: var(--paper, #fffdf0);
+      color: var(--ink, #080907);
+      border: 1px solid var(--ink, #080907);
+    }
+
+    .paper-dialog--wide {
+      width: min(880px, calc(100vw - 24px));
+      max-width: 880px;
+    }
+
+    .paper-dialog--wide .dialog-bar {
+      flex-wrap: wrap;
+      gap: 8px;
+      height: auto;
+      min-height: 48px;
+      padding: 10px 14px;
+    }
+
+    .rs-toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rs-tool-btn {
+      min-height: 40px;
+      padding: 6px 12px;
+      border: 1px solid var(--ink, #080907);
+      background: var(--paper, #fffdf0);
+      color: var(--ink, #080907);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rs-tool-btn--red {
+      background: var(--red-fill, #d4210e);
+      border-color: var(--red-fill, #d4210e);
+      color: var(--paper, #fffdf0);
+    }
+
+    .rs-sheet {
+      font-family: 'Arimo', sans-serif;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--ink, #080907);
+    }
+
+    .rs-header {
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--ink, #080907);
+    }
+
+    .rs-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 700;
+      margin: 0 0 4px;
+      color: var(--ink, #080907);
+    }
+
+    .rs-role-focus {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink, #080907);
+      margin-bottom: 6px;
+    }
+
+    .rs-contact-meta,
+    .rs-contact-links {
+      font-size: 13.5px;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+    }
+
+    .rs-contact-meta a,
+    .rs-contact-links a,
+    .rs-entry a {
+      color: var(--ink, #080907);
+      text-decoration: underline;
+    }
+
+    .rs-summary {
+      margin: 10px 0 0;
+      font-size: 14.5px;
+      line-height: 1.55;
+    }
+
+    .rs-section {
+      margin-top: 16px;
+    }
+
+    .rs-section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding-bottom: 4px;
+      margin: 0 0 10px;
+      border-bottom: 1.5px solid var(--ink, #080907);
+      color: var(--ink, #080907);
+    }
+
+    .rs-entry {
+      margin-bottom: 10px;
+    }
+
+    .rs-entry-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 14.5px;
+    }
+
+    .rs-entry-date {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink, #080907);
+    }
+
+    .rs-bullets {
+      margin: 4px 0 0;
+      padding-left: 18px;
+    }
+
+    .rs-note {
+      margin: 8px 0 0;
+      font-size: 14px;
+    }
+
+    .rs-skills-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 14.5px;
+    }
+
+    @media (max-width: 960px) {
+      .experience-band {
+        grid-template-columns: 1fr;
+      }
+
+      .exp-col--left {
+        border-right: none;
+        border-bottom: 1px solid var(--ink, #080907);
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation: none !important;
@@ -1997,10 +2426,10 @@
         <span class="bio-dot" aria-hidden="true"></span>
         <span>Bio</span>
       </div>
-      <p class="bio-text">First-year CS &amp; Data Science undergraduate at Rishihood University ('30). I build software systems and stress-test commercial models in live competitive arenas.</p>
+      <p class="bio-text">Startup Generalist · Founder's Office · Product &amp; Research. Rishihood CS &amp; Data Science ('30) · Chief Vibe Officer @ 1ne-fleet.</p>
     </div>
-    <a href="#ventures" class="header-cell header-status">Student</a>
-    <a href="#competitions" class="header-cell header-status">Builder</a>
+    <a href="#ventures" class="header-cell header-status">Ventures</a>
+    <a href="#experience" class="header-cell header-status">1ne-fleet</a>
     <button type="button" class="header-cell header-menu" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
       <span class="menu-glyph" aria-hidden="true">
         <span></span>
@@ -2013,7 +2442,9 @@
   <nav class="nav-drawer" id="navDrawer" aria-label="Section navigation" aria-hidden="true" inert>
     <a href="#ventures">Ventures &amp; Initiatives</a>
     <a href="#competitions">Competitions &amp; Results</a>
+    <a href="#experience">Experience &amp; Skills</a>
     <button type="button" class="nav-drawer-btn" data-open-recruiter="true">30s Recruiter Brief</button>
+    <button type="button" class="nav-drawer-btn" data-open-resume="true">View Updated Resume (Sheet)</button>
     <button type="button" class="nav-drawer-btn" id="cmd-palette-trigger">Command Palette (⌘K)</button>
     <a href="#contact">Contact</a>
     <a href="assets/rudra-sharma-resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
@@ -2036,7 +2467,7 @@
         </div>
         <h2 class="rm-header-title">Rudra <span>Sharma</span></h2>
         <p class="rm-header-desc">
-          First-Year B.Tech CS &amp; Data Science at Rishihood University (Class of 2030). Builder of software tools, local utilities, and early venture prototypes with documented collegiate wins.
+          Startup Generalist | Founder&#39;s Office | Product &amp; Research · Sonipat, Haryana · +91 6284835595. First-year CS &amp; Data Science student (Rishihood &#39;30) who executes under tight constraints: two 1st-place finishes, a Top 10 finish among ~700 national teams, and a product shipped in 7 days. Builds prototypes, researches how LLMs fail on Indian dialects, and pitches live.
         </p>
       </div>
       <div class="rm-header-actions">
@@ -2126,6 +2557,14 @@
               Built 4 full campaign deliverables in 45 minutes: poster, video commercial, comedy skit, and live stage pitch for FMCG soap brand.
             </p>
           </div>
+          <div class="rm-proof-item">
+            <div class="rm-proof-top">
+              <span class="rm-proof-name">1ne-fleet · Chief Vibe Officer (Creative &amp; Marketing Lead)</span>
+              <span class="rm-proof-badge">Nov 2026 - Present</span>
+            </div>
+            <div class="rm-proof-metrics"><a href="https://1ne-fleet.web.app" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">1ne-fleet.web.app ↗</a></div>
+            <p class="rm-proof-desc">Run creative, marketing and consulting work for a developer-built startup (1ne-fleet.web.app), owning the non-engineering work the team can&#39;t cover themselves.</p>
+          </div>
         </div>
       </div>
 
@@ -2133,7 +2572,7 @@
       <div class="rm-panel">
         <div class="rm-panel-head">
           <h3 class="rm-panel-title">
-            <span>Ventures &amp; Technical Systems</span>
+            <span>Ventures, Skills &amp; Education</span>
           </h3>
           <span class="rm-panel-count">4 Systems</span>
         </div>
@@ -2144,7 +2583,7 @@
               <span class="rm-project-status">Research Phase</span>
             </div>
             <p class="rm-project-thesis">
-              Evaluation benchmark investigating LLM token fragmentation and failure modes on non-standard Indian dialects (Punjabi, Haryanvi, Bhojpuri) with verification layer for civic queries.
+              Evaluation set measuring LLM errors on Haryanvi, Punjabi &amp; Bhojpuri, plus a civic-scheme verification layer. Live tokenizer demo shows a Haryanvi sentence splitting into 1.39x more tokens than Hindi.
             </p>
           </div>
 
@@ -2164,17 +2603,29 @@
               <span class="rm-project-status rm-status-building">Local Build</span>
             </div>
             <p class="rm-project-thesis">
-              Privacy-first desktop focus environment: zero-OAuth RFC 5545 calendar synchronization and 16-bit 44.1kHz procedural sine wave audio synthesis (0 MP3 files, zero telemetry).
+              Offline Python focus app with local RFC 5545 calendar synchronization and 16-bit 44.1kHz procedural sine wave audio synthesis (0 MP3 files, zero telemetry).
             </p>
           </div>
 
           <div class="rm-project-card">
             <div class="rm-project-top">
-              <span class="rm-project-name">Krama (क्रम)</span>
+              <span class="rm-project-name">Krama / Bunkr (क्रम)</span>
               <span class="rm-project-status rm-status-building">Student Utility</span>
             </div>
             <p class="rm-project-thesis">
-              Offline-first academic schedule overlay and 75% attendance recovery calculus Chrome MV3 extension &amp; Node/Express utility (bunkr) using local browser storage.
+              Chrome MV3 extension + userscript for campus LMS showing exact classes needed to hold the 75% cutoff. Runs fully on-device, zero backend, paired with a Node/Express overlay.
+            </p>
+          </div>
+
+          <div class="rm-project-card">
+            <div class="rm-project-top">
+              <span class="rm-project-name">Skills &amp; Education</span>
+              <span class="rm-project-status">2026 - 2030</span>
+            </div>
+            <p class="rm-project-thesis">
+              <strong>Technical:</strong> Python, JavaScript, Node/Express, Chrome extensions, Git/GitHub, LLM evaluation basics<br>
+              <strong>Business &amp; creative:</strong> Market research, Campaign strategy, Pitch decks, Live pitching, Rapid prototyping, Adobe Express<br>
+              <strong>Education:</strong> Rishihood University, Sonipat — B.Tech, Computer Science &amp; Data Science
             </p>
           </div>
         </div>
@@ -2184,9 +2635,13 @@
     <!-- Action Bar / Direct Outreach -->
     <div class="rm-footer-bar">
       <div class="rm-footer-cta-group">
-        <a href="assets/rudra-sharma-resume.pdf" class="rm-btn-primary" target="_blank" rel="noopener noreferrer" download="rudra-sharma-resume.pdf" id="rm-resume-link">
+        <button type="button" class="rm-btn-primary" data-open-resume="true" aria-haspopup="dialog" id="rm-view-sheet-btn">
+          <span>📄</span>
+          <span>View Full Résumé Sheet</span>
+        </button>
+        <a href="assets/rudra-sharma-resume.pdf" class="rm-btn-secondary" target="_blank" rel="noopener noreferrer" download="rudra-sharma-resume.pdf" id="rm-resume-link">
           <span>↓</span>
-          <span>Download Résumé (PDF)</span>
+          <span>Download PDF</span>
         </a>
         <button type="button" class="rm-btn-secondary" id="rm-copy-email-btn" aria-label="Copy Rudra's email address">
           <span>✉</span>
@@ -2194,7 +2649,7 @@
         </button>
         <a href="https://www.linkedin.com/in/rudra-sharma-7bb78b410/" class="rm-btn-secondary" target="_blank" rel="noopener noreferrer" id="rm-linkedin-link">
           <span>↗</span>
-          <span>LinkedIn Network</span>
+          <span>LinkedIn</span>
         </a>
       </div>
       <div class="rm-footer-note">
@@ -2213,10 +2668,11 @@
             <h1 class="wordmark">RUDRA SHARMA</h1>
           </div>
           <div class="role-line">
-            <span>B.Tech CS &amp; DS</span>
-            <span>Class of 2030</span>
+            <span>Startup Generalist</span>
+            <span>Founder's Office</span>
+            <span>Product &amp; Research</span>
           </div>
-          <p class="hero-statement">First-year CS &amp; Data Science undergraduate at Rishihood University ('30). I build software systems and stress-test commercial models in live competitive arenas.</p>
+          <p class="hero-statement">First-year CS &amp; DS student (Rishihood '30) &amp; Chief Vibe Officer at 1ne-fleet. Two 1st-place finishes, Top 10 national (~700 teams), ships prototypes &amp; dialect LLM research.</p>
 
           <div class="contact-row">
             <a href="mailto:rudra.s26042@csds.rishihood.edu.in" class="contact-item">
@@ -2226,6 +2682,15 @@
               </svg>
               <span class="contact-label-wrap">
                 <span class="link-underline">rudra.s26042@csds.rishihood.edu.in</span>
+              </span>
+            </a>
+
+            <a href="tel:+916284835595" class="contact-item">
+              <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span class="contact-label-wrap">
+                <span class="link-underline">+91 6284835595</span>
               </span>
             </a>
 
@@ -2249,6 +2714,19 @@
                 <span class="link-underline">linkedin.com/in/rudra-sharma-7bb78b410/</span>
               </span>
             </a>
+
+            <button type="button" class="contact-item contact-item--btn" data-open-resume="true" aria-haspopup="dialog">
+              <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="2" width="16" height="20" rx="1" />
+                <line x1="8" y1="7" x2="16" y2="7" />
+                <line x1="8" y1="11" x2="16" y2="11" />
+                <line x1="8" y1="15" x2="13" y2="15" />
+              </svg>
+              <span class="contact-label-wrap">
+                <span class="link-underline">View Resume</span>
+                <span class="pill-tag">Sheet</span>
+              </span>
+            </button>
 
             <a href="assets/rudra-sharma-resume.pdf" target="_blank" rel="noopener" class="contact-item">
               <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2331,7 +2809,7 @@
         <a href="https://github.com/rudras2048-arch/bunkr" target="_blank" rel="noopener" class="venture-card" data-venture-id="krama">
           <div>
             <h3 class="venture-name">Krama<span class="venture-devanagari">{क्रम}</span></h3>
-            <p class="venture-desc">Offline-first academic schedule overlay and attendance recovery calculus extension to stay above the 75% attendance cutoff.</p>
+            <p class="venture-desc">Chrome MV3 extension (bunkr) + userscript for campus LMS tracking exact classes needed to hold the 75% cutoff. Runs 100% on-device with zero backend, paired with a Node/Express schedule overlay.</p>
           </div>
           <div class="venture-meta">
             <span class="venture-status">Chrome MV3 extension + Node/Express overlay</span>
@@ -2342,7 +2820,7 @@
         <button type="button" class="venture-card venture-trigger" data-venture-id="flow-state" aria-haspopup="dialog">
           <div>
             <h3 class="venture-name">Flow State</h3>
-            <p class="venture-desc">Offline focus desktop utility built to eliminate cloud telemetry leaks and context switching.</p>
+            <p class="venture-desc">Offline Python focus app with local calendar sync and 16-bit procedural audio built to eliminate cloud telemetry leaks and context switching.</p>
           </div>
           <div class="venture-meta">
             <span class="venture-status">Local build · Python + native OS webview &amp; 16-bit math.sin audio</span>
@@ -2353,7 +2831,7 @@
         <button type="button" class="venture-card venture-trigger" data-venture-id="tathya" aria-haspopup="dialog">
           <div>
             <h3 class="venture-name">Tathya<span class="venture-devanagari">{तथ्य}</span></h3>
-            <p class="venture-desc">Research into how LLMs fail on non-standard Indian dialects (Punjabi, Haryanvi, Bhojpuri), and a verification layer to catch those failures.</p>
+            <p class="venture-desc">Building an evaluation set to measure LLM errors on Haryanvi, Punjabi &amp; Bhojpuri, plus a civic-scheme verification layer. Live tokenizer demo shows a Haryanvi sentence splitting into 1.39x more tokens than Hindi.</p>
           </div>
           <div class="venture-meta">
             <span class="venture-status">Early research · eval set in progress</span>
@@ -2542,6 +3020,71 @@
         <span class="index-disc">01</span>
       </div>
     </section>
+
+    <!-- EXPERIENCE, SKILLS & RESUME SHEET -->
+        <!-- EXPERIENCE, SKILLS & RESUME SHEET -->
+    <section class="experience-band" id="experience" aria-labelledby="experience-heading">
+      <div class="exp-col exp-col--left">
+        <div class="exp-kicker-row">
+          <span class="pill-tag">Experience</span>
+          <span class="pill-tag">Education</span>
+        </div>
+        <h2 class="exp-heading" id="experience-heading">Startup Role &amp;<br>Foundation</h2>
+        <article class="exp-card">
+          <div class="exp-card-top">
+            <span class="exp-period">Nov 2026 - Present</span>
+            <a href="https://1ne-fleet.web.app" target="_blank" rel="noopener" class="exp-org-link">1ne-fleet.web.app ↗</a>
+          </div>
+          <h3 class="exp-role">Chief Vibe Officer (Creative &amp; Marketing Lead)</h3>
+          <div class="exp-org">1ne-fleet</div>
+          <p class="exp-summary">Run creative, marketing and consulting work for a developer-built startup (1ne-fleet.web.app), owning the non-engineering work the team can&#39;t cover themselves.</p>
+        </article>
+        <div class="exp-edu-box">
+          <div class="exp-edu-meta">
+            <span>Education</span>
+            <span>2026 - 2030</span>
+          </div>
+          <div class="exp-edu-title">Rishihood University, Sonipat — B.Tech, Computer Science &amp; Data Science</div>
+          <div class="exp-edu-sub">Sonipat, Haryana · Open to Founder's Office, Product &amp; Research roles</div>
+        </div>
+      </div>
+
+      <div class="exp-col exp-col--right">
+        <div class="exp-kicker-row">
+          <span class="pill-tag">Skills &amp; Toolkit</span>
+          <span class="pill-tag">Updated Resume</span>
+        </div>
+        <div class="skills-group">
+          <h3 class="skills-group-title">Technical</h3>
+          <div class="skills-chip-list"><span class="skill-chip">Python</span><span class="skill-chip">JavaScript</span><span class="skill-chip">Node/Express</span><span class="skill-chip">Chrome extensions</span><span class="skill-chip">Git/GitHub</span><span class="skill-chip">LLM evaluation basics</span></div>
+        </div>
+        <div class="skills-group">
+          <h3 class="skills-group-title">Business &amp; Creative</h3>
+          <div class="skills-chip-list"><span class="skill-chip skill-chip--outline">Market research</span><span class="skill-chip skill-chip--outline">Campaign strategy</span><span class="skill-chip skill-chip--outline">Pitch decks</span><span class="skill-chip skill-chip--outline">Live pitching</span><span class="skill-chip skill-chip--outline">Rapid prototyping</span><span class="skill-chip skill-chip--outline">Adobe Express</span></div>
+        </div>
+
+        <div class="resume-spotlight" id="resume">
+          <div class="resume-spotlight-copy">
+            <span class="resume-spotlight-kicker">Updated 1-Page CV</span>
+            <p class="resume-spotlight-desc">Read the full updated résumé inline on any device, copy structured text, or open/download the official PDF.</p>
+          </div>
+          <div class="resume-spotlight-actions">
+            <button type="button" class="exp-cta-primary" data-open-resume="true" aria-haspopup="dialog">
+              <span>View Updated Resume</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+            <a href="assets/rudra-sharma-resume.pdf" target="_blank" rel="noopener" class="exp-cta-secondary">
+              <span>Open PDF</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a href="assets/rudra-sharma-resume.pdf" download="Rudra_Sharma_Resume.pdf" class="exp-cta-secondary">
+              <span>Download PDF</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- FOOTER / CONTACT -->
@@ -2549,12 +3092,20 @@
   <footer class="site-footer" id="contact" data-observe>
     <div class="footer-cell footer-contact">
       <h2 class="footer-heading">Contact</h2>
-      <p class="footer-copy">First-year CS &amp; Data Science undergraduate at Rishihood University ('30).</p>
+      <p class="footer-copy">Startup Generalist | Founder&#39;s Office | Product &amp; Research · Sonipat, Haryana.</p>
       <div class="footer-links">
         <a href="mailto:rudra.s26042@csds.rishihood.edu.in" class="footer-link">
           <span class="link-underline">Email</span>
           <span class="arrow-inline" aria-hidden="true">↗</span>
         </a>
+        <a href="tel:+916284835595" class="footer-link">
+          <span class="link-underline">+91 6284835595</span>
+          <span class="arrow-inline" aria-hidden="true">↗</span>
+        </a>
+        <button type="button" class="footer-link" data-open-resume="true" aria-haspopup="dialog">
+          <span class="link-underline">View Resume</span>
+          <span class="arrow-inline" aria-hidden="true">↗</span>
+        </button>
         <a href="assets/rudra-sharma-resume.pdf" target="_blank" rel="noopener" class="footer-link">
           <span class="link-underline">Resume</span>
           <span class="pill-tag">PDF</span>
@@ -2572,7 +3123,7 @@
         <span class="status-tag__hatch hatch-tag" aria-hidden="true"></span>
         <span class="status-tag__text">Open to Work</span>
       </div>
-      <p class="footer-copy footer-copy--spaced">Open to internships, founder collaborations, and competitive teams.</p>
+      <p class="footer-copy footer-copy--spaced">Open to Founder's Office, Product, Research internships, and Chief Vibe Officer collaborations (<a href="https://1ne-fleet.web.app" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">1ne-fleet.web.app ↗</a>).</p>
     </div>
 
     <div class="footer-cell">
@@ -2604,6 +3155,120 @@
       </div>
     </div>
   </footer>
+
+    <!-- UPDATED FULL RESUME SHEET MODAL -->
+  <dialog id="resume-modal" class="paper-dialog paper-dialog--wide" aria-labelledby="resume-modal-title">
+    <div class="dialog-bar">
+      <span class="dialog-kicker">Updated Résumé · Viewable 1-Page Sheet</span>
+      <div class="rs-toolbar-actions">
+        <button type="button" class="rs-tool-btn" id="resume-copy-btn">Copy Text</button>
+        <a href="assets/rudra-sharma-resume.pdf" target="_blank" rel="noopener" class="rs-tool-btn">Open PDF ↗</a>
+        <a href="assets/rudra-sharma-resume.pdf" download="Rudra_Sharma_Resume.pdf" class="rs-tool-btn rs-tool-btn--red">Download ↓</a>
+        <button type="button" class="dialog-close" id="resume-modal-close" aria-label="Close resume modal">✕</button>
+      </div>
+    </div>
+    <div class="dialog-body rs-sheet">
+      <header class="rs-header">
+        <h2 class="rs-name" id="resume-modal-title">Rudra Sharma</h2>
+        <div class="rs-role-focus">Startup Generalist | Founder&#39;s Office | Product &amp; Research</div>
+        <div class="rs-contact-meta">
+          <a href="mailto:rudra.s26042@csds.rishihood.edu.in">rudra.s26042@csds.rishihood.edu.in</a> ·
+          <a href="tel:+916284835595">+91 6284835595</a> ·
+          <span>Sonipat, Haryana</span>
+        </div>
+        <div class="rs-contact-links">
+          <span>Portfolio: <a href="https://rudras-portfolio.netlify.app" target="_blank" rel="noopener">rudras-portfolio.netlify.app</a></span> ·
+          <span>LinkedIn: <a href="https://www.linkedin.com/in/rudra-sharma-7bb78b410/" target="_blank" rel="noopener">linkedin.com/in/rudra-sharma-7bb78b410</a></span> ·
+          <span>GitHub: <a href="https://github.com/rudras2048-arch" target="_blank" rel="noopener">github.com/rudras2048-arch</a></span>
+        </div>
+        <p class="rs-summary">First-year CS &amp; Data Science student (Rishihood &#39;30) who executes under tight constraints: two 1st-place finishes, a Top 10 finish among ~700 national teams, and a product shipped in 7 days. Builds prototypes, researches how LLMs fail on Indian dialects, and pitches live.</p>
+      </header>
+
+      <section class="rs-section">
+        <h3 class="rs-section-title">Track Record</h3>
+        <div class="rs-entry">
+          <div class="rs-entry-head">
+            <strong>Cash Rush, Ashoka University - 1st Place</strong>
+            <span class="rs-entry-date">Oct 2026</span>
+          </div>
+          <ul class="rs-bullets">
+            <li>Team of 4 (Rudra Sharma, Raj Khatri, Hitisha, Sanjani) turned INR 300 into INR 2,655 in 2 hours (8.85x); won INR 7,000. Designed the core idea (people pay to satisfy curiosity), ran the live quiz (INR 550) and co-built the QR-to-LinkedIn web funnel (INR 1,050).</li>
+          </ul>
+        </div>
+        <div class="rs-entry">
+          <div class="rs-entry-head">
+            <strong>CINE-SELL, IIM Amritsar - Top 10 of ~700 teams</strong>
+            <span class="rs-entry-date">Oct 2026</span>
+          </div>
+          <ul class="rs-bullets">
+            <li>Led a first-year team of 4 against MBA cohorts: ran the market research and delivered the live stage pitch.</li>
+          </ul>
+        </div>
+        <div class="rs-entry">
+          <div class="rs-entry-head">
+            <strong>Builders' Bootcamp, Rishihood - #1 Overall Team</strong>
+            <span class="rs-entry-date">Jun 2026</span>
+          </div>
+          <ul class="rs-bullets">
+            <li>Built and shipped a working web prototype in 7 days, then pitched it live to an industry jury on Demo Day.</li>
+          </ul>
+        </div>
+        <p class="rs-note"><strong>Also:</strong> 3rd place, DCRUST E-Summit brand pitch (four campaign assets built in 45 minutes).</p>
+      </section>
+
+      <section class="rs-section">
+        <h3 class="rs-section-title">Experience</h3>
+        <div class="rs-entry">
+          <div class="rs-entry-head">
+            <strong>Chief Vibe Officer (Creative &amp; Marketing Lead) — 1ne-fleet</strong>
+            <span class="rs-entry-date">Nov 2026 - Present</span>
+          </div>
+          <ul class="rs-bullets">
+            <li>Run creative, marketing and consulting work for a developer-built startup (1ne-fleet.web.app), owning the non-engineering work the team can&#39;t cover themselves. (<a href="https://1ne-fleet.web.app" target="_blank" rel="noopener">1ne-fleet.web.app ↗</a>)</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="rs-section">
+        <h3 class="rs-section-title">Projects</h3>
+        <div class="rs-entry">
+          <div class="rs-entry-head">
+            <strong>Tathya - how LLMs fail on Haryanvi, Punjabi &amp; Bhojpuri</strong>
+            <span class="rs-entry-date">Early research</span>
+          </div>
+          <ul class="rs-bullets">
+            <li>Building an evaluation set to measure LLM errors on dialect text, plus a verification layer for civic-scheme answers. Live tokenizer demo on my portfolio shows a Haryanvi sentence splitting into 1.39x more tokens than its Hindi equivalent.</li>
+          </ul>
+        </div>
+        <div class="rs-entry">
+          <div class="rs-entry-head">
+            <strong>Krama / Bunkr - attendance recovery tool</strong>
+            <a href="https://github.com/rudras2048-arch/bunkr" target="_blank" rel="noopener" class="rs-entry-date">github.com/rudras2048-arch/bunkr ↗</a>
+          </div>
+          <ul class="rs-bullets">
+            <li>Chrome extension + userscript for the university LMS that tells students exactly how many classes they need to stay above the 75% cutoff. Runs fully on-device, no backend.</li>
+          </ul>
+        </div>
+        <p class="rs-note"><strong>Also built:</strong> Flow State (offline Python focus app with local calendar sync) and Stratum (live market-simulation assessment, concept stage).</p>
+      </section>
+
+      <section class="rs-section">
+        <h3 class="rs-section-title">Skills</h3>
+        <div class="rs-skills-rows">
+          <div><strong>Technical:</strong> Python, JavaScript, Node/Express, Chrome extensions, Git/GitHub, LLM evaluation basics</div>
+          <div><strong>Business &amp; creative:</strong> Market research, Campaign strategy, Pitch decks, Live pitching, Rapid prototyping, Adobe Express</div>
+        </div>
+      </section>
+
+      <section class="rs-section">
+        <h3 class="rs-section-title">Education</h3>
+        <div class="rs-entry-head">
+          <strong>Rishihood University, Sonipat - B.Tech, Computer Science &amp; Data Science</strong>
+          <span class="rs-entry-date">2026 - 2030</span>
+        </div>
+      </section>
+    </div>
+  </dialog>
 
   <!-- CASE STUDY / WORKBENCH MODAL -->
   <dialog id="cs-modal" class="paper-dialog" aria-labelledby="cs-modal-title">
@@ -2640,10 +3305,12 @@
         <button type="button" class="cmd-palette-item" data-cmd="recruiter"><span>Open 30s Recruiter Brief</span><span>Enter ↵</span></button>
         <button type="button" class="cmd-palette-item" data-cmd="ventures"><span>Jump to Ventures &amp; Initiatives</span><span>#ventures</span></button>
         <button type="button" class="cmd-palette-item" data-cmd="competitions"><span>Jump to Competitions &amp; Results</span><span>#competitions</span></button>
+        <button type="button" class="cmd-palette-item" data-cmd="experience"><span>Jump to Experience &amp; Skills (1ne-fleet)</span><span>#experience</span></button>
         <button type="button" class="cmd-palette-item" data-cmd="krama-calc"><span>Open Krama 75% Attendance Calculator</span><span>Tool</span></button>
         <button type="button" class="cmd-palette-item" data-cmd="tathya-lab"><span>Open Tathya Dialect Tokenizer Lab</span><span>Research</span></button>
         <button type="button" class="cmd-palette-item" data-cmd="email"><span>Copy Email (rudra.s26042@csds.rishihood.edu.in)</span><span>Copy</span></button>
         <button type="button" class="cmd-palette-item" data-cmd="github"><span>Open GitHub (rudras2048-arch)</span><span>↗</span></button>
+        <button type="button" class="cmd-palette-item" data-cmd="resume-sheet"><span>View Updated 1-Page Resume Sheet</span><span>Sheet</span></button>
         <button type="button" class="cmd-palette-item" data-cmd="resume"><span>Open Resume PDF</span><span>↗</span></button>
       </div>
     </div>
@@ -3532,6 +4199,6 @@
   ]
 }
   </script>
-  <script defer src="app.js?v=1f0c3604"></script>
+  <script defer src="app.js?v=e299bbf8"></script>
 </body>
 </html>

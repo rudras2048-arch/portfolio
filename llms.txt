@@ -12,7 +12,17 @@ Thesis: First-year CS & Data Science student (Rishihood '30) who executes under 
 - LinkedIn: https://www.linkedin.com/in/rudra-sharma-7bb78b410/
 - GitHub: https://github.com/rudras2048-arch
 - Email: rudra.s26042@csds.rishihood.edu.in
+- Phone: +91 6284835595
+- Location: Sonipat, Haryana
 - Sitemap: https://rudras-portfolio.netlify.app/sitemap.xml
+
+## Experience & Education
+- **Chief Vibe Officer (Creative & Marketing Lead) — 1ne-fleet** (Nov 2026 - Present, https://1ne-fleet.web.app): Run creative, marketing and consulting work for a developer-built startup (1ne-fleet.web.app), owning the non-engineering work the team can't cover themselves.
+- **Education**: Rishihood University, Sonipat — B.Tech, Computer Science & Data Science (2026 - 2030)
+
+## Skills
+- Technical: Python, JavaScript, Node/Express, Chrome extensions, Git/GitHub, LLM evaluation basics
+- Business & creative: Market research, Campaign strategy, Pitch decks, Live pitching, Rapid prototyping, Adobe Express
 
 ## Key Metrics
 - **02 Championships**: Ashoka & Rishihood

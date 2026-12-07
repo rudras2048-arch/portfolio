@@ -9,7 +9,7 @@
       "overflowingElements": [],
       "illegibleTextCount": 0,
       "illegibleTextSamples": [],
-      "totalTouchTargets": 12,
+      "totalTouchTargets": 15,
       "tinyTargetsCount": 0,
       "tinyTargets": []
     },
@@ -72,8 +72,8 @@
   "c4_slow3g": {
     "passed": true,
     "clsAndMetrics": {
-      "fcpMs": 1432,
-      "domContentLoadedMs": 7207,
+      "fcpMs": 1648,
+      "domContentLoadedMs": 8345,
       "clsScore": 0,
       "shiftCount": 0,
       "v4OrderOk": true,
